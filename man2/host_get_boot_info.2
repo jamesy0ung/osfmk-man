@@ -1,0 +1,29 @@
+.TH HOST_GET_BOOT_INFO 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBhost_get_boot_info\fR \- Return operator boot information.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   host_get_boot_info\fR
+                \fB(host_priv_t\fR                          \fIpriv_host\fR,
+                 \fBkernel_boot_info_t\fR                   \fIboot_info\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIpriv_host\fR
+[in host-control send right] The control port for the host for which information is to be obtained. \fIboot_info\fR [out array of char] Character string providing the operator boot info
+.TP
+\fIboot_info\fR
+[out array of char] Character string providing the operator boot info
+.SH DESCRIPTION
+.PP
+The \fBhost_get_boot_info\fR function returns the boot-time information 
+string supplied by the operator when \fIpriv_host\fR was initialized.  
+The constant \fBKERNEL_BOOT_INFO_MAX\fR (in \\*L\\*O) 
+should be used to dimension storage for the returned string.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR host_info (2)

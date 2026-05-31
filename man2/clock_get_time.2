@@ -1,0 +1,35 @@
+.TH CLOCK_GET_TIME 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBclock_get_time\fR \- Return the current time.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   clock_get_time\fR
+                \fB(clock_t\fR                             \fIclock_name\fR,
+                 \fBtvalspec_t\fR                            \fIcur_time\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIclock_name\fR
+[in clock-name send right] The name (or control) port for the clock. \fIcur_time\fR [out structure] Current time
+.TP
+\fIcur_time\fR
+[out structure] Current time
+.SH DESCRIPTION
+.PP
+The \fBclock_get_time\fR function returns the current time
+kept by a clock.  The
+value returned is a monotonically increasing value (unless tampered
+with via the 
+\fBclock_set_time\fR function).
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR host_get_clock_service (2),
+.BR clock_get_attributes (2),
+.BR clock_map_time (2),
+.BR clock_sleep (2),
+.BR clock_alarm (2),
+.BR clock_set_time (2)

@@ -1,0 +1,41 @@
+.TH PROCESSOR_CONTROL 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBprocessor_control\fR \- Perform caller-specified operation on target processor. (Protected Interface.)
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t	processor_control\fR
+		\fB(processor_t\fR	\fIprocessor\fR,
+		\fBprocessor_info_t\fR	\fIcmd\fR,
+		\fBmach_msg_type_number_t*\fR	\fIcount\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIprocessor\fR
+[in processor send right] The processor to be controlled. \fIcmd\fR [pointer to in array of natural-sized units] An array containing the command to be applied to the processor. \fIcount\fR [in scalar] The size of the \fIcmd\fR array (in natural-sized units).
+.TP
+\fIcmd\fR
+[pointer to in array of natural-sized units] An array containing the command to be applied to the processor. \fIcount\fR [in scalar] The size of the \fIcmd\fR array (in natural-sized units).
+.TP
+\fIcount\fR
+[in scalar] The size of the \fIcmd\fR array (in natural-sized units).
+.SH DESCRIPTION
+.PP
+The \fBprocessor_control\fR function allows privileged software
+to control a
+processor in a multi-processor that so allows it.  The interpretation
+of \fIcmd\fR is machine 
+dependent.
+.SH NOTES
+.PP
+These operations are machine dependent.  They may do nothing.
+.SH RETURN VALUES
+.TP
+\fBKERN_FAILURE\fR
+The operation was not performed. A likely reason is that it is not supported on this processor.
+.SH SEE ALSO
+Functions:
+.BR processor_start (2),
+.BR processor_exit (2),
+.BR processor_info (2),
+.BR host_processors (2)

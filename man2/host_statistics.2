@@ -1,0 +1,43 @@
+.TH HOST_STATISTICS 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBhost_statistics\fR \- Return statistics for a host.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   host_statistics\fR
+                \fB(host_priv_t\fR                          \fIhost_priv\fR,
+                 \fBhost_flavor_t\fR                           \fIflavor\fR,
+                 \fBhost_info_t\fR                          \fIhost_info\fR,
+                 \fBmach_msg_type_number_t\fR         \fIhost_info_count\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIhost_priv\fR
+[in host-control send right] The control port for the host for which information is to be obtained. \fIflavor\fR [in scalar] The type of statistics desired. \fBHOST_LOAD_INFO\fR System loading statistics. The returned structure is \fBhost_load_info\fR\&. \fBHOST_VM_INFO\fR Virtual memory statistics. The returned structure is \fBvm_statistics\fR\&. \fIhost_info\fR [out structure] Statistics about the specified host. \fIhost_info_count\fR [in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units).
+.TP
+\fIflavor\fR
+[in scalar] The type of statistics desired.
+.TP
+\fBHOST_LOAD_INFO\fR
+System loading statistics. The returned structure is \fBhost_load_info\fR\&. \fBHOST_VM_INFO\fR Virtual memory statistics. The returned structure is \fBvm_statistics\fR\&.
+.TP
+\fBHOST_VM_INFO\fR
+Virtual memory statistics. The returned structure is \fBvm_statistics\fR\&.
+.TP
+\fIhost_info\fR
+[out structure] Statistics about the specified host. \fIhost_info_count\fR [in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units).
+.TP
+\fIhost_info_count\fR
+[in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units).
+.SH DESCRIPTION
+.PP
+The \fBhost_statistics\fR function returns scheduling and
+virtual memory statistics 
+concerning the host as specified by \fIflavor\fR\&.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR host_info (2),
+.BR processor_set_statistics (2)

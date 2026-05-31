@@ -1,0 +1,32 @@
+.TH TASK_SAMPLE 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBtask_sample\fR \- Sample the target task's thread program counters periodically.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   task_sample\fR
+                \fB(task_t\fR                             \fIsample_task\fR,
+                 \fBmach_port_make_send_t\fR               \fIreply_port\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIsample_task\fR
+[in task send right] Port for the task whose threads' PC are to be sampled. \fIreply_port\fR [in sample receive (to be converted to send) right] Port to which PC sample buffers are sent. A value of \fBMACH_PORT_NULL\fR stops PC sampling for the task.
+.TP
+\fIreply_port\fR
+[in sample receive (to be converted to send) right] Port to which PC sample buffers are sent. A value of \fBMACH_PORT_NULL\fR stops PC sampling for the task.
+.SH DESCRIPTION
+.PP
+The \fBtask_sample\fR function causes the program counter (PC) of the 
+specified \fIsample_task\fR (actually, all of the threads within 
+\fIsample_task\fR) to be sampled periodically (whenever one of the threads 
+happens to be running at the time of the kernel's "hardclock" interrupt).  
+The set of PC sample values obtained are saved in buffers which are sent to 
+the specified \fIreply_port\fR in \fBreceive_samples\fR messages.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR thread_sample (2),
+.BR receive_samples (2)

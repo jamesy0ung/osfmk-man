@@ -1,0 +1,128 @@
+.TH VM_REMAP 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBvm_remap\fR \- Map memory objects in one task's address space to that of another task's.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   vm_remap\fR
+                 \fB(mach_port_t\fR	           \fItarget_task\fR,
+                  \fBvm_address_t\fR	        \fItarget_address\fR,
+                  \fBvm_size_t\fR	                  \fIsize\fR,
+                  \fBvm_address_t\fR	                  \fImask\fR,
+                  \fBboolean_t\fR	              \fIanywhere\fR,
+                  \fBmach_port_t\fR	           \fIsource_task\fR,
+                  \fBvm_address_t\fR	        \fIsource_address\fR,
+                  \fBboolean_t\fR	                  \fIcopy\fR,
+                  \fBvm_prot_t\fR	        \fIcur_protection\fR,
+                  \fBvm_prot_t\fR	        \fImax_protection\fR,
+                  \fBvm_inherit_t\fR            \fIinheritance\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItarget_task\fR
+[in task send right] The port for the task in whose address space the memory is to be mapped. \fItarget_address\fR [pointer to in/out scalar] The starting address for the mapped memory in the target task. The mapped memory will start at the beginning of the page containing \fItarget_address\fR\&. If there is not enough room following the address, the kernel does not map the memory. The kernel returns the starting address actually used for the mapped memory. \fIsize\fR [in scalar] The number of bytes to map. The kernel rounds this number up to an integral number of virtual pages. \fImask\fR [in scalar] Alignment restrictions for starting address. Bits turned on in the mask will not be turned on in the starting address. \fIanywhere\fR [in scalar] Placement indicator. The valid values are: \fBTRUE\fR The kernel allocates the region in the next unused space that is sufficient within the address space. The kernel returns the starting address actually used in \fIaddress\fR\&. \fBFALSE\fR The kernel allocates the region starting at \fIaddress\fR unless that space is already allocated. \fIsource_task\fR [in task send right] The port for the task whose address space is to be mapped. \fIsource_address\fR [in scalar] The starting address for the memory to be mapped from the source task. The memory to be mapped will start at the beginning of the page containing \fIsource_address\fR\&. If not enough memory exists following the address, the kernel does not map the memory. \fIcopy\fR [in scalar] Copy indicator. If true, the kernel copies the region for the memory to the specified task's address space. If false, the region is mapped read-write. \fIcur_protection\fR [out scalar] The most restrictive current protection for the memory in the region. Valid values are obtained by or'ing together the following values: \fBVM_PROT_READ\fR Allows read access. \fBVM_PROT_WRITE\fR Allows write access. \fBVM_PROT_EXECUTE\fR Allows execute access. \fImax_protection\fR [out scalar] The most restrictive maximum protection for the memory in the region. Values are the same as for \fIcur_protection\fR\&. \fIinheritance\fR [in scalar] The initial inheritance attribute for the region. Valid values are: \fBVM_INHERIT_SHARE\fR Allows child tasks to share the region. \fBVM_INHERIT_COPY\fR Gives child tasks a copy of the region. \fBVM_INHERIT_NONE\fR Provides no access to the region for child tasks.
+.TP
+\fItarget_address\fR
+[pointer to in/out scalar] The starting address for the mapped memory in the target task. The mapped memory will start at the beginning of the page containing \fItarget_address\fR\&. If there is not enough room following the address, the kernel does not map the memory. The kernel returns the starting address actually used for the mapped memory. \fIsize\fR [in scalar] The number of bytes to map. The kernel rounds this number up to an integral number of virtual pages. \fImask\fR [in scalar] Alignment restrictions for starting address. Bits turned on in the mask will not be turned on in the starting address. \fIanywhere\fR [in scalar] Placement indicator. The valid values are: \fBTRUE\fR The kernel allocates the region in the next unused space that is sufficient within the address space. The kernel returns the starting address actually used in \fIaddress\fR\&. \fBFALSE\fR The kernel allocates the region starting at \fIaddress\fR unless that space is already allocated. \fIsource_task\fR [in task send right] The port for the task whose address space is to be mapped. \fIsource_address\fR [in scalar] The starting address for the memory to be mapped from the source task. The memory to be mapped will start at the beginning of the page containing \fIsource_address\fR\&. If not enough memory exists following the address, the kernel does not map the memory. \fIcopy\fR [in scalar] Copy indicator. If true, the kernel copies the region for the memory to the specified task's address space. If false, the region is mapped read-write. \fIcur_protection\fR [out scalar] The most restrictive current protection for the memory in the region. Valid values are obtained by or'ing together the following values: \fBVM_PROT_READ\fR Allows read access. \fBVM_PROT_WRITE\fR Allows write access. \fBVM_PROT_EXECUTE\fR Allows execute access. \fImax_protection\fR [out scalar] The most restrictive maximum protection for the memory in the region. Values are the same as for \fIcur_protection\fR\&. \fIinheritance\fR [in scalar] The initial inheritance attribute for the region. Valid values are: \fBVM_INHERIT_SHARE\fR Allows child tasks to share the region. \fBVM_INHERIT_COPY\fR Gives child tasks a copy of the region. \fBVM_INHERIT_NONE\fR Provides no access to the region for child tasks.
+.TP
+\fIsize\fR
+[in scalar] The number of bytes to map. The kernel rounds this number up to an integral number of virtual pages. \fImask\fR [in scalar] Alignment restrictions for starting address. Bits turned on in the mask will not be turned on in the starting address. \fIanywhere\fR [in scalar] Placement indicator. The valid values are: \fBTRUE\fR The kernel allocates the region in the next unused space that is sufficient within the address space. The kernel returns the starting address actually used in \fIaddress\fR\&. \fBFALSE\fR The kernel allocates the region starting at \fIaddress\fR unless that space is already allocated. \fIsource_task\fR [in task send right] The port for the task whose address space is to be mapped. \fIsource_address\fR [in scalar] The starting address for the memory to be mapped from the source task. The memory to be mapped will start at the beginning of the page containing \fIsource_address\fR\&. If not enough memory exists following the address, the kernel does not map the memory. \fIcopy\fR [in scalar] Copy indicator. If true, the kernel copies the region for the memory to the specified task's address space. If false, the region is mapped read-write. \fIcur_protection\fR [out scalar] The most restrictive current protection for the memory in the region. Valid values are obtained by or'ing together the following values: \fBVM_PROT_READ\fR Allows read access. \fBVM_PROT_WRITE\fR Allows write access. \fBVM_PROT_EXECUTE\fR Allows execute access. \fImax_protection\fR [out scalar] The most restrictive maximum protection for the memory in the region. Values are the same as for \fIcur_protection\fR\&. \fIinheritance\fR [in scalar] The initial inheritance attribute for the region. Valid values are: \fBVM_INHERIT_SHARE\fR Allows child tasks to share the region. \fBVM_INHERIT_COPY\fR Gives child tasks a copy of the region. \fBVM_INHERIT_NONE\fR Provides no access to the region for child tasks.
+.TP
+\fImask\fR
+[in scalar] Alignment restrictions for starting address. Bits turned on in the mask will not be turned on in the starting address. \fIanywhere\fR [in scalar] Placement indicator. The valid values are: \fBTRUE\fR The kernel allocates the region in the next unused space that is sufficient within the address space. The kernel returns the starting address actually used in \fIaddress\fR\&. \fBFALSE\fR The kernel allocates the region starting at \fIaddress\fR unless that space is already allocated. \fIsource_task\fR [in task send right] The port for the task whose address space is to be mapped. \fIsource_address\fR [in scalar] The starting address for the memory to be mapped from the source task. The memory to be mapped will start at the beginning of the page containing \fIsource_address\fR\&. If not enough memory exists following the address, the kernel does not map the memory. \fIcopy\fR [in scalar] Copy indicator. If true, the kernel copies the region for the memory to the specified task's address space. If false, the region is mapped read-write. \fIcur_protection\fR [out scalar] The most restrictive current protection for the memory in the region. Valid values are obtained by or'ing together the following values: \fBVM_PROT_READ\fR Allows read access. \fBVM_PROT_WRITE\fR Allows write access. \fBVM_PROT_EXECUTE\fR Allows execute access. \fImax_protection\fR [out scalar] The most restrictive maximum protection for the memory in the region. Values are the same as for \fIcur_protection\fR\&. \fIinheritance\fR [in scalar] The initial inheritance attribute for the region. Valid values are: \fBVM_INHERIT_SHARE\fR Allows child tasks to share the region. \fBVM_INHERIT_COPY\fR Gives child tasks a copy of the region. \fBVM_INHERIT_NONE\fR Provides no access to the region for child tasks.
+.TP
+\fIanywhere\fR
+[in scalar] Placement indicator. The valid values are:
+.TP
+\fBTRUE\fR
+The kernel allocates the region in the next unused space that is sufficient within the address space. The kernel returns the starting address actually used in \fIaddress\fR\&. \fBFALSE\fR The kernel allocates the region starting at \fIaddress\fR unless that space is already allocated.
+.TP
+\fBFALSE\fR
+The kernel allocates the region starting at \fIaddress\fR unless that space is already allocated.
+.TP
+\fIsource_task\fR
+[in task send right] The port for the task whose address space is to be mapped. \fIsource_address\fR [in scalar] The starting address for the memory to be mapped from the source task. The memory to be mapped will start at the beginning of the page containing \fIsource_address\fR\&. If not enough memory exists following the address, the kernel does not map the memory. \fIcopy\fR [in scalar] Copy indicator. If true, the kernel copies the region for the memory to the specified task's address space. If false, the region is mapped read-write. \fIcur_protection\fR [out scalar] The most restrictive current protection for the memory in the region. Valid values are obtained by or'ing together the following values: \fBVM_PROT_READ\fR Allows read access. \fBVM_PROT_WRITE\fR Allows write access. \fBVM_PROT_EXECUTE\fR Allows execute access. \fImax_protection\fR [out scalar] The most restrictive maximum protection for the memory in the region. Values are the same as for \fIcur_protection\fR\&. \fIinheritance\fR [in scalar] The initial inheritance attribute for the region. Valid values are: \fBVM_INHERIT_SHARE\fR Allows child tasks to share the region. \fBVM_INHERIT_COPY\fR Gives child tasks a copy of the region. \fBVM_INHERIT_NONE\fR Provides no access to the region for child tasks.
+.TP
+\fIsource_address\fR
+[in scalar] The starting address for the memory to be mapped from the source task. The memory to be mapped will start at the beginning of the page containing \fIsource_address\fR\&. If not enough memory exists following the address, the kernel does not map the memory. \fIcopy\fR [in scalar] Copy indicator. If true, the kernel copies the region for the memory to the specified task's address space. If false, the region is mapped read-write. \fIcur_protection\fR [out scalar] The most restrictive current protection for the memory in the region. Valid values are obtained by or'ing together the following values: \fBVM_PROT_READ\fR Allows read access. \fBVM_PROT_WRITE\fR Allows write access. \fBVM_PROT_EXECUTE\fR Allows execute access. \fImax_protection\fR [out scalar] The most restrictive maximum protection for the memory in the region. Values are the same as for \fIcur_protection\fR\&. \fIinheritance\fR [in scalar] The initial inheritance attribute for the region. Valid values are: \fBVM_INHERIT_SHARE\fR Allows child tasks to share the region. \fBVM_INHERIT_COPY\fR Gives child tasks a copy of the region. \fBVM_INHERIT_NONE\fR Provides no access to the region for child tasks.
+.TP
+\fIcopy\fR
+[in scalar] Copy indicator. If true, the kernel copies the region for the memory to the specified task's address space. If false, the region is mapped read-write. \fIcur_protection\fR [out scalar] The most restrictive current protection for the memory in the region. Valid values are obtained by or'ing together the following values: \fBVM_PROT_READ\fR Allows read access. \fBVM_PROT_WRITE\fR Allows write access. \fBVM_PROT_EXECUTE\fR Allows execute access. \fImax_protection\fR [out scalar] The most restrictive maximum protection for the memory in the region. Values are the same as for \fIcur_protection\fR\&. \fIinheritance\fR [in scalar] The initial inheritance attribute for the region. Valid values are: \fBVM_INHERIT_SHARE\fR Allows child tasks to share the region. \fBVM_INHERIT_COPY\fR Gives child tasks a copy of the region. \fBVM_INHERIT_NONE\fR Provides no access to the region for child tasks.
+.TP
+\fIcur_protection\fR
+[out scalar] The most restrictive current protection for the memory in the region. Valid values are obtained by or'ing together the following values:
+.TP
+\fBVM_PROT_READ\fR
+Allows read access. \fBVM_PROT_WRITE\fR Allows write access. \fBVM_PROT_EXECUTE\fR Allows execute access.
+.TP
+\fBVM_PROT_WRITE\fR
+Allows write access. \fBVM_PROT_EXECUTE\fR Allows execute access.
+.TP
+\fBVM_PROT_EXECUTE\fR
+Allows execute access.
+.TP
+\fImax_protection\fR
+[out scalar] The most restrictive maximum protection for the memory in the region. Values are the same as for \fIcur_protection\fR\&. \fIinheritance\fR [in scalar] The initial inheritance attribute for the region. Valid values are: \fBVM_INHERIT_SHARE\fR Allows child tasks to share the region. \fBVM_INHERIT_COPY\fR Gives child tasks a copy of the region. \fBVM_INHERIT_NONE\fR Provides no access to the region for child tasks.
+.TP
+\fIinheritance\fR
+[in scalar] The initial inheritance attribute for the region. Valid values are:
+.TP
+\fBVM_INHERIT_SHARE\fR
+Allows child tasks to share the region. \fBVM_INHERIT_COPY\fR Gives child tasks a copy of the region. \fBVM_INHERIT_NONE\fR Provides no access to the region for child tasks.
+.TP
+\fBVM_INHERIT_COPY\fR
+Gives child tasks a copy of the region. \fBVM_INHERIT_NONE\fR Provides no access to the region for child tasks.
+.TP
+\fBVM_INHERIT_NONE\fR
+Provides no access to the region for child tasks.
+.SH DESCRIPTION
+.PP
+The \fBvm_remap\fR function maps the memory objects underlying
+a portion of the 
+specified \fIsource_task\fR\&'s virtual address space into the address
+space belonging to 
+\fItarget_task\fR\&.  The target task can be the calling task or another
+task, identified by 
+its task kernel port.  The effect is as if the target task performed
+a \fBvm_map\fR call 
+given the same memory object, maximum protection, current
+protection, and inheritance as the source task.
+However, the two 
+tasks must reside on the same host.  The kernel maps the memory objects
+starting at \fItarget_address\fR, so that access to \fItarget_address\fR
+is as if the source task
+accessed its \fIsource_address\fR\&.
+
+The \fImask\fR parameter 
+specifies additional alignment restrictions on the kernel's 
+selection of the starting address.  Uses for this mask include:
+
+
+Forcing the memory address alignment for a mapping to be the same as the 
+alignment within the source task.
+
+Quickly finding the beginning of an allocated region by performing bit
+arithmetic on an address known to be in the region.
+
+Emulating a larger virtual page size.
+
+The \fIcur_protection\fR and \fImax_protection\fR parameters return the protection
+attributes for the mapped memory.  If all memory within the range had the same
+attributes, these attributes are returned; otherwise the call returns the most 
+restrictive values for any memory in the region.
+.SH NOTES
+.PP
+This interface is machine word length specific because of the virtual address
+parameter.
+.SH RETURN VALUES
+.TP
+\fBKERN_NO_SPACE\fR
+There is not enough space in the task's address space to allocate the new region for the memory object. \fBKERN_PROTECTION_FAILURE\fR Specified memory is valid, but the backing memory manager is not permitted by the requesting task.
+.TP
+\fBKERN_PROTECTION_FAILURE\fR
+Specified memory is valid, but the backing memory manager is not permitted by the requesting task.
+.SH SEE ALSO
+Functions:
+.BR vm_map (2),
+.BR vm_read (2),
+.BR vm_write (2)

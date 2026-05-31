@@ -1,0 +1,29 @@
+.TH HOST_SCHED_INFO 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBhost_sched_info\fR
+.SH SYNOPSIS
+.nf
+
+\fBstruct host_sched_info\fR
+\fB{\fR
+       \fBinteger_t\fR       \fImin_timeout\fR\fB;\fR
+       \fBinteger_t\fR       \fImin_quantum\fR\fB;\fR
+\fB};\fR
+
+\fBtypedef struct host_sched_info* host_sched_info_t;\fR
+.fi
+.SH FIELDS
+.TP
+\fImin_timeout\fR
+Minimum time-out, in milliseconds \fImin_quantum\fR Minimum quantum (period for which a thread can be scheduled if uninterrupted), in milliseconds
+.TP
+\fImin_quantum\fR
+Minimum quantum (period for which a thread can be scheduled if uninterrupted), in milliseconds
+.SH DESCRIPTION
+.PP
+The \fBhost_sched_info\fR structure defines the limiting
+scheduling information
+available about a host.
+.SH SEE ALSO
+Functions:
+.BR host_info (2)

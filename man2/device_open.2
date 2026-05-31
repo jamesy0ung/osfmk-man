@@ -1,0 +1,83 @@
+.TH DEVICE_OPEN 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBdevice_open\fR \- Establish a connection to a device.
+.SH SYNOPSIS
+.nf
+
+\fB#include&ltdevice/device.h>\fR
+
+\fBkern_return_t   device_open\fR
+                \fB(mach_port_t\fR                        \fImaster_port\fR,
+                 \fBmach_port_t\fR                             \fIledger\fR,
+                 \fBdev_mode_t\fR                                \fImode\fR,
+                 \fBsecurity_token_t\fR                   \fIsecurity_id\fR,
+                 \fBdev_name_t\fR                                \fIname\fR,
+                 \fBmach_port_t\fR                             \fIdevice\fR\fB);\fR
+
+
+\fB#include&ltdevice/device_request.h>\fR
+
+\fBkern_return_t   device_open_request\fR
+                \fB(mach_port_t\fR                        \fImaster_port\fR,
+                 \fBmach_port_t\fR                         \fIreply_port\fR,
+                 \fBmach_port_t\fR                             \fIledger\fR,
+                 \fBdev_mode_t\fR                                \fImode\fR,
+                 \fBsecurity_token_t\fR                   \fIsecurity_id\fR,
+                 \fBdev_name_t\fR                                \fIname\fR\fB);\fR
+
+
+\fBkern_return_t   ds_device_open_reply\fR
+                \fB(mach_port_t\fR                         \fIreply_port\fR,
+                 \fBkern_return_t\fR                      \fIreturn_code\fR,
+                 \fBmach_port_t\fR                             \fIdevice\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fImaster_port\fR
+[in device-master send right] The master device port. This port is provided to the bootstrap task. \fIreply_port\fR [in reply receive (to be converted to send-once) right] The port to which a reply is to be sent when the device is open. \fIledger\fR [pointer to a ledger send right] Resource ledger from which the device will draw its resources. \fImode\fR [in scalar] Opening mode. This is the bit-wise \fBOR\fR of the following values: \fBD_READ\fR Read access \fBD_WRITE\fR Write access \fBD_NODELAY\fR Do not delay on open \fIsecurity_id\fR [in scalar] The security ID that tasks attempting to use this device port must have. A zero value indicates all identities. \fIname\fR [pointer to in array of \fIchar\fR] Name of the device to open. \fIreturn_code\fR [in scalar] Status of the open. \fIdevice\fR [out device send right, in for asynchronous form] The returned device port.
+.TP
+\fIreply_port\fR
+[in reply receive (to be converted to send-once) right] The port to which a reply is to be sent when the device is open. \fIledger\fR [pointer to a ledger send right] Resource ledger from which the device will draw its resources. \fImode\fR [in scalar] Opening mode. This is the bit-wise \fBOR\fR of the following values: \fBD_READ\fR Read access \fBD_WRITE\fR Write access \fBD_NODELAY\fR Do not delay on open \fIsecurity_id\fR [in scalar] The security ID that tasks attempting to use this device port must have. A zero value indicates all identities. \fIname\fR [pointer to in array of \fIchar\fR] Name of the device to open. \fIreturn_code\fR [in scalar] Status of the open. \fIdevice\fR [out device send right, in for asynchronous form] The returned device port.
+.TP
+\fIledger\fR
+[pointer to a ledger send right] Resource ledger from which the device will draw its resources. \fImode\fR [in scalar] Opening mode. This is the bit-wise \fBOR\fR of the following values: \fBD_READ\fR Read access \fBD_WRITE\fR Write access \fBD_NODELAY\fR Do not delay on open \fIsecurity_id\fR [in scalar] The security ID that tasks attempting to use this device port must have. A zero value indicates all identities. \fIname\fR [pointer to in array of \fIchar\fR] Name of the device to open. \fIreturn_code\fR [in scalar] Status of the open. \fIdevice\fR [out device send right, in for asynchronous form] The returned device port.
+.TP
+\fImode\fR
+[in scalar] Opening mode. This is the bit-wise \fBOR\fR of the following values:
+.TP
+\fBD_READ\fR
+Read access \fBD_WRITE\fR Write access \fBD_NODELAY\fR Do not delay on open
+.TP
+\fBD_WRITE\fR
+Write access \fBD_NODELAY\fR Do not delay on open
+.TP
+\fBD_NODELAY\fR
+Do not delay on open
+.TP
+\fIsecurity_id\fR
+[in scalar] The security ID that tasks attempting to use this device port must have. A zero value indicates all identities. \fIname\fR [pointer to in array of \fIchar\fR] Name of the device to open. \fIreturn_code\fR [in scalar] Status of the open. \fIdevice\fR [out device send right, in for asynchronous form] The returned device port.
+.TP
+\fIname\fR
+[pointer to in array of \fIchar\fR] Name of the device to open. \fIreturn_code\fR [in scalar] Status of the open. \fIdevice\fR [out device send right, in for asynchronous form] The returned device port.
+.TP
+\fIreturn_code\fR
+[in scalar] Status of the open. \fIdevice\fR [out device send right, in for asynchronous form] The returned device port.
+.TP
+\fIdevice\fR
+[out device send right, in for asynchronous form] The returned device port.
+.SH DESCRIPTION
+.PP
+The \fBdevice_open\fR function opens a device object.  The
+open operation of the
+device is invoked, if the device is not already open.  The open
+count for the device 
+is incremented.  Each open for a device returns a port, the allowed
+operations upon which being governed by \fImode\fR\&.  The port is not
+distinct.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR device_close (2),
+.BR device_reply_server (2)

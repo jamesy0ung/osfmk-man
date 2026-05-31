@@ -1,0 +1,65 @@
+.TH VM_REGION 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBvm_region\fR \- Return description of a virtual memory region.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   vm_region\fR
+                 \fB(vm_task_t\fR                    \fItarget_task\fR,
+                  \fBvm_address_t\fR                     \fIaddress\fR,
+                  \fBvm_size_t\fR                           \fIsize\fR,
+                  \fBvm_region_flavor_t\fR                \fIflavor\fR,
+                  \fBvm_region_info_t\fR                    \fIinfo\fR,
+                  \fBmach_msg_type_number_t\fR        \fIinfo_count\fR,
+                  \fBmemory_object_name_t\fR         \fIobject_name\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItarget_task\fR
+[in task send right] The port for the task whose address space contains the region. \fIaddress\fR [pointer to in/out scalar] The address at which to start looking for a region. The function returns the starting address actually used. \fIsize\fR [out scalar] The number of bytes in the located region. The number converts to an integral number of virtual pages. \fIflavor\fR [in scalar] The type of information to be returned. Valid values are: \fBVM_REGION_BASIC_INFO\fR Basic information about the region (size, inheritance, etc.). This information is declared by the \fBvm_region_basic_info\fR structure. \fIinfo\fR [out structure] Returned region information. \fIinfo_count\fR [in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units). \fIobject_name\fR This parameter is no longer used.
+.TP
+\fIaddress\fR
+[pointer to in/out scalar] The address at which to start looking for a region. The function returns the starting address actually used. \fIsize\fR [out scalar] The number of bytes in the located region. The number converts to an integral number of virtual pages. \fIflavor\fR [in scalar] The type of information to be returned. Valid values are: \fBVM_REGION_BASIC_INFO\fR Basic information about the region (size, inheritance, etc.). This information is declared by the \fBvm_region_basic_info\fR structure. \fIinfo\fR [out structure] Returned region information. \fIinfo_count\fR [in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units). \fIobject_name\fR This parameter is no longer used.
+.TP
+\fIsize\fR
+[out scalar] The number of bytes in the located region. The number converts to an integral number of virtual pages. \fIflavor\fR [in scalar] The type of information to be returned. Valid values are: \fBVM_REGION_BASIC_INFO\fR Basic information about the region (size, inheritance, etc.). This information is declared by the \fBvm_region_basic_info\fR structure. \fIinfo\fR [out structure] Returned region information. \fIinfo_count\fR [in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units). \fIobject_name\fR This parameter is no longer used.
+.TP
+\fIflavor\fR
+[in scalar] The type of information to be returned. Valid values are:
+.TP
+\fBVM_REGION_BASIC_INFO\fR
+Basic information about the region (size, inheritance, etc.). This information is declared by the \fBvm_region_basic_info\fR structure.
+.TP
+\fIinfo\fR
+[out structure] Returned region information. \fIinfo_count\fR [in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units). \fIobject_name\fR This parameter is no longer used.
+.TP
+\fIinfo_count\fR
+[in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units). \fIobject_name\fR This parameter is no longer used.
+.TP
+\fIobject_name\fR
+This parameter is no longer used.
+.SH DESCRIPTION
+.PP
+The \fBvm_region\fR function returns information on a region
+within the specified 
+task's address space.
+The function begins looking at \fIaddress\fR and continues until it
+finds an allocated 
+region.  If the input address is within a region, the function
+uses the start of that 
+region.  The starting address for the located region is returned in \fIaddress\fR\&.
+.SH NOTES
+.PP
+This interface is machine word length specific because of the virtual address
+parameter.
+.SH RETURN VALUES
+.TP
+\fBKERN_INVALID_ADDRESS\fR
+There is no region at or beyond the specified starting address.
+.SH SEE ALSO
+Functions:
+.BR vm_allocate (2),
+.BR vm_deallocate (2),
+.BR vm_inherit (2),
+.BR vm_protect (2),
+.BR vm_behavior_set (2)

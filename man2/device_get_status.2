@@ -1,0 +1,45 @@
+.TH DEVICE_GET_STATUS 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBdevice_get_status\fR \- Return the current device status.
+.SH SYNOPSIS
+.nf
+
+\fB#include< device/device.h>\fR
+
+\fBkern_return_t   device_get_status\fR
+                \fB(mach_port_t\fR                             \fIdevice\fR,
+                 \fBdev_flavor_t\fR                            \fIflavor\fR,
+                 \fBdev_status_t\fR                            \fIstatus\fR,
+                 \fBmach_msg_type_number_t\fR           \fI*status_count\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIdevice\fR
+[in device send right] A device port to the device to be interrogated. \fIflavor\fR [in scalar] The type of status information requested. \fIstatus\fR [out array of natural-sized units] The returned device status. \fIstatus_count\fR [pointer to in/out scalar] On input, the reserved size of \fIstatus\fR; on output, the size of the returned device status (in natural-sized units).
+.TP
+\fIflavor\fR
+[in scalar] The type of status information requested. \fIstatus\fR [out array of natural-sized units] The returned device status. \fIstatus_count\fR [pointer to in/out scalar] On input, the reserved size of \fIstatus\fR; on output, the size of the returned device status (in natural-sized units).
+.TP
+\fIstatus\fR
+[out array of natural-sized units] The returned device status. \fIstatus_count\fR [pointer to in/out scalar] On input, the reserved size of \fIstatus\fR; on output, the size of the returned device status (in natural-sized units).
+.TP
+\fIstatus_count\fR
+[pointer to in/out scalar] On input, the reserved size of \fIstatus\fR; on output, the size of the returned device status (in natural-sized units).
+.SH DESCRIPTION
+.PP
+The \fBdevice_get_status\fR function returns status information
+pertaining to an open device.  The possible values for \fIflavor\fR as well 
+as the meaning of the returned status information is device dependent.
+.SH RETURN VALUES
+.TP
+\fBD_DEVICE_DOWN\fR
+Device has been shut down \fBD_NO_SUCH_DEVICE\fR No device with that name, or the device is not operational. \fBD_OUT_OF_BAND\fR Out-of-band condition occurred on device (such as typing \\*L-C\\*O)
+.TP
+\fBD_NO_SUCH_DEVICE\fR
+No device with that name, or the device is not operational. \fBD_OUT_OF_BAND\fR Out-of-band condition occurred on device (such as typing \\*L-C\\*O)
+.TP
+\fBD_OUT_OF_BAND\fR
+Out-of-band condition occurred on device (such as typing \\*L-C\\*O)
+.SH SEE ALSO
+Functions:
+.BR device_set_status (2)

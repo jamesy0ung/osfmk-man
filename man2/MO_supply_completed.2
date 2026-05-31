@@ -1,0 +1,77 @@
+.TH MEMORY_OBJECT_SUPPLY_COMPLETED 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBmemory_object_supply_completed\fR
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   memory_object_supply_completed\fR
+                \fB(memory_object_t\fR                     \fIreply_port\fR,
+                 \fBmemory_object_control_t\fR         \fImemory_control\fR,
+                 \fBvm_offset_t\fR                             \fIoffset\fR,
+                 \fBvm_size_t\fR                               \fIlength\fR,
+                 \fBkern_return_t\fR                           \fIresult\fR,
+                 \fBvm_offset_t\fR                       \fIerror_offset\fR\fB);\fR
+
+
+\fBkern_return_t   seqnos_memory_object_supply_completed\fR
+                \fB(memory_object_t\fR                     \fIreply_port\fR,
+                 \fBmach_port_seqno_t\fR                        \fIseqno\fR,
+                 \fBmemory_object_control_t\fR         \fImemory_control\fR,
+                 \fBvm_offset_t\fR                             \fIoffset\fR,
+                 \fBvm_size_t\fR                               \fIlength\fR,
+                 \fBkern_return_t\fR                           \fIresult\fR,
+                 \fBvm_offset_t\fR                       \fIerror_offset\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIreply_port\fR
+[in reply (receive) right] The port supplied in the corresponding \fBmemory_object_data_supply\fR call. \fIseqno\fR [in scalar] The sequence number of this message relative to the port named in the \fBmemory_object_data_supply\fR call. \fImemory_control\fR [in memory-cache-control send right] The memory cache control port to be used for a response by the memory manager. If the memory object has been supplied to more than one kernel, this parameter identifies the kernel that is making the call. \fIoffset\fR [in scalar] The offset within the memory object from the corresponding data supply call. \fIlength\fR [in scalar] The number of bytes accepted. The number converts to an integral number of memory object pages. \fIresult\fR [in scalar] A kernel return code indicating the result of the supply operation, possibly \fBKERN_SUCCESS\fR\&. \fBKERN_MEMORY_PRESENT\fR is currently the only error returned; other errors (invalid arguments, for example) abort the data supply operation. \fIerror_offset\fR [in scalar] The offset within the memory object where the first error occurred.
+.TP
+\fIseqno\fR
+[in scalar] The sequence number of this message relative to the port named in the \fBmemory_object_data_supply\fR call. \fImemory_control\fR [in memory-cache-control send right] The memory cache control port to be used for a response by the memory manager. If the memory object has been supplied to more than one kernel, this parameter identifies the kernel that is making the call. \fIoffset\fR [in scalar] The offset within the memory object from the corresponding data supply call. \fIlength\fR [in scalar] The number of bytes accepted. The number converts to an integral number of memory object pages. \fIresult\fR [in scalar] A kernel return code indicating the result of the supply operation, possibly \fBKERN_SUCCESS\fR\&. \fBKERN_MEMORY_PRESENT\fR is currently the only error returned; other errors (invalid arguments, for example) abort the data supply operation. \fIerror_offset\fR [in scalar] The offset within the memory object where the first error occurred.
+.TP
+\fImemory_control\fR
+[in memory-cache-control send right] The memory cache control port to be used for a response by the memory manager. If the memory object has been supplied to more than one kernel, this parameter identifies the kernel that is making the call. \fIoffset\fR [in scalar] The offset within the memory object from the corresponding data supply call. \fIlength\fR [in scalar] The number of bytes accepted. The number converts to an integral number of memory object pages. \fIresult\fR [in scalar] A kernel return code indicating the result of the supply operation, possibly \fBKERN_SUCCESS\fR\&. \fBKERN_MEMORY_PRESENT\fR is currently the only error returned; other errors (invalid arguments, for example) abort the data supply operation. \fIerror_offset\fR [in scalar] The offset within the memory object where the first error occurred.
+.TP
+\fIoffset\fR
+[in scalar] The offset within the memory object from the corresponding data supply call. \fIlength\fR [in scalar] The number of bytes accepted. The number converts to an integral number of memory object pages. \fIresult\fR [in scalar] A kernel return code indicating the result of the supply operation, possibly \fBKERN_SUCCESS\fR\&. \fBKERN_MEMORY_PRESENT\fR is currently the only error returned; other errors (invalid arguments, for example) abort the data supply operation. \fIerror_offset\fR [in scalar] The offset within the memory object where the first error occurred.
+.TP
+\fIlength\fR
+[in scalar] The number of bytes accepted. The number converts to an integral number of memory object pages. \fIresult\fR [in scalar] A kernel return code indicating the result of the supply operation, possibly \fBKERN_SUCCESS\fR\&. \fBKERN_MEMORY_PRESENT\fR is currently the only error returned; other errors (invalid arguments, for example) abort the data supply operation. \fIerror_offset\fR [in scalar] The offset within the memory object where the first error occurred.
+.TP
+\fIresult\fR
+[in scalar] A kernel return code indicating the result of the supply operation, possibly \fBKERN_SUCCESS\fR\&. \fBKERN_MEMORY_PRESENT\fR is currently the only error returned; other errors (invalid arguments, for example) abort the data supply operation. \fIerror_offset\fR [in scalar] The offset within the memory object where the first error occurred.
+.TP
+\fIerror_offset\fR
+[in scalar] The offset within the memory object where the first error occurred.
+.SH DESCRIPTION
+.PP
+A \fBmemory_object_supply_completed\fR function is called
+as the result of a
+kernel message confirming the kernel's action in response to a 
+\fBmemory_object_data_supply\fR call from the memory manager.
+
+When the kernel accepts the pages, it calls 
+\fBmemory_object_supply_completed\fR 
+(asynchronously) using the port explicitly provided in the
+\fBmemory_object_data_supply\fR call.  Because the data supply
+call can provide multiple pages, not 
+all of which the kernel may necessarily accept and some of which the kernel 
+may have to return to the manager (if precious), the kernel provides this
+response.  If the kernel does not accept all of the pages in
+the data supply message, 
+it will indicate so in the completion response.  If the pages not accepted are
+precious, they will be returned (in \fBmemory_object_data_return\fR
+messages) before 
+it sends this completion message.  The completion call includes the offset and 
+length values from the supply request to distinguish it from other supply
+requests.
+RETURN VALUES
+
+Only generic errors apply.
+RELATED INFORMATION
+
+Functions:
+\fBmemory_object_data_supply\fR,
+\fBmemory_object_server\fR,
+\fBseqnos_memory_object_server\fR\&.

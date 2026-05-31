@@ -1,0 +1,35 @@
+.TH PROCESSOR_SET_LOAD_INFO 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBprocessor_set_load_info\fR
+.SH SYNOPSIS
+.nf
+
+\fBstruct processor_set_load_info\fR
+\fB{\fR
+       \fBint\fR            \fItask_count\fR\fB;\fR
+       \fBint\fR          \fIthread_count\fR\fB;\fR
+       \fBinteger_t\fR    \fIload_average\fR\fB;\fR
+       \fBinteger_t\fR     \fImach_factor\fR\fB;\fR
+\fB};\fR
+
+\fBtypedef struct processor_set_load_info* processor_set_load_info_t;\fR
+.fi
+.SH FIELDS
+.TP
+\fItask_count\fR
+Number of tasks currently assigned to this processor set \fIthread_count\fR Number of threads currently assigned to this processor set \fIload_average\fR Average number of runnable processes divided by number of CPUs \fImach_factor\fR The processing resources available to a new thread\\(emthe number of CPUs divided by (1 + the number of threads)
+.TP
+\fIthread_count\fR
+Number of threads currently assigned to this processor set \fIload_average\fR Average number of runnable processes divided by number of CPUs \fImach_factor\fR The processing resources available to a new thread\\(emthe number of CPUs divided by (1 + the number of threads)
+.TP
+\fIload_average\fR
+Average number of runnable processes divided by number of CPUs \fImach_factor\fR The processing resources available to a new thread\\(emthe number of CPUs divided by (1 + the number of threads)
+.TP
+\fImach_factor\fR
+The processing resources available to a new thread\\(emthe number of CPUs divided by (1 + the number of threads)
+.SH DESCRIPTION
+.PP
+The \fBprocessor_set_load_info\fR structure defines the scheduling
+statistics
+maintained for a processor set.
+.SH SEE ALSO

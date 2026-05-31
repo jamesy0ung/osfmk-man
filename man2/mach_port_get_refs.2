@@ -1,0 +1,47 @@
+.TH MACH_PORT_GET_REFS 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBmach_port_get_refs\fR \- Return the current count of user references on the target port right.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   mach_port_get_refs\fR
+                \fB(ipc_space_t\fR                               \fItask\fR,
+                 \fBmach_port_name_t\fR                          \fIname\fR,
+                 \fBmach_port_right_t\fR                        \fIright\fR,
+                 \fBmach_port_urefs_t\fR                        \fI*refs\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItask\fR
+[in task send right] The task holding the right. \fIname\fR [in scalar] The task's name for the right. \fIright\fR [in scalar] The type of right/entity being examined: \fBMACH_PORT_RIGHT_SEND\fR \fBMACH_PORT_RIGHT_RECEIVE\fR \fBMACH_PORT_RIGHT_SEND_ONCE\fR \fBMACH_PORT_RIGHT_PORT_SET\fR \fBMACH_PORT_RIGHT_DEAD_NAME\fR \fIrefs\fR [out scalar] Number of user references.
+.TP
+\fIname\fR
+[in scalar] The task's name for the right. \fIright\fR [in scalar] The type of right/entity being examined: \fBMACH_PORT_RIGHT_SEND\fR \fBMACH_PORT_RIGHT_RECEIVE\fR \fBMACH_PORT_RIGHT_SEND_ONCE\fR \fBMACH_PORT_RIGHT_PORT_SET\fR \fBMACH_PORT_RIGHT_DEAD_NAME\fR \fIrefs\fR [out scalar] Number of user references.
+.TP
+\fIright\fR
+[in scalar] The type of right/entity being examined:
+.TP
+\fIrefs\fR
+[out scalar] Number of user references.
+.SH DESCRIPTION
+.PP
+The \fBmach_port_get_refs\fR function returns the number
+of user references a task 
+has for a right.
+
+If \fIname\fR denotes a right, but not the type of right specified,
+then zero is returned. 
+Otherwise a positive number of user references is returned.  Note a name may
+simultaneously denote send and receive rights.  The number of references for
+send-once rights is always one.
+NOTES
+
+This interface is machine word length specific because of the port name
+parameter.
+RETURN VALUES
+.TP
+\fBKERN_INVALID_NAME\fR
+\fIname\fR did not denote a right.
+.SH SEE ALSO
+Functions:
+.BR mach_port_mod_refs (2)

@@ -1,0 +1,74 @@
+.TH THREAD_BASIC_INFO 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBthread_basic_info\fR
+.SH SYNOPSIS
+.nf
+
+\fBstruct thread_basic_info\fR
+\fB{\fR
+       \fBtime_value_t\fR     \fIuser_time\fR\fB;\fR
+       \fBtime_value_t\fR   \fIsystem_time\fR\fB;\fR
+       \fBinteger_t\fR        \fIcpu_usage\fR\fB;\fR
+       \fBpolicy_t\fR            \fIpolicy\fR\fB;\fR
+       \fBinteger_t\fR        \fIrun_state\fR\fB;\fR
+       \fBinteger_t\fR            \fIflags\fR\fB;\fR
+       \fBinteger_t\fR    \fIsuspend_count\fR\fB;\fR
+       \fBinteger_t\fR       \fIsleep_time\fR\fB;\fR
+\fB};\fR
+
+\fBtypedef struct thread_basic_info* thread_basic_info_t;\fR
+.fi
+.SH FIELDS
+.TP
+\fIuser_time\fR
+The total user run time for the thread. \fIsystem_time\fR The total system run time for the thread. \fIcpu_usage\fR Scaled \fBCPU\fR usage percentage for the thread. \fIpolicy\fR Scheduling policy in effect \fIrun_state\fR The thread's run state. Possible values are: \fBTH_STATE_RUNNING\fR The thread is running normally. \fBTH_STATE_STOPPED\fR The thread is stopped. \fBTH_STATE_WAITING\fR The thread is waiting normally. \fBTH_STATE_UNINTERRUPTIBLE\fR The thread is in an un-interruptible wait state. \fBTH_STATE_HALTED\fR The thread is halted at a clean point. \fIflags\fR Swap/idle flags for the thread. Possible values are: \fBTH_FLAGS_SWAPPED\fR The thread is swapped out. \fBTH_FLAGS_IDLE\fR The thread is an idle thread. \fIsuspend_count\fR The current suspend count for the thread. \fIsleep_time\fR The number of seconds that the thread has been sleeping.
+.TP
+\fIsystem_time\fR
+The total system run time for the thread. \fIcpu_usage\fR Scaled \fBCPU\fR usage percentage for the thread. \fIpolicy\fR Scheduling policy in effect \fIrun_state\fR The thread's run state. Possible values are: \fBTH_STATE_RUNNING\fR The thread is running normally. \fBTH_STATE_STOPPED\fR The thread is stopped. \fBTH_STATE_WAITING\fR The thread is waiting normally. \fBTH_STATE_UNINTERRUPTIBLE\fR The thread is in an un-interruptible wait state. \fBTH_STATE_HALTED\fR The thread is halted at a clean point. \fIflags\fR Swap/idle flags for the thread. Possible values are: \fBTH_FLAGS_SWAPPED\fR The thread is swapped out. \fBTH_FLAGS_IDLE\fR The thread is an idle thread. \fIsuspend_count\fR The current suspend count for the thread. \fIsleep_time\fR The number of seconds that the thread has been sleeping.
+.TP
+\fIcpu_usage\fR
+Scaled \fBCPU\fR usage percentage for the thread. \fIpolicy\fR Scheduling policy in effect \fIrun_state\fR The thread's run state. Possible values are: \fBTH_STATE_RUNNING\fR The thread is running normally. \fBTH_STATE_STOPPED\fR The thread is stopped. \fBTH_STATE_WAITING\fR The thread is waiting normally. \fBTH_STATE_UNINTERRUPTIBLE\fR The thread is in an un-interruptible wait state. \fBTH_STATE_HALTED\fR The thread is halted at a clean point. \fIflags\fR Swap/idle flags for the thread. Possible values are: \fBTH_FLAGS_SWAPPED\fR The thread is swapped out. \fBTH_FLAGS_IDLE\fR The thread is an idle thread. \fIsuspend_count\fR The current suspend count for the thread. \fIsleep_time\fR The number of seconds that the thread has been sleeping.
+.TP
+\fIpolicy\fR
+Scheduling policy in effect \fIrun_state\fR The thread's run state. Possible values are: \fBTH_STATE_RUNNING\fR The thread is running normally. \fBTH_STATE_STOPPED\fR The thread is stopped. \fBTH_STATE_WAITING\fR The thread is waiting normally. \fBTH_STATE_UNINTERRUPTIBLE\fR The thread is in an un-interruptible wait state. \fBTH_STATE_HALTED\fR The thread is halted at a clean point. \fIflags\fR Swap/idle flags for the thread. Possible values are: \fBTH_FLAGS_SWAPPED\fR The thread is swapped out. \fBTH_FLAGS_IDLE\fR The thread is an idle thread. \fIsuspend_count\fR The current suspend count for the thread. \fIsleep_time\fR The number of seconds that the thread has been sleeping.
+.TP
+\fIrun_state\fR
+The thread's run state. Possible values are:
+.TP
+\fBTH_STATE_RUNNING\fR
+The thread is running normally. \fBTH_STATE_STOPPED\fR The thread is stopped. \fBTH_STATE_WAITING\fR The thread is waiting normally. \fBTH_STATE_UNINTERRUPTIBLE\fR The thread is in an un-interruptible wait state. \fBTH_STATE_HALTED\fR The thread is halted at a clean point.
+.TP
+\fBTH_STATE_STOPPED\fR
+The thread is stopped. \fBTH_STATE_WAITING\fR The thread is waiting normally. \fBTH_STATE_UNINTERRUPTIBLE\fR The thread is in an un-interruptible wait state. \fBTH_STATE_HALTED\fR The thread is halted at a clean point.
+.TP
+\fBTH_STATE_WAITING\fR
+The thread is waiting normally. \fBTH_STATE_UNINTERRUPTIBLE\fR The thread is in an un-interruptible wait state. \fBTH_STATE_HALTED\fR The thread is halted at a clean point.
+.TP
+\fBTH_STATE_UNINTERRUPTIBLE\fR
+The thread is in an un-interruptible wait state. \fBTH_STATE_HALTED\fR The thread is halted at a clean point.
+.TP
+\fBTH_STATE_HALTED\fR
+The thread is halted at a clean point.
+.TP
+\fIflags\fR
+Swap/idle flags for the thread. Possible values are:
+.TP
+\fBTH_FLAGS_SWAPPED\fR
+The thread is swapped out. \fBTH_FLAGS_IDLE\fR The thread is an idle thread.
+.TP
+\fBTH_FLAGS_IDLE\fR
+The thread is an idle thread.
+.TP
+\fIsuspend_count\fR
+The current suspend count for the thread. \fIsleep_time\fR The number of seconds that the thread has been sleeping.
+.TP
+\fIsleep_time\fR
+The number of seconds that the thread has been sleeping.
+.SH DESCRIPTION
+.PP
+The \fBthread_basic_info\fR structure defines the basic information
+array for threads. 
+The \fBthread_info\fR function returns this array for a specified thread.
+.SH SEE ALSO
+Functions:
+.BR thread_info (2)

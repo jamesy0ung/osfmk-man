@@ -1,0 +1,63 @@
+.TH VM_BEHAVIOR_SET 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBvm_behavior_set\fR \- Specify expected access patterns for the target VM region.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   vm_behavior_set\fR
+                \fB(vm_task_t\fR                          \fItarget_task\fR,
+                 \fBvm_address_t\fR                           \fIaddress\fR,
+                 \fBvm_size_t\fR                                 \fIsize\fR,
+                 \fBvm_behavior_t\fR                         \fIbehavior\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItarget_task\fR
+[in task send right] The port for the task in whose address space the memory object behavior is to be set. \fIaddress\fR [in scalar] The starting address for the memory region. \fIsize\fR [in scalar] The number of bytes in the region. \fIbehavior\fR [in scalar] The expected reference pattern for the memory. Possible values are: \fBVM_BEHAVIOR_DEFAULT\fR The system's default behavior. Assumes strong locality of reference, so LRU page replacement, possibly with pre-fetch, would be appropriate. \fBVM_BEHAVIOR_RANDOM\fR No particular order expected. Assumes weak locality of reference, so LRU page replacement may be ineffective. \fBVM_BEHAVIOR_SEQUENTIAL\fR Forward sequential order. \fBVM_BEHAVIOR_RSEQNTL\fR Reverse sequential order.
+.TP
+\fIaddress\fR
+[in scalar] The starting address for the memory region. \fIsize\fR [in scalar] The number of bytes in the region. \fIbehavior\fR [in scalar] The expected reference pattern for the memory. Possible values are: \fBVM_BEHAVIOR_DEFAULT\fR The system's default behavior. Assumes strong locality of reference, so LRU page replacement, possibly with pre-fetch, would be appropriate. \fBVM_BEHAVIOR_RANDOM\fR No particular order expected. Assumes weak locality of reference, so LRU page replacement may be ineffective. \fBVM_BEHAVIOR_SEQUENTIAL\fR Forward sequential order. \fBVM_BEHAVIOR_RSEQNTL\fR Reverse sequential order.
+.TP
+\fIsize\fR
+[in scalar] The number of bytes in the region. \fIbehavior\fR [in scalar] The expected reference pattern for the memory. Possible values are: \fBVM_BEHAVIOR_DEFAULT\fR The system's default behavior. Assumes strong locality of reference, so LRU page replacement, possibly with pre-fetch, would be appropriate. \fBVM_BEHAVIOR_RANDOM\fR No particular order expected. Assumes weak locality of reference, so LRU page replacement may be ineffective. \fBVM_BEHAVIOR_SEQUENTIAL\fR Forward sequential order. \fBVM_BEHAVIOR_RSEQNTL\fR Reverse sequential order.
+.TP
+\fIbehavior\fR
+[in scalar] The expected reference pattern for the memory. Possible values are:
+.TP
+\fBVM_BEHAVIOR_DEFAULT\fR
+The system's default behavior. Assumes strong locality of reference, so LRU page replacement, possibly with pre-fetch, would be appropriate. \fBVM_BEHAVIOR_RANDOM\fR No particular order expected. Assumes weak locality of reference, so LRU page replacement may be ineffective. \fBVM_BEHAVIOR_SEQUENTIAL\fR Forward sequential order. \fBVM_BEHAVIOR_RSEQNTL\fR Reverse sequential order.
+.TP
+\fBVM_BEHAVIOR_RANDOM\fR
+No particular order expected. Assumes weak locality of reference, so LRU page replacement may be ineffective. \fBVM_BEHAVIOR_SEQUENTIAL\fR Forward sequential order. \fBVM_BEHAVIOR_RSEQNTL\fR Reverse sequential order.
+.TP
+\fBVM_BEHAVIOR_SEQUENTIAL\fR
+Forward sequential order. \fBVM_BEHAVIOR_RSEQNTL\fR Reverse sequential order.
+.TP
+\fBVM_BEHAVIOR_RSEQNTL\fR
+Reverse sequential order.
+.SH DESCRIPTION
+.PP
+The \fBvm_behavior_set\fR function informs the kernel of
+the expected access
+pattern for a region of memory.  The kernel uses this information
+to bias its prefetch and page
+replacement algorithms.
+
+The region starts at the beginning of the virtual page containing
+\fIaddress\fR; it ends at the end of the virtual page containing 
+\fIaddress\fR + \fIsize\fR - 1.  Because of this 
+rounding to virtual page boundaries, the amount of memory affected may be 
+greater than \fIsize\fR\&.  Use \fBhost_page_size\fR
+to find the current virtual page size.
+NOTES
+
+This interface is machine word length specific because of the virtual address
+parameter.
+RETURN VALUES
+.TP
+\fBKERN_INVALID_ADDRESS\fR
+The specified address is illegal or reserved.
+.SH SEE ALSO
+Functions:
+.BR vm_region (2),
+.BR host_page_size (2)

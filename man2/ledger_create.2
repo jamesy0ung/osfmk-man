@@ -1,0 +1,51 @@
+.TH LEDGER_CREATE 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBledger_create\fR \- Create a subordinate ledger.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   ledger_create\fR
+                \fB(ledger_port_t\fR                    \fIparent_ledger\fR,
+                 \fBledger_port_t\fR                    \fIledger_ledger\fR,
+                 \fBledger_port_t\fR                     \fIchild_ledger\fR,
+                 \fBledger_item_t\fR                         \fItransfer\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIparent_ledger\fR
+[in ledger send right] The parent ledger. \fIledger_ledger\fR [in ledger send right] The wired kernel memory ledger providing the space from which the ledger itself is drawn. \fIchild_ledger\fR [out ledger send right] The new child ledger, of the same resource type as the parent ledger. \fItransfer\fR [in scalar] The resource amount to transfer to the new ledger.
+.TP
+\fIledger_ledger\fR
+[in ledger send right] The wired kernel memory ledger providing the space from which the ledger itself is drawn. \fIchild_ledger\fR [out ledger send right] The new child ledger, of the same resource type as the parent ledger. \fItransfer\fR [in scalar] The resource amount to transfer to the new ledger.
+.TP
+\fIchild_ledger\fR
+[out ledger send right] The new child ledger, of the same resource type as the parent ledger. \fItransfer\fR [in scalar] The resource amount to transfer to the new ledger.
+.TP
+\fItransfer\fR
+[in scalar] The resource amount to transfer to the new ledger.
+.SH DESCRIPTION
+.PP
+The \fBledger_create\fR function creates a subordinate ledger.
+Resource limits can be 
+transferred from the parent ledger.  The child ledger itself
+is accounted against 
+the \fIledger_ledger\fR\&.  A new ledger inherits the remote service port.
+.SH NOTES
+.PP
+This interface is not implemented in OSF/1 R1.3.
+
+A ledger limit of \fBLEDGER_ITEM_INFINITE\fR allows any amount (even
+infinity) to be withdrawn.  The root ledger has such a limit.
+RETURN VALUES
+.TP
+\fBKERN_RESOURCE_SHORTAGE\fR
+Transferring the resources would cause the parent ledger to exceed its limits. \fBKERN_INVALID_LEDGER\fR \fIledger_ledger\fR is not a wired kernel memory ledger.
+.TP
+\fBKERN_INVALID_LEDGER\fR
+\fIledger_ledger\fR is not a wired kernel memory ledger.
+.SH SEE ALSO
+Functions:
+.BR ledger_transfer (2),
+.BR ledger_terminate (2),
+.BR ledger_read (2),
+.BR ledger_set_remote (2)

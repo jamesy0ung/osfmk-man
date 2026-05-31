@@ -1,0 +1,114 @@
+.TH THREAD_SWITCH 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBthread_switch\fR \- Cause context switch with options.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   thread_switch\fR
+                \fB(mach_port_t\fR                         \fInew_thread\fR,
+                 \fBint\fR                                     \fIoption\fR,
+                 \fBmach_msg_timeout_t\fR                        \fItime\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fInew_thread\fR
+[in thread send right] Thread to which the processor should switch context. \fIoption\fR [in scalar] Options applicable to the context switch. \fItime\fR [in scalar] Time duration during which the thread should be affected by \fIoption\fR\&.
+.TP
+\fIoption\fR
+[in scalar] Options applicable to the context switch. \fItime\fR [in scalar] Time duration during which the thread should be affected by \fIoption\fR\&.
+.TP
+\fItime\fR
+[in scalar] Time duration during which the thread should be affected by \fIoption\fR\&.
+.SH DESCRIPTION
+.PP
+The \fBthread_switch\fR function provides low-level access
+to the scheduler's
+context switching code.  \fInew_thread\fR is a hint that implements
+hand-off scheduling. 
+The operating system will attempt to switch directly to the new thread 
+(bypassing the normal logic that selects the next thread to run) 
+if possible.  Since this is a hint, it may be incorrect; it is ignored if it 
+doesn't specify a thread on the same host as the current thread or if 
+the scheduler cannot switch to that thread (i.e., 
+not runable or already running on another processor).  In this
+case, the normal 
+logic to select the next thread to run is used; the current thread
+may continue 
+running if there is no other appropriate thread to run.
+
+The \fIoption\fR argument specifies the interpretation and use of \fItime\fR\&.
+The possible values (from \\*L\\*O) are:
+
+ \fBSWITCH_OPTION_NONE\fR
+
+The \fItime\fR argument is ignored.
+ \fBSWITCH_OPTION_WAIT\fR
+
+The thread is blocked for the specified \fItime\fR\&.  This wait cannot be
+canceled by \fBthread_resume\fR; 
+only \fBthread_abort\fR can terminate this wait.
+ \fBSWITCH_OPTION_DEPRESS\fR
+
+The thread's scheduling attributes are temporarily set so as to provide 
+it with the lowest possible service for duration \fItime\fR\&.  The scheduling
+depression is aborted when \fItime\fR has passed, when the current thread is 
+next run (either via hand-off scheduling or because the processor set 
+has nothing better to do), or when \fBthread_abort\fR or
+\fBthread_depress_abort\fR is applied to the current thread.
+Changing the thread's scheduling attributes (via \fBthread_policy\fR) 
+will not affect this depression.
+ \fBSWITCH_OPTION_IDLE\fR
+
+This option is similar to \fBSWITCH_OPTION_DEPRESS\fR however, the 
+thread's scheduling attributes are temporarily set so as to place it 
+at a service level that is below all runnable threads for 
+duration \fItime\fR\&.  The scheduling depression is aborted 
+when \fItime\fR has passed, when the current thread is 
+next run (either via hand-off scheduling or because the processor set 
+has nothing better to do), or when \fBthread_abort\fR or
+\fBthread_depress_abort\fR is applied to the current thread.
+Changing the thread's scheduling attributes (via \fBthread_policy\fR) 
+will not affect this depression.
+
+
+The minimum time and units of time can be obtained as the \fImin_timeout\fR 
+value from the \fBHOST_SCHED_INFO\fR flavor of \fBhost_info\fR\&.
+NOTES
+
+\fBthread_switch\fR is often called when the current thread
+can proceed no further 
+for some reason; the various options and arguments allow information about 
+this reason to be transmitted to the kernel.  The \fInew_thread\fR
+argument (hand-off 
+scheduling) is useful when the identity of the thread that must make progress
+before the current thread runs again is known.  The \fBSWITCH_OPTION_WAIT\fR
+option is used when the amount of time that the current thread
+must wait before it 
+can do anything useful can be estimated and is fairly short,
+especially when the 
+identity of the thread for which this thread must wait is not known.
+CAUTIONS
+
+Users should beware of calling \fBthread_switch\fR with an
+invalid hint (e.g., \fBTHREAD_NULL\fR) and no option.  
+Because the time-sharing scheduler varies the 
+priority of threads based on usage, this may result in a waste
+of CPU time if the 
+thread that must be run is of lower priority.  The use of the 
+\fBSWITCH_OPTION_DEPRESS\fR option in this situation is highly recommended.
+
+\fBthread_switch\fR ignores policies.  Users relying on the
+preemption semantics of a 
+fixed time policy should be aware that \fBthread_switch\fR
+ignores these semantics; 
+it will run the specified \fInew_thread\fR independent of its scheduling
+attributes and 
+those of any threads that could run instead.
+RETURN VALUES
+
+Only generic errors apply.
+RELATED INFORMATION
+
+Functions:
+\fBthread_abort\fR,
+\fBthread_depress_abort\fR\&.

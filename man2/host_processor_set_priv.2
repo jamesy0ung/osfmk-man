@@ -1,0 +1,35 @@
+.TH HOST_PROCESSOR_SET_PRIV 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBhost_processor_set_priv\fR \- Translate a processor set name port
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   host_processor_set_priv\fR
+                \fB(host_priv_t\fR                          \fIhost_priv\fR,
+                 \fBprocessor_set_name_t\fR                  \fIset_name\fR,
+                 \fBprocessor_set_t\fR                  \fIprocessor_set\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIhost_priv\fR
+[in host-control send right] The control port for the host for which the processor set is desired. \fIset_name\fR [in processor-set-name send right] The name port for the processor set desired. \fIprocessor_set\fR [out processor-set-control send right] The returned processor set control port.
+.TP
+\fIset_name\fR
+[in processor-set-name send right] The name port for the processor set desired. \fIprocessor_set\fR [out processor-set-control send right] The returned processor set control port.
+.TP
+\fIprocessor_set\fR
+[out processor-set-control send right] The returned processor set control port.
+.SH DESCRIPTION
+.PP
+The \fBhost_processor_set_priv\fR function returns send rights
+for the control port 
+for a specified processor set currently existing on \fIhost_priv\fR\&.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR host_processor_sets (2),
+.BR processor_set_create (2),
+.BR processor_set_tasks (2),
+.BR processor_set_threads (2)

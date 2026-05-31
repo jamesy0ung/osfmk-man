@@ -1,0 +1,52 @@
+.TH MACH_PORT_ALLOCATE_QOS 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBmach_port_allocate_qos\fR \- Allocate a port with specified "quality of service."
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t	mach_port_allocate_qos\fR
+		\fB(ipc_space_t\fR	\fItask\fR,
+		\fBmach_port_right_t\fR	\fIright\fR,
+		\fBmach_port_qos_t\fR	\fIqos\fR,
+		\fBmach_port_name_t*\fR	\fIname\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItask\fR
+[in task send right] The task acquiring the port right to the allocated port. \fIright\fR [in scalar] The type of port right to map to the allocated port. \fIqos\fR [pointer to an in/out structure] Structure used to specify the desired "quality of service." This structure indicates whether or not the caller is providing a name for the port and whether or not the port will exhibit realtime behavior. \fIname\fR [in/out scalar] The name of the installed port right, either specified by the caller or chosen by the system.
+.TP
+\fIright\fR
+[in scalar] The type of port right to map to the allocated port. \fIqos\fR [pointer to an in/out structure] Structure used to specify the desired "quality of service." This structure indicates whether or not the caller is providing a name for the port and whether or not the port will exhibit realtime behavior. \fIname\fR [in/out scalar] The name of the installed port right, either specified by the caller or chosen by the system.
+.TP
+\fIqos\fR
+[pointer to an in/out structure] Structure used to specify the desired "quality of service." This structure indicates whether or not the caller is providing a name for the port and whether or not the port will exhibit realtime behavior. \fIname\fR [in/out scalar] The name of the installed port right, either specified by the caller or chosen by the system.
+.TP
+\fIname\fR
+[in/out scalar] The name of the installed port right, either specified by the caller or chosen by the system.
+.SH DESCRIPTION
+.PP
+The \fBmach_port_allocate_qos\fR function allocates a port with
+caller-specified "quality of service" characteristics with or without a
+caller-specified name; in other words, the caller may specify a desired name
+or it may let the kernel generate the name.  The new port is capable of
+supporting full Mach port semantics (i.e no-more-senders notification can be
+requested on the port).
+.SH NOTES
+.PP
+This interface is machine word length specific because of the port
+name parameter.
+.SH RETURN VALUES
+.TP
+\fBKERN_NO_SPACE\fR
+There was no room in task's IPC name space for another right. \fBKERN_INVALID_VALUE\fR The type of right specified by \fIright\fR is either invalid or conflicts with the requested "quality of service" as specified via \fIqos\fR\&.
+.TP
+\fBKERN_INVALID_VALUE\fR
+The type of right specified by \fIright\fR is either invalid or conflicts with the requested "quality of service" as specified via \fIqos\fR\&.
+.SH SEE ALSO
+Functions:
+.BR mach_port_allocate (2),
+.BR mach_port_allocate_full (2),
+.BR mach_port_allocate_name (2),
+.BR mach_port_deallocate (2),
+.BR mach_port_insert_right (2),
+.BR mach_port_extract_right (2)

@@ -1,0 +1,68 @@
+.TH VM_INHERIT 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBvm_inherit\fR \- Set a VM region's inheritance attribute.
+.SH PARAMETERS
+.TP
+\fItarget_task\fR
+[in task send right] The port for the task whose address space contains the region. \fIaddress\fR [in scalar] The starting address for the region. \fIsize\fR [in scalar] The number of bytes in the region. \fInew_inheritance\fR [in scalar] The new inheritance attribute for the region. Valid values are: \fBVM_INHERIT_SHARE\fR Allows child tasks to share the region. \fBVM_INHERIT_COPY\fR Gives child tasks a copy of the region. \fBVM_INHERIT_NONE\fR Provides no access to the region for child tasks.
+.TP
+\fIaddress\fR
+[in scalar] The starting address for the region. \fIsize\fR [in scalar] The number of bytes in the region. \fInew_inheritance\fR [in scalar] The new inheritance attribute for the region. Valid values are: \fBVM_INHERIT_SHARE\fR Allows child tasks to share the region. \fBVM_INHERIT_COPY\fR Gives child tasks a copy of the region. \fBVM_INHERIT_NONE\fR Provides no access to the region for child tasks.
+.TP
+\fIsize\fR
+[in scalar] The number of bytes in the region. \fInew_inheritance\fR [in scalar] The new inheritance attribute for the region. Valid values are: \fBVM_INHERIT_SHARE\fR Allows child tasks to share the region. \fBVM_INHERIT_COPY\fR Gives child tasks a copy of the region. \fBVM_INHERIT_NONE\fR Provides no access to the region for child tasks.
+.TP
+\fInew_inheritance\fR
+[in scalar] The new inheritance attribute for the region. Valid values are:
+.TP
+\fBVM_INHERIT_SHARE\fR
+Allows child tasks to share the region. \fBVM_INHERIT_COPY\fR Gives child tasks a copy of the region. \fBVM_INHERIT_NONE\fR Provides no access to the region for child tasks.
+.TP
+\fBVM_INHERIT_COPY\fR
+Gives child tasks a copy of the region. \fBVM_INHERIT_NONE\fR Provides no access to the region for child tasks.
+.TP
+\fBVM_INHERIT_NONE\fR
+Provides no access to the region for child tasks.
+.SH DESCRIPTION
+.PP
+The \fBvm_inherit\fR function sets the inheritance attribute
+for a region within the 
+specified task's address space.  The inheritance attribute determines
+the type of 
+access established for child tasks at task creation.
+
+Because inheritance applies to virtual pages, the specified \fIaddress\fR
+and \fIsize\fR are 
+rounded to page boundaries, as follows: the region starts at
+the beginning of the 
+virtual page containing \fIaddress\fR; it ends at the end of the virtual
+page containing 
+\fIaddress\fR + \fIsize\fR - 1.  
+Because of this rounding to virtual page boundaries, the 
+amount of memory affected may be greater than \fIsize\fR\&.  Use 
+\fBhost_page_size\fR to find the current virtual page size.
+
+A parent and a child task can share the same physical memory only if the
+inheritance for the memory is set to \fBVM_INHERIT_SHARE\fR before
+the child task is 
+created.  Other than through the use of an external memory manager (see
+\fBvm_map\fR), this is the only way that two tasks can share memory.
+
+Note that all the threads within a task share the task's memory.
+NOTES
+
+This interface is machine word length specific because of the virtual address
+parameter.
+RETURN VALUES
+
+
+ \fBKERN_INVALID_ADDRESS\fR
+
+The address is illegal or specifies a non-allocated region.
+
+RELATED INFORMATION
+
+Functions:
+\fBtask_create\fR,
+\fBvm_map\fR,
+\fBvm_region\fR,

@@ -1,0 +1,44 @@
+.TH PROCESSOR_SET_MAX_PRIORITY 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBprocessor_set_max_priority\fR \- Sets the maximum scheduling priority for a processor set.
+.SH SYNOPSIS
+.nf
+
+\fB#include< mach/mach_host.h>\fR
+
+\fBkern_return_t	processor_set_max_priority\fR
+		\fB(processor_set_t\fR	\fIprocessor_set\fR,
+		\fBint\fR	\fIpriority\fR,
+		\fBboolean_t\fR	\fIchange_threads\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIprocessor_set\fR
+[in processor-set-control port] The control port for the processor set whose maximum scheduling priority is to be set. \fIpriority\fR [in scalar] The new priority for the processor set. \fIchange_threads\fR [in scalar] True if the maximum priority of existing threads assigned to this processor set should also be changed.
+.TP
+\fIpriority\fR
+[in scalar] The new priority for the processor set. \fIchange_threads\fR [in scalar] True if the maximum priority of existing threads assigned to this processor set should also be changed.
+.TP
+\fIchange_threads\fR
+[in scalar] True if the maximum priority of existing threads assigned to this processor set should also be changed.
+.SH DESCRIPTION
+.PP
+The \fBprocessor_set_max_priority\fR
+function sets the maximum scheduling \fIpriority\fR for
+\fIprocessor_set\fR\&. The maximum \fIpriority\fR of a
+processor set is used only when creating new threads. A new thread's
+maximum \fIpriority\fR is set to that of its assigned processor
+set. When assigned to a processor set, a thread's maximum
+\fIpriority\fR is reduced, if necessary, to that of its new
+processor set; its current \fIpriority\fR is also reduced, as
+needed. Changing the maximum \fIpriority\fR of a processor set
+does not affect the \fIpriority\fR of the currently assigned
+threads unless \fIchange_threads\fR is TRUE. If this
+\fIpriority\fR change violates the maximum \fIpriority\fR of
+some threads, their maximum priorities will be reduced to match.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR thread_assign (2)

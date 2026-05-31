@@ -1,0 +1,57 @@
+.TH VM_MSYNC 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBvm_msync\fR \- Synchronize the specified region of virtual memory.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   vm_msync\fR
+                \fB(vm_task_t\fR                          \fItarget_task\fR,
+                 \fBvm_address_t\fR                           \fIaddress\fR,
+                 \fBvm_size_t\fR                                 \fIsize\fR,
+                 \fBtarget_task\fR                         \fIsync_flags\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItarget_task\fR
+[in task send right] The port for the task whose address space contains the region. \fIaddress\fR [in scalar] The starting address for the region. \fIsize\fR [in scalar] The number of bytes in the region. \fIsync_flags\fR [in scalar] The bit-wise \fBOR\fR of flags affecting the synchronization. Specifying both \fBVM_SYNC_SYNCHRONOUS\fR and \fBVM_SYNC_ASYNCHRONOUS\fR is invalid. \fBVM_SYNC_INVALIDATE\fR Flushes pages in the range. Only precious pages are returned to the memory manager unless either \fBVM_SYNC_SYNCHRONOUS\fR or \fBVM_SYNC_ASYNCHRONOUS\fR is also set. \fBVM_SYNC_SYNCHRONOUS\fR Writes dirty and precious pages back to the memory manager, waits for pages to reach backing storage. \fBVM_SYNC_ASYNCHRONOUS\fR Writes dirty and precious pages back to the memory manager, returns without waiting for pages to reach backing storage.
+.TP
+\fIaddress\fR
+[in scalar] The starting address for the region. \fIsize\fR [in scalar] The number of bytes in the region. \fIsync_flags\fR [in scalar] The bit-wise \fBOR\fR of flags affecting the synchronization. Specifying both \fBVM_SYNC_SYNCHRONOUS\fR and \fBVM_SYNC_ASYNCHRONOUS\fR is invalid. \fBVM_SYNC_INVALIDATE\fR Flushes pages in the range. Only precious pages are returned to the memory manager unless either \fBVM_SYNC_SYNCHRONOUS\fR or \fBVM_SYNC_ASYNCHRONOUS\fR is also set. \fBVM_SYNC_SYNCHRONOUS\fR Writes dirty and precious pages back to the memory manager, waits for pages to reach backing storage. \fBVM_SYNC_ASYNCHRONOUS\fR Writes dirty and precious pages back to the memory manager, returns without waiting for pages to reach backing storage.
+.TP
+\fIsize\fR
+[in scalar] The number of bytes in the region. \fIsync_flags\fR [in scalar] The bit-wise \fBOR\fR of flags affecting the synchronization. Specifying both \fBVM_SYNC_SYNCHRONOUS\fR and \fBVM_SYNC_ASYNCHRONOUS\fR is invalid. \fBVM_SYNC_INVALIDATE\fR Flushes pages in the range. Only precious pages are returned to the memory manager unless either \fBVM_SYNC_SYNCHRONOUS\fR or \fBVM_SYNC_ASYNCHRONOUS\fR is also set. \fBVM_SYNC_SYNCHRONOUS\fR Writes dirty and precious pages back to the memory manager, waits for pages to reach backing storage. \fBVM_SYNC_ASYNCHRONOUS\fR Writes dirty and precious pages back to the memory manager, returns without waiting for pages to reach backing storage.
+.TP
+\fIsync_flags\fR
+[in scalar] The bit-wise \fBOR\fR of flags affecting the synchronization. Specifying both \fBVM_SYNC_SYNCHRONOUS\fR and \fBVM_SYNC_ASYNCHRONOUS\fR is invalid.
+.TP
+\fBVM_SYNC_INVALIDATE\fR
+Flushes pages in the range. Only precious pages are returned to the memory manager unless either \fBVM_SYNC_SYNCHRONOUS\fR or \fBVM_SYNC_ASYNCHRONOUS\fR is also set. \fBVM_SYNC_SYNCHRONOUS\fR Writes dirty and precious pages back to the memory manager, waits for pages to reach backing storage. \fBVM_SYNC_ASYNCHRONOUS\fR Writes dirty and precious pages back to the memory manager, returns without waiting for pages to reach backing storage.
+.TP
+\fBVM_SYNC_SYNCHRONOUS\fR
+Writes dirty and precious pages back to the memory manager, waits for pages to reach backing storage. \fBVM_SYNC_ASYNCHRONOUS\fR Writes dirty and precious pages back to the memory manager, returns without waiting for pages to reach backing storage.
+.TP
+\fBVM_SYNC_ASYNCHRONOUS\fR
+Writes dirty and precious pages back to the memory manager, returns without waiting for pages to reach backing storage.
+.SH DESCRIPTION
+.PP
+The \fBvm_msync\fR function synchronizes the contents of
+a memory range with its 
+backing store image by flushing or cleaning the contents of the
+specified range 
+to the range's memory manager, engaging in a synchronization protocol with 
+the manager (\fBmemory_object_synchronize\fR).  
+The client does not return from 
+this call until the memory manager responds (to the kernel) with
+\fBmemory_object_synchronize_completed\fR\&.
+.SH NOTES
+.PP
+This interface is machine word length specific because of the virtual address
+parameter.
+.SH RETURN VALUES
+.TP
+\fBKERN_INVALID_ADDRESS\fR
+The address is illegal or specifies a non-allocated region.
+.SH SEE ALSO
+Functions:
+.BR memory_object_synchronize (2),
+.BR MO_SY_completed (2)

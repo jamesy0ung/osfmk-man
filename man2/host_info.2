@@ -1,0 +1,51 @@
+.TH HOST_INFO 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBhost_info\fR \- Return information about a host.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   host_info\fR
+                \fB(host_t\fR                                    \fIhost\fR,
+                 \fBhost_flavor_t\fR                           \fIflavor\fR,
+                 \fBhost_info_t\fR                          \fIhost_info\fR,
+                 \fBmach_msg_type_number_t\fR         \fIhost_info_count\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIhost\fR
+[in host-name send right] The name (or control) port for the host for which information is to be obtained. \fIflavor\fR [in scalar] The type of statistics desired: \fBHOST_BASIC_INFO\fR Basic information (number of processors, amount of memory). The returned structure is \fBhost_basic_info\fR\&. \fBHOST_SCHED_INFO\fR Basic restrictions of the kernel's scheduling, minimum quantum and time-out value. The returned structure is \fBhost_sched_info\fR\&. \fBHOST_RESOURCE_SIZES\fR This interface feature is not implemented in OSF/1 R1.3. Size of significant kernel structures, as a ledger would consider them when limiting kernel resource consumption. The returned structure is \fBkernel_resource_sizes\fR\&. \fIhost_info\fR [out structure] Statistics about the specified host. \fIhost_info_count\fR [in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units).
+.TP
+\fIflavor\fR
+[in scalar] The type of statistics desired:
+.TP
+\fBHOST_BASIC_INFO\fR
+Basic information (number of processors, amount of memory). The returned structure is \fBhost_basic_info\fR\&. \fBHOST_SCHED_INFO\fR Basic restrictions of the kernel's scheduling, minimum quantum and time-out value. The returned structure is \fBhost_sched_info\fR\&. \fBHOST_RESOURCE_SIZES\fR This interface feature is not implemented in OSF/1 R1.3. Size of significant kernel structures, as a ledger would consider them when limiting kernel resource consumption. The returned structure is \fBkernel_resource_sizes\fR\&.
+.TP
+\fBHOST_SCHED_INFO\fR
+Basic restrictions of the kernel's scheduling, minimum quantum and time-out value. The returned structure is \fBhost_sched_info\fR\&. \fBHOST_RESOURCE_SIZES\fR This interface feature is not implemented in OSF/1 R1.3. Size of significant kernel structures, as a ledger would consider them when limiting kernel resource consumption. The returned structure is \fBkernel_resource_sizes\fR\&.
+.TP
+\fBHOST_RESOURCE_SIZES\fR
+This interface feature is not implemented in OSF/1 R1.3. Size of significant kernel structures, as a ledger would consider them when limiting kernel resource consumption. The returned structure is \fBkernel_resource_sizes\fR\&.
+.TP
+\fIhost_info\fR
+[out structure] Statistics about the specified host. \fIhost_info_count\fR [in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units).
+.TP
+\fIhost_info_count\fR
+[in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units).
+.SH DESCRIPTION
+.PP
+The \fBhost_info\fR function returns selected information
+about a host, as specified 
+by \fIflavor\fR\&.
+.SH NOTES
+.PP
+This interface is machine word length specific because of the memory size
+returned by \fBHOST_BASIC_INFO\fR\&.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR host_get_boot_info (2),
+.BR host_kernel_version (2),
+.BR host_statistics (2)

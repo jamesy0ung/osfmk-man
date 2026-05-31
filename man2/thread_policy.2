@@ -1,0 +1,47 @@
+.TH THREAD_POLICY 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBthread_policy\fR \- Set target thread's scheduling policy state.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   thread_policy\fR
+                \fB(thread_act_t\fR                            \fIthread\fR,
+                 \fBpolicy_t\fR                                \fIpolicy\fR,
+                 \fBpolicy_base_t\fR                             \fIbase\fR,
+                 \fBbase\fR                                \fIbase_count\fR,
+                 \fBboolean_t\fR                            \fIset_limit\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIthread\fR
+[in thread send right] The thread scheduling policy is to be set. \fIpolicy\fR [in scalar] Policy to be set. The values currently defined are \fBPOLICY_TIMESHARE\fR, \fBPOLICY_RR\fR (round robin) and \fBPOLICY_FIFO\fR (firstin, first-out). \fIbase\fR [pointer to in structure] Base scheduling policy specific data, \fBpolicy_fifo_base\fR, \fBpolicy_rr_base\fR or \fBpolicy_timeshare_base\fR\&. \fIbase_count\fR [in scalar] The size of the buffer (in natural-sized units). \fIset_limit\fR [in scalar] True if the thread's scheduling limits should be restricted to allow no more service than specified by \fIbase\fR\&.
+.TP
+\fIpolicy\fR
+[in scalar] Policy to be set. The values currently defined are \fBPOLICY_TIMESHARE\fR, \fBPOLICY_RR\fR (round robin) and \fBPOLICY_FIFO\fR (firstin, first-out). \fIbase\fR [pointer to in structure] Base scheduling policy specific data, \fBpolicy_fifo_base\fR, \fBpolicy_rr_base\fR or \fBpolicy_timeshare_base\fR\&. \fIbase_count\fR [in scalar] The size of the buffer (in natural-sized units). \fIset_limit\fR [in scalar] True if the thread's scheduling limits should be restricted to allow no more service than specified by \fIbase\fR\&.
+.TP
+\fIbase\fR
+[pointer to in structure] Base scheduling policy specific data, \fBpolicy_fifo_base\fR, \fBpolicy_rr_base\fR or \fBpolicy_timeshare_base\fR\&. \fIbase_count\fR [in scalar] The size of the buffer (in natural-sized units). \fIset_limit\fR [in scalar] True if the thread's scheduling limits should be restricted to allow no more service than specified by \fIbase\fR\&.
+.TP
+\fIbase_count\fR
+[in scalar] The size of the buffer (in natural-sized units). \fIset_limit\fR [in scalar] True if the thread's scheduling limits should be restricted to allow no more service than specified by \fIbase\fR\&.
+.TP
+\fIset_limit\fR
+[in scalar] True if the thread's scheduling limits should be restricted to allow no more service than specified by \fIbase\fR\&.
+.SH DESCRIPTION
+.PP
+The \fBthread_policy\fR function sets the scheduling policy
+to be applied to thread.  \fIpolicy\fR must be a scheduling policy 
+currently "enabled" for the thread's assigned processor set.
+.SH RETURN VALUES
+.TP
+\fBKERN_INVALID_POLICY\fR
+The processor set to which \fIthread\fR is currently assigned does not currently enable \fIpolicy\fR\&. \fBKERN_POLICY_LIMIT\fR The specified scheduling attributes exceeds the thread's limits.
+.TP
+\fBKERN_POLICY_LIMIT\fR
+The specified scheduling attributes exceeds the thread's limits.
+.SH SEE ALSO
+Functions:
+.BR P_set_policy_control (2),
+.BR thread_set_policy (2),
+.BR task_policy (2),
+.BR task_set_policy (2)

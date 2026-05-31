@@ -1,0 +1,69 @@
+.TH HOST_BASIC_INFO 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBhost_basic_info\fR
+.SH SYNOPSIS
+.nf
+
+\fBstruct host_basic_info\fR
+\fB{\fR
+       \fBinteger_t\fR            \fImax_cpus\fR\fB;\fR
+       \fBinteger_t\fR            \fIavail_cpus\fR\fB;\fR
+       \fBvm_size_t\fR            \fImemory_size\fR\fB;\fR
+       \fBcpu_type_t\fR           \fIcpu_type\fR\fB;\fR
+       \fBcpu_subtype_t\fR        \fIcpu_subtype\fR\fB;\fR
+       \fBcpu_threadtype_t\fR     \fIcpu_threadtype\fR\fB;\fR
+       \fBinteger_t\fR            \fIphysical_cpu\fR\fB;\fR
+       \fBinteger_t\fR            \fIphysical_cpu_max\fR\fB;\fR
+       \fBinteger_t\fR            \fIlogical_cpu\fR\fB;\fR
+       \fBinteger_t\fR            \fIlogical_cpu_max\fR\fB;\fR
+       \fBuint64_t\fR             \fImax_mem\fR\fB;\fR
+\fB};\fR
+
+\fBtypedef struct host_basic_info* host_basic_info_t;\fR
+.fi
+.SH FIELDS
+.TP
+\fImax_cpus\fR
+Maximum number of CPUs possible \fIavail_cpus\fR Number of CPUs now available \fImemory_size\fR Size of memory in bytes, capped at 2 GB \fIcpu_type\fR CPU type \fIcpu_subtype\fR CPU sub-type \fIcpu_threadtype\fR CPU thread-type \fIphysical_cpu\fR Number of physical CPUs now available \fIphysical_cpu_max\fR Maximum number of physical CPUs possible \fIlogical_cpu\fR Number of logical CPUs now available \fIlogical_cpu_max\fR Maximum number of logical CPUs possible \fImax_mem\fR Actual size of physical memory in bytes
+.TP
+\fIavail_cpus\fR
+Number of CPUs now available \fImemory_size\fR Size of memory in bytes, capped at 2 GB \fIcpu_type\fR CPU type \fIcpu_subtype\fR CPU sub-type \fIcpu_threadtype\fR CPU thread-type \fIphysical_cpu\fR Number of physical CPUs now available \fIphysical_cpu_max\fR Maximum number of physical CPUs possible \fIlogical_cpu\fR Number of logical CPUs now available \fIlogical_cpu_max\fR Maximum number of logical CPUs possible \fImax_mem\fR Actual size of physical memory in bytes
+.TP
+\fImemory_size\fR
+Size of memory in bytes, capped at 2 GB \fIcpu_type\fR CPU type \fIcpu_subtype\fR CPU sub-type \fIcpu_threadtype\fR CPU thread-type \fIphysical_cpu\fR Number of physical CPUs now available \fIphysical_cpu_max\fR Maximum number of physical CPUs possible \fIlogical_cpu\fR Number of logical CPUs now available \fIlogical_cpu_max\fR Maximum number of logical CPUs possible \fImax_mem\fR Actual size of physical memory in bytes
+.TP
+\fIcpu_type\fR
+CPU type \fIcpu_subtype\fR CPU sub-type \fIcpu_threadtype\fR CPU thread-type \fIphysical_cpu\fR Number of physical CPUs now available \fIphysical_cpu_max\fR Maximum number of physical CPUs possible \fIlogical_cpu\fR Number of logical CPUs now available \fIlogical_cpu_max\fR Maximum number of logical CPUs possible \fImax_mem\fR Actual size of physical memory in bytes
+.TP
+\fIcpu_subtype\fR
+CPU sub-type \fIcpu_threadtype\fR CPU thread-type \fIphysical_cpu\fR Number of physical CPUs now available \fIphysical_cpu_max\fR Maximum number of physical CPUs possible \fIlogical_cpu\fR Number of logical CPUs now available \fIlogical_cpu_max\fR Maximum number of logical CPUs possible \fImax_mem\fR Actual size of physical memory in bytes
+.TP
+\fIcpu_threadtype\fR
+CPU thread-type \fIphysical_cpu\fR Number of physical CPUs now available \fIphysical_cpu_max\fR Maximum number of physical CPUs possible \fIlogical_cpu\fR Number of logical CPUs now available \fIlogical_cpu_max\fR Maximum number of logical CPUs possible \fImax_mem\fR Actual size of physical memory in bytes
+.TP
+\fIphysical_cpu\fR
+Number of physical CPUs now available \fIphysical_cpu_max\fR Maximum number of physical CPUs possible \fIlogical_cpu\fR Number of logical CPUs now available \fIlogical_cpu_max\fR Maximum number of logical CPUs possible \fImax_mem\fR Actual size of physical memory in bytes
+.TP
+\fIphysical_cpu_max\fR
+Maximum number of physical CPUs possible \fIlogical_cpu\fR Number of logical CPUs now available \fIlogical_cpu_max\fR Maximum number of logical CPUs possible \fImax_mem\fR Actual size of physical memory in bytes
+.TP
+\fIlogical_cpu\fR
+Number of logical CPUs now available \fIlogical_cpu_max\fR Maximum number of logical CPUs possible \fImax_mem\fR Actual size of physical memory in bytes
+.TP
+\fIlogical_cpu_max\fR
+Maximum number of logical CPUs possible \fImax_mem\fR Actual size of physical memory in bytes
+.TP
+\fImax_mem\fR
+Actual size of physical memory in bytes
+.SH DESCRIPTION
+.PP
+The \fBhost_basic_info\fR structure defines the basic information
+available about a 
+host.
+.SH NOTES
+.PP
+This structure is machine word length specific because of the memory size
+returned.
+.SH SEE ALSO
+Functions:
+.BR host_info (2)

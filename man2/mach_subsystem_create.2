@@ -1,0 +1,65 @@
+.TH MACH_SUBSYSTEM_CREATE 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBmach_subsystem_create\fR \- Register information about an RPC subsystem.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   mach_subsystem_create\fR
+                \fB(task_t\fR                             \fItarget_task\fR,
+                 \fBuser_subsystem_t\fR                   \fIuser_subsys\fR,
+                 \fBmach_msg_type_number_t\fR          \fIuser_subsysCnt\fR,
+                 \fBsubsystem_t\fR                        \fIsubsystem_t\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItarget_task\fR
+The task for which the subsystem is registered; normally the calling task, but not necessarily. \fIuser_subsys\fR The MIG-generated data structure describing the exported routines and their input/output characteristics (e.g. arguments and return values). \fIuser_subsysCnt\fR The size of the user_subsys data structure argument, in bytes. \fIsubsys\fR The port returned that names the registered subsystem.
+.TP
+\fIuser_subsys\fR
+The MIG-generated data structure describing the exported routines and their input/output characteristics (e.g. arguments and return values). \fIuser_subsysCnt\fR The size of the user_subsys data structure argument, in bytes. \fIsubsys\fR The port returned that names the registered subsystem.
+.TP
+\fIuser_subsysCnt\fR
+The size of the user_subsys data structure argument, in bytes. \fIsubsys\fR The port returned that names the registered subsystem.
+.TP
+\fIsubsys\fR
+The port returned that names the registered subsystem.
+.SH DESCRIPTION
+.PP
+The \fBmach_subsystem_create\fR function is used by a server to register
+information about an RPC subsystem with the kernel.
+MIG automatically generates, in the server source file, a
+\fBuser_subsystem_t\fR data structure that is appropriate for registering
+the subsystem. This data structure includes a per-routine array that
+specifies:
+.IP \(bu 2
+The address of the server function that performs the work.
+
+The address of the MIG-generated server-side marshalling stub, to be 
+used with \fBmach_msg\fR\&.
+
+The argument signature (i.e. NDR-style argument format) of the
+routine.
+.PP
+Upon successful completion, \fBmach_subsystem_create\fR returns,
+via the \fIsubsys\fR parameter, a port naming the registered subsystem.
+
+Each port on which the server is to receive short-circuited RPC's (or
+a \fBmach_rpc\fR call) must be associated with a registered subsystem, by
+calling \fBmach_port_allocate_subsystem\fR\&.
+RETURN VALUES
+.TP
+\fBKERN_INVALD_ADDRESS\fR
+One or more of the addresses in the range specified by the subsystem address and size are not valid addresses in the caller, or some of the internal pointers in the subsystem do not point to places within the address range (all of the data of the subsystem is required to be contiguous, even the parts that are pointed to by other parts). \fBKERN_INVALID_ARGUMENT\fR The port name specified by \fItarget_task\fR is not a send right naming a task, or the subsystem size is too small to be valid. \fBKERN_INVALID_TASK\fR The target task is dead. \fBKERN_RESOURCE_SHORTAGE\fR The kernel cannot allocate the subsystem due to insufficient available memory.
+.TP
+\fBKERN_INVALID_ARGUMENT\fR
+The port name specified by \fItarget_task\fR is not a send right naming a task, or the subsystem size is too small to be valid. \fBKERN_INVALID_TASK\fR The target task is dead. \fBKERN_RESOURCE_SHORTAGE\fR The kernel cannot allocate the subsystem due to insufficient available memory.
+.TP
+\fBKERN_INVALID_TASK\fR
+The target task is dead. \fBKERN_RESOURCE_SHORTAGE\fR The kernel cannot allocate the subsystem due to insufficient available memory.
+.TP
+\fBKERN_RESOURCE_SHORTAGE\fR
+The kernel cannot allocate the subsystem due to insufficient available memory.
+.SH SEE ALSO
+Functions:
+.BR MP_allocate_subsystem (2),
+.BR thread_activation_create (2)

@@ -1,0 +1,30 @@
+.TH LEDGER_TERMINATE 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBledger_terminate\fR \- Destroy a ledger.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   ledger_terminate\fR
+                \fB(ledger_port_t\fR                           \fIledger\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIledger\fR
+[in ledger send right] The ledger to destroy
+.SH DESCRIPTION
+.PP
+The \fBledger_terminate\fR function destroys a ledger.  All
+resources drawn from this 
+ledger will also be destroyed.  The resource limits in the ledger
+are returned to the ledger's parent.
+.SH NOTES
+.PP
+This interface is not implemented in OSF/1 R1.3.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR ledger_create (2),
+.BR ledger_read (2),
+.BR ledger_transfer (2)

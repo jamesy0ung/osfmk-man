@@ -1,0 +1,28 @@
+.TH PROCESSOR_SET_BASIC_INFO 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBprocessor_set_basic_info\fR
+.SH SYNOPSIS
+.nf
+
+\fBstruct processor_set_basic_info\fR
+\fB{\fR
+       \fBint\fR        \fIprocessor_count\fR\fB;\fR
+       \fBint\fR         \fIdefault_policy\fR\fB;\fR
+\fB};\fR
+
+\fBtypedef struct processor_set_basic_info* processor_set_basic_info_t;\fR
+.fi
+.SH FIELDS
+.TP
+\fIprocessor_count\fR
+Number of processors in this set. \fIdefault_policy\fR Default policy to assign to threads whose otherwise assigned policy is not enabled.
+.TP
+\fIdefault_policy\fR
+Default policy to assign to threads whose otherwise assigned policy is not enabled.
+.SH DESCRIPTION
+.PP
+The \fBprocessor_set_basic_info\fR structure defines the
+basic information available about a processor set.
+.SH SEE ALSO
+Functions:
+.BR processor_set_info (2)

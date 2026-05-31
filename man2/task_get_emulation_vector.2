@@ -1,0 +1,39 @@
+.TH TASK_GET_EMULATION_VECTOR 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBtask_get_emulation_vector\fR \- Return an array identifying the target task's user-level system call handlers.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   task_get_emulation_vector\fR
+                \fB(task_t\fR                                    \fItask\fR,
+                 \fBint\fR                               \fIvector_start\fR,
+                 \fBemulation_vector_t\fR            \fIemulation_vector\fR,
+                 \fBmach_msg_type_number_t*\fR \fIemulation_vector_count\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItask\fR
+[in task send right] The port for the task for which the system call handler addresses are desired. \fIvector_start\fR [out scalar] The syscall number corresponding to the first element of \fIemulation_vector\fR\&. \fIemulation_vector\fR [out pointer to dynamic array of \fBvm_address_t\fR] Pointer to the returned array of routine entrypoints for the system calls starting with syscall number \fIvector_start\fR\&. \fIemulation_vector_count\fR [out scalar] The number of entries filled by the kernel.
+.TP
+\fIvector_start\fR
+[out scalar] The syscall number corresponding to the first element of \fIemulation_vector\fR\&. \fIemulation_vector\fR [out pointer to dynamic array of \fBvm_address_t\fR] Pointer to the returned array of routine entrypoints for the system calls starting with syscall number \fIvector_start\fR\&. \fIemulation_vector_count\fR [out scalar] The number of entries filled by the kernel.
+.TP
+\fIemulation_vector\fR
+[out pointer to dynamic array of \fBvm_address_t\fR] Pointer to the returned array of routine entrypoints for the system calls starting with syscall number \fIvector_start\fR\&. \fIemulation_vector_count\fR [out scalar] The number of entries filled by the kernel.
+.TP
+\fIemulation_vector_count\fR
+[out scalar] The number of entries filled by the kernel.
+.SH DESCRIPTION
+.PP
+The \fBtask_get_emulation_vector\fR function returns the
+user-level syscall handler entrypoint addresses.
+.SH NOTES
+.PP
+This interface is machine word length specific because of the
+virtual addresses in the \fIemulation_vector\fR parameter.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR task_set_emulation_vector (2)

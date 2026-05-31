@@ -1,0 +1,63 @@
+.TH VM_REGION_BASIC_INFO 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBvm_region_basic_info\fR
+.SH SYNOPSIS
+.nf
+
+\fBstruct vm_region_basic_info\fR
+\fB{\fR
+       \fBvm_prot_t\fR             \fIprotection\fR\fB;\fR
+       \fBvm_prot_t\fR         \fImax_protection\fR\fB;\fR
+       \fBvm_inherit_t\fR         \fIinheritance\fR\fB;\fR
+       \fBboolean_t\fR                 \fIshared\fR\fB;\fR
+       \fBboolean_t\fR               \fIreserved\fR\fB;\fR
+       \fBvm_offset_t\fR               \fIoffset\fR\fB;\fR
+       \fBvm_behavior_t\fR           \fIbehavior\fR\fB;\fR
+       \fBunsigned short\fR  \fIuser_wired_count\fR\fB;\fR
+\fB};\fR
+
+\fBtypedef struct vm_region_basic_info* vm_region_basic_info_t;\fR
+.fi
+.SH FIELDS
+.TP
+\fIprotection\fR
+The current protection for the region. \fImax_protection\fR The maximum protection allowed for the region. \fIinheritance\fR The inheritance attribute for the region. \fIshared\fR Shared indicator. If true, the region is shared by another task. If false, the region is not shared. \fIreserved\fR If true the region is protected from random allocation. \fIoffset\fR The region's offset into the memory object. The region begins at this offset. \fIbehavior\fR Expected reference pattern for the memory. Valid values are: \fBVM_BEHAVIOR_DEFAULT\fR The system's default behavior. \fBVM_BEHAVIOR_RANDOM\fR No particular order expected. \fBVM_BEHAVIOR_SEQUENTIAL\fR Forward sequential order. \fBVM_BEHAVIOR_RSEQNTL\fR Reverse sequential order.
+.TP
+\fImax_protection\fR
+The maximum protection allowed for the region. \fIinheritance\fR The inheritance attribute for the region. \fIshared\fR Shared indicator. If true, the region is shared by another task. If false, the region is not shared. \fIreserved\fR If true the region is protected from random allocation. \fIoffset\fR The region's offset into the memory object. The region begins at this offset. \fIbehavior\fR Expected reference pattern for the memory. Valid values are: \fBVM_BEHAVIOR_DEFAULT\fR The system's default behavior. \fBVM_BEHAVIOR_RANDOM\fR No particular order expected. \fBVM_BEHAVIOR_SEQUENTIAL\fR Forward sequential order. \fBVM_BEHAVIOR_RSEQNTL\fR Reverse sequential order.
+.TP
+\fIinheritance\fR
+The inheritance attribute for the region. \fIshared\fR Shared indicator. If true, the region is shared by another task. If false, the region is not shared. \fIreserved\fR If true the region is protected from random allocation. \fIoffset\fR The region's offset into the memory object. The region begins at this offset. \fIbehavior\fR Expected reference pattern for the memory. Valid values are: \fBVM_BEHAVIOR_DEFAULT\fR The system's default behavior. \fBVM_BEHAVIOR_RANDOM\fR No particular order expected. \fBVM_BEHAVIOR_SEQUENTIAL\fR Forward sequential order. \fBVM_BEHAVIOR_RSEQNTL\fR Reverse sequential order.
+.TP
+\fIshared\fR
+Shared indicator. If true, the region is shared by another task. If false, the region is not shared. \fIreserved\fR If true the region is protected from random allocation. \fIoffset\fR The region's offset into the memory object. The region begins at this offset. \fIbehavior\fR Expected reference pattern for the memory. Valid values are: \fBVM_BEHAVIOR_DEFAULT\fR The system's default behavior. \fBVM_BEHAVIOR_RANDOM\fR No particular order expected. \fBVM_BEHAVIOR_SEQUENTIAL\fR Forward sequential order. \fBVM_BEHAVIOR_RSEQNTL\fR Reverse sequential order.
+.TP
+\fIreserved\fR
+If true the region is protected from random allocation. \fIoffset\fR The region's offset into the memory object. The region begins at this offset. \fIbehavior\fR Expected reference pattern for the memory. Valid values are: \fBVM_BEHAVIOR_DEFAULT\fR The system's default behavior. \fBVM_BEHAVIOR_RANDOM\fR No particular order expected. \fBVM_BEHAVIOR_SEQUENTIAL\fR Forward sequential order. \fBVM_BEHAVIOR_RSEQNTL\fR Reverse sequential order.
+.TP
+\fIoffset\fR
+The region's offset into the memory object. The region begins at this offset. \fIbehavior\fR Expected reference pattern for the memory. Valid values are: \fBVM_BEHAVIOR_DEFAULT\fR The system's default behavior. \fBVM_BEHAVIOR_RANDOM\fR No particular order expected. \fBVM_BEHAVIOR_SEQUENTIAL\fR Forward sequential order. \fBVM_BEHAVIOR_RSEQNTL\fR Reverse sequential order.
+.TP
+\fIbehavior\fR
+Expected reference pattern for the memory. Valid values are:
+.TP
+\fBVM_BEHAVIOR_DEFAULT\fR
+The system's default behavior. \fBVM_BEHAVIOR_RANDOM\fR No particular order expected. \fBVM_BEHAVIOR_SEQUENTIAL\fR Forward sequential order. \fBVM_BEHAVIOR_RSEQNTL\fR Reverse sequential order.
+.TP
+\fBVM_BEHAVIOR_RANDOM\fR
+No particular order expected. \fBVM_BEHAVIOR_SEQUENTIAL\fR Forward sequential order. \fBVM_BEHAVIOR_RSEQNTL\fR Reverse sequential order.
+.TP
+\fBVM_BEHAVIOR_SEQUENTIAL\fR
+Forward sequential order. \fBVM_BEHAVIOR_RSEQNTL\fR Reverse sequential order.
+.TP
+\fBVM_BEHAVIOR_RSEQNTL\fR
+Reverse sequential order.
+.SH DESCRIPTION
+.PP
+The \fBvm_region_basic_info\fR structure defines the attributes
+of a memory region returned by \fBvm_region\fR\&.
+.SH SEE ALSO
+Functions:
+.BR vm_region (2),
+.BR vm_inherit (2),
+.BR vm_protect (2)

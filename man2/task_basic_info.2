@@ -1,0 +1,49 @@
+.TH TASK_BASIC_INFO 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBtask_basic_info\fR
+.SH SYNOPSIS
+.nf
+
+\fBstruct task_basic_info\fR
+\fB{\fR
+       \fBinteger_t\fR      \fIsuspend_count\fR\fB;\fR
+       \fBvm_size_t\fR       \fIvirtual_size\fR\fB;\fR
+       \fBvm_size_t\fR      \fIresident_size\fR\fB;\fR
+       \fBtime_value_t\fR       \fIuser_time\fR\fB;\fR
+       \fBtime_value_t\fR     \fIsystem_time\fR\fB;\fR
+       \fBpolicy_t\fR              \fIpolicy\fR\fB;\fR
+\fB};\fR
+
+\fBtypedef struct task_basic_info* task_basic_info_t;\fR
+.fi
+.SH FIELDS
+.TP
+\fIsuspend_count\fR
+The current suspend count for the task. \fIvirtual_size\fR The number of virtual pages for the task. \fIresident_size\fR The number of resident pages for the task \fIuser_time\fR The total user run time for terminated threads within the task. \fIsystem_time\fR The total system run time for terminated threads within the task. \fIpolicy\fR Default scheduling policy to apply to new threads.
+.TP
+\fIvirtual_size\fR
+The number of virtual pages for the task. \fIresident_size\fR The number of resident pages for the task \fIuser_time\fR The total user run time for terminated threads within the task. \fIsystem_time\fR The total system run time for terminated threads within the task. \fIpolicy\fR Default scheduling policy to apply to new threads.
+.TP
+\fIresident_size\fR
+The number of resident pages for the task \fIuser_time\fR The total user run time for terminated threads within the task. \fIsystem_time\fR The total system run time for terminated threads within the task. \fIpolicy\fR Default scheduling policy to apply to new threads.
+.TP
+\fIuser_time\fR
+The total user run time for terminated threads within the task. \fIsystem_time\fR The total system run time for terminated threads within the task. \fIpolicy\fR Default scheduling policy to apply to new threads.
+.TP
+\fIsystem_time\fR
+The total system run time for terminated threads within the task. \fIpolicy\fR Default scheduling policy to apply to new threads.
+.TP
+\fIpolicy\fR
+Default scheduling policy to apply to new threads.
+.SH DESCRIPTION
+.PP
+The \fBtask_basic_info\fR structure defines the basic information array for 
+tasks.  The \fBtask_info\fR function returns this array for a specified task.
+.SH NOTES
+.PP
+This structure is machine word length sensitive due
+to the presence of the
+virtual address sizes.
+.SH SEE ALSO
+Functions:
+.BR task_info (2)

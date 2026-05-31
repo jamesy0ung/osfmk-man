@@ -1,0 +1,76 @@
+.TH PROCESSOR_SET_INFO 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBprocessor_set_info\fR \- Return processor set state according to caller-specified flavor.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t	processor_set_info\fR
+		\fB(processor_set_name_t\fR	\fIprocessor_set_name\fR,
+		\fBint\fR	\fIflavor\fR,
+		\fBhost_t\fR	\fIhost\fR,
+		\fBprocessor_set_info_t\fR	\fIprocessor_set_info\fR,
+		\fBmach_msg_type_number_t\fR	\fIprocessor_set_info_count\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIprocessor_set_name\fR
+[in processor-set-name send right] A processor set name (or control) port for which information is desired. \fIflavor\fR [in scalar] The type of information requested. \fBPROCESSOR_SET_BASIC_INFO\fR Basic information concerning the processor set (number of assigned processors and default policy). The returned structure is defined by \fBprocessor_set_basic_info\fR\&. \fBPROCESSOR_SET_TIMESHARE_DEFAULT\fR The base attributes for the timeshare scheduling policy. The returned structure is \fBpolicy_timeshare_base\fR\&. \fBPROCESSOR_SET_FIFO_DEFAULT\fR The base attributes for the FIFO scheduling policy. The returned structure is \fBpolicy_fifo_base\fR\&. \fBPROCESSOR_SET_RR_DEFAULT\fR The base attributes for the round-robin scheduling policy. The returned structure is \fBpolicy_rr_base\fR\&. \fBPROCESSOR_SET_TIMESHARE_LIMITS\fR Limits on the allowed timeshare policy attributes. The returned structure is defined by \fBpolicy_timeshare_limit\fR\&. \fBPROCESSOR_SET_RR_LIMITS\fR Limits on the allowed round robin policy attributes. The returned structure is defined by \fBpolicy_rr_limit\fR\&. \fBPROCESSOR_SET_FIFO_LIMITS\fR Limits on the allowed first-in, first-out policy attributes. The returned structure is defined by \fBpolicy_fifo_limit\fR\&. \fBPROCESSOR_SET_ENABLED_POLICIES\fR The set of enabled policies. The returned data is a bit-vector. \fIhost\fR [out host-name send right] The name port for the host on which the processor set resides. \fIprocessor_set_info\fR [out structure] Information about the processor set. \fIprocessor_set_info_count\fR [in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units).
+.TP
+\fIflavor\fR
+[in scalar] The type of information requested. \fBPROCESSOR_SET_BASIC_INFO\fR Basic information concerning the processor set (number of assigned processors and default policy). The returned structure is defined by \fBprocessor_set_basic_info\fR\&. \fBPROCESSOR_SET_TIMESHARE_DEFAULT\fR The base attributes for the timeshare scheduling policy. The returned structure is \fBpolicy_timeshare_base\fR\&. \fBPROCESSOR_SET_FIFO_DEFAULT\fR The base attributes for the FIFO scheduling policy. The returned structure is \fBpolicy_fifo_base\fR\&. \fBPROCESSOR_SET_RR_DEFAULT\fR The base attributes for the round-robin scheduling policy. The returned structure is \fBpolicy_rr_base\fR\&. \fBPROCESSOR_SET_TIMESHARE_LIMITS\fR Limits on the allowed timeshare policy attributes. The returned structure is defined by \fBpolicy_timeshare_limit\fR\&. \fBPROCESSOR_SET_RR_LIMITS\fR Limits on the allowed round robin policy attributes. The returned structure is defined by \fBpolicy_rr_limit\fR\&. \fBPROCESSOR_SET_FIFO_LIMITS\fR Limits on the allowed first-in, first-out policy attributes. The returned structure is defined by \fBpolicy_fifo_limit\fR\&. \fBPROCESSOR_SET_ENABLED_POLICIES\fR The set of enabled policies. The returned data is a bit-vector. \fIhost\fR [out host-name send right] The name port for the host on which the processor set resides. \fIprocessor_set_info\fR [out structure] Information about the processor set. \fIprocessor_set_info_count\fR [in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units).
+.TP
+\fBPROCESSOR_SET_BASIC_INFO\fR
+Basic information concerning the processor set (number of assigned processors and default policy). The returned structure is defined by \fBprocessor_set_basic_info\fR\&. \fBPROCESSOR_SET_TIMESHARE_DEFAULT\fR The base attributes for the timeshare scheduling policy. The returned structure is \fBpolicy_timeshare_base\fR\&. \fBPROCESSOR_SET_FIFO_DEFAULT\fR The base attributes for the FIFO scheduling policy. The returned structure is \fBpolicy_fifo_base\fR\&. \fBPROCESSOR_SET_RR_DEFAULT\fR The base attributes for the round-robin scheduling policy. The returned structure is \fBpolicy_rr_base\fR\&. \fBPROCESSOR_SET_TIMESHARE_LIMITS\fR Limits on the allowed timeshare policy attributes. The returned structure is defined by \fBpolicy_timeshare_limit\fR\&. \fBPROCESSOR_SET_RR_LIMITS\fR Limits on the allowed round robin policy attributes. The returned structure is defined by \fBpolicy_rr_limit\fR\&. \fBPROCESSOR_SET_FIFO_LIMITS\fR Limits on the allowed first-in, first-out policy attributes. The returned structure is defined by \fBpolicy_fifo_limit\fR\&. \fBPROCESSOR_SET_ENABLED_POLICIES\fR The set of enabled policies. The returned data is a bit-vector.
+.TP
+\fBPROCESSOR_SET_TIMESHARE_DEFAULT\fR
+The base attributes for the timeshare scheduling policy. The returned structure is \fBpolicy_timeshare_base\fR\&. \fBPROCESSOR_SET_FIFO_DEFAULT\fR The base attributes for the FIFO scheduling policy. The returned structure is \fBpolicy_fifo_base\fR\&. \fBPROCESSOR_SET_RR_DEFAULT\fR The base attributes for the round-robin scheduling policy. The returned structure is \fBpolicy_rr_base\fR\&. \fBPROCESSOR_SET_TIMESHARE_LIMITS\fR Limits on the allowed timeshare policy attributes. The returned structure is defined by \fBpolicy_timeshare_limit\fR\&. \fBPROCESSOR_SET_RR_LIMITS\fR Limits on the allowed round robin policy attributes. The returned structure is defined by \fBpolicy_rr_limit\fR\&. \fBPROCESSOR_SET_FIFO_LIMITS\fR Limits on the allowed first-in, first-out policy attributes. The returned structure is defined by \fBpolicy_fifo_limit\fR\&. \fBPROCESSOR_SET_ENABLED_POLICIES\fR The set of enabled policies. The returned data is a bit-vector.
+.TP
+\fBPROCESSOR_SET_FIFO_DEFAULT\fR
+The base attributes for the FIFO scheduling policy. The returned structure is \fBpolicy_fifo_base\fR\&. \fBPROCESSOR_SET_RR_DEFAULT\fR The base attributes for the round-robin scheduling policy. The returned structure is \fBpolicy_rr_base\fR\&. \fBPROCESSOR_SET_TIMESHARE_LIMITS\fR Limits on the allowed timeshare policy attributes. The returned structure is defined by \fBpolicy_timeshare_limit\fR\&. \fBPROCESSOR_SET_RR_LIMITS\fR Limits on the allowed round robin policy attributes. The returned structure is defined by \fBpolicy_rr_limit\fR\&. \fBPROCESSOR_SET_FIFO_LIMITS\fR Limits on the allowed first-in, first-out policy attributes. The returned structure is defined by \fBpolicy_fifo_limit\fR\&. \fBPROCESSOR_SET_ENABLED_POLICIES\fR The set of enabled policies. The returned data is a bit-vector.
+.TP
+\fBPROCESSOR_SET_RR_DEFAULT\fR
+The base attributes for the round-robin scheduling policy. The returned structure is \fBpolicy_rr_base\fR\&. \fBPROCESSOR_SET_TIMESHARE_LIMITS\fR Limits on the allowed timeshare policy attributes. The returned structure is defined by \fBpolicy_timeshare_limit\fR\&. \fBPROCESSOR_SET_RR_LIMITS\fR Limits on the allowed round robin policy attributes. The returned structure is defined by \fBpolicy_rr_limit\fR\&. \fBPROCESSOR_SET_FIFO_LIMITS\fR Limits on the allowed first-in, first-out policy attributes. The returned structure is defined by \fBpolicy_fifo_limit\fR\&. \fBPROCESSOR_SET_ENABLED_POLICIES\fR The set of enabled policies. The returned data is a bit-vector.
+.TP
+\fBPROCESSOR_SET_TIMESHARE_LIMITS\fR
+Limits on the allowed timeshare policy attributes. The returned structure is defined by \fBpolicy_timeshare_limit\fR\&. \fBPROCESSOR_SET_RR_LIMITS\fR Limits on the allowed round robin policy attributes. The returned structure is defined by \fBpolicy_rr_limit\fR\&. \fBPROCESSOR_SET_FIFO_LIMITS\fR Limits on the allowed first-in, first-out policy attributes. The returned structure is defined by \fBpolicy_fifo_limit\fR\&. \fBPROCESSOR_SET_ENABLED_POLICIES\fR The set of enabled policies. The returned data is a bit-vector.
+.TP
+\fBPROCESSOR_SET_RR_LIMITS\fR
+Limits on the allowed round robin policy attributes. The returned structure is defined by \fBpolicy_rr_limit\fR\&. \fBPROCESSOR_SET_FIFO_LIMITS\fR Limits on the allowed first-in, first-out policy attributes. The returned structure is defined by \fBpolicy_fifo_limit\fR\&. \fBPROCESSOR_SET_ENABLED_POLICIES\fR The set of enabled policies. The returned data is a bit-vector.
+.TP
+\fBPROCESSOR_SET_FIFO_LIMITS\fR
+Limits on the allowed first-in, first-out policy attributes. The returned structure is defined by \fBpolicy_fifo_limit\fR\&. \fBPROCESSOR_SET_ENABLED_POLICIES\fR The set of enabled policies. The returned data is a bit-vector.
+.TP
+\fBPROCESSOR_SET_ENABLED_POLICIES\fR
+The set of enabled policies. The returned data is a bit-vector.
+.TP
+\fIhost\fR
+[out host-name send right] The name port for the host on which the processor set resides. \fIprocessor_set_info\fR [out structure] Information about the processor set. \fIprocessor_set_info_count\fR [in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units).
+.TP
+\fIprocessor_set_info\fR
+[out structure] Information about the processor set. \fIprocessor_set_info_count\fR [in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units).
+.TP
+\fIprocessor_set_info_count\fR
+[in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units).
+.SH DESCRIPTION
+.PP
+The \fBprocessor_set_info\fR function returns selected information
+for a processor set, as specified by \fIflavor\fR\&.
+.SH NOTES
+.PP
+A processor set has a single default scheduling policy in effect for it (as
+returned by \fBPROCESSOR_SET_BASIC_INFO\fR), so only one of the default
+scheduling structures has valid information.  On the other hand,
+a processor set 
+maintains limits for all defined scheduling policies, so all
+of the scheduling limit 
+structures return valid values.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR processor_set_statistics (2),
+.BR processor_set_create (2),
+.BR processor_set_default (2),
+.BR processor_assign (2),
+.BR P_set_policy_control (2)

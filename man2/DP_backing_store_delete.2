@@ -1,0 +1,37 @@
+.TH DEFAULT_PAGER_BACKING_STORE_DELETE 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBdefault_pager_backing_store_delete\fR
+.SH SYNOPSIS
+.nf
+
+\fB#include< mach/default_pager_object.h>\fR
+
+\fBkern_return_t   default_pager_backing_store_delete\fR
+                \fB(mach_port_t\fR                      \fIbacking_store\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIbacking_store\fR
+[in backing store (receive) right] The backing store port created by default_pager_backing_store_create.
+.SH DESCRIPTION
+.PP
+The \fBdefault_pager_backing_store_delete\fR function is called to destroy a
+backing storage object created by
+\fBdefault_pager_backing_store_create\fR\&. The kernel does not make this call
+itself (which is why it can be a synchronous call); this request is
+only issued by tasks holding the backing store port, created with
+\fBdefault_pager_backing_store_create\fR, for a default memory manager.
+.SH RETURN VALUES
+.TP
+\fBKERN_FAILURE\fR
+The default pager does not support this operation. \fBKERN_INVALID_ARGUMENT\fR The backing_store port does not represent a valid backing store or the specified segment overlaps an existing partition. \fBKERN_SUCCESS\fR The operation was successful.
+.TP
+\fBKERN_INVALID_ARGUMENT\fR
+The backing_store port does not represent a valid backing store or the specified segment overlaps an existing partition. \fBKERN_SUCCESS\fR The operation was successful.
+.TP
+\fBKERN_SUCCESS\fR
+The operation was successful.
+.SH SEE ALSO
+Functions:
+.BR DP_backing_store_create (2),
+.BR DP_backing_store_info (2)

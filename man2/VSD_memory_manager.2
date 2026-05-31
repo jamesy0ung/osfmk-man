@@ -1,0 +1,30 @@
+.TH VM_SET_DEFAULT_MEMORY_MANAGER 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBvm_set_default_memory_manager\fR \- Obsolete interface.  Functionality now provided via host_set_default_memory_manager interface.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   vm_set_default_memory_manager\fR
+                \fB(host_priv_t\fR                          \fIhost_priv\fR,
+                 \fBmach_port_move_send_t\fR          \fIdefault_manager\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIhost_priv\fR
+[in host-control send right] The control port naming the host for which the default memory manager is to be set. \fIdefault_manager\fR [pointer to in/out default-pager send right] A memory manager port to the new default memory manager. If this value is \fBMACH_PORT_NULL\fR, the old memory manager is not changed. The old memory manager port is returned in this variable.
+.TP
+\fIdefault_manager\fR
+[pointer to in/out default-pager send right] A memory manager port to the new default memory manager. If this value is \fBMACH_PORT_NULL\fR, the old memory manager is not changed. The old memory manager port is returned in this variable.
+.SH DESCRIPTION
+.PP
+The \fBvm_set_default_memory_manager\fR function establishes the default
+memory manager for a host.  The named manager will be the target for future
+\fBmemory_object_create\fR calls.
+.SH NOTES
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR memory_object_create (2),
+.BR vm_allocate (2)

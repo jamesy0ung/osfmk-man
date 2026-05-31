@@ -1,0 +1,38 @@
+.TH MEMORY_OBJECT_SYNCHRONIZE_COMPLETED 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBmemory_object_synchronize_completed\fR \- Inform the kernel that synchronized data has been processed.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   memory_object_synchronize_completed \fR
+                \fB(memory_object_control_t\fR         \fImemory_control\fR,
+                 \fBvm_offset_t\fR                             \fIoffset\fR,
+                 \fBvm_offset_t\fR                             \fIlength\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fImemory_control\fR
+[in memory-cache-control send right] The memory cache control port to be used by the memory manager for cache management requests. This port is provided by the kernel in a \fBmemory_object_init\fR call. \fIoffset\fR [in scalar] The offset within the memory object, in bytes. \fIlength\fR [in scalar] The amount of data processed. The number must be an integral number of memory object pages.
+.TP
+\fIoffset\fR
+[in scalar] The offset within the memory object, in bytes. \fIlength\fR [in scalar] The amount of data processed. The number must be an integral number of memory object pages.
+.TP
+\fIlength\fR
+[in scalar] The amount of data processed. The number must be an integral number of memory object pages.
+.SH DESCRIPTION
+.PP
+The \fBmemory_object_synchronize_completed\fR function informs the kernel 
+that previously synchronized data (\fBmemory_object_synchronize\fR) 
+has been queued or placed on backing storage.  This reply causes the issuing
+client to return from its \fBvm_msync\fR call.  The offset and length
+must match that of the corresponding \fBmemory_object_synchronize\fR 
+call.  There may be multiple synchronize requests 
+for a given memory object outstanding but they will not overlap.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR memory_object_data_return (2),
+.BR memory_object_synchronize (2),
+.BR vm_msync (2)

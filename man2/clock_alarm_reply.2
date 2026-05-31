@@ -1,0 +1,55 @@
+.TH CLOCK_ALARM_REPLY 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBclock_alarm_reply\fR \- Ring a preset alarm.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   clock_alarm_reply\fR
+                \fB(reply_port_t\fR                  \fIalarm_reply_port\fR,
+                 \fBkern_return_t\fR                       \fIreply_code\fR,
+                 \fBalarm_type_t\fR                        \fIalarm_type\fR,
+                 \fBtvalspec_t\fR                           \fIwake_time\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIalarm_reply_port\fR
+[in alarm (receive) right] The reply port named in the corresponding \fBclock_alarm\fR call. \fIreply_code\fR [in scalar] The reply status code from the alarm. The possible values are: \fBKERN_SUCCESS\fR The alarm was delivered without problem. \fBKERN_INVALID_VALUE\fR The \fIalarm_type\fR and/or \fIalarm_time\fR values supplied to \fBclock_alarm\fR were invalid. \fBKERN_INVALID_LEDGER\fR The \fIledger\fR supplied to \fBclock_alarm\fR was not a ledger. \fBKERN_ABORTED\fR The alarm was terminated via use of \fBclock_set_time\fR\&. \fIalarm_type\fR [in scalar] The alarm type value supplied to the \fBclock_alarm\fR call. Only the low order bits of this value are used by the kernel so the high order bits are available for application use as an alarm identifier. \fIwake_time\fR [in structure] The time when the alarm message was sent.
+.TP
+\fIreply_code\fR
+[in scalar] The reply status code from the alarm. The possible values are:
+.TP
+\fBKERN_SUCCESS\fR
+The alarm was delivered without problem. \fBKERN_INVALID_VALUE\fR The \fIalarm_type\fR and/or \fIalarm_time\fR values supplied to \fBclock_alarm\fR were invalid. \fBKERN_INVALID_LEDGER\fR The \fIledger\fR supplied to \fBclock_alarm\fR was not a ledger. \fBKERN_ABORTED\fR The alarm was terminated via use of \fBclock_set_time\fR\&.
+.TP
+\fBKERN_INVALID_VALUE\fR
+The \fIalarm_type\fR and/or \fIalarm_time\fR values supplied to \fBclock_alarm\fR were invalid. \fBKERN_INVALID_LEDGER\fR The \fIledger\fR supplied to \fBclock_alarm\fR was not a ledger. \fBKERN_ABORTED\fR The alarm was terminated via use of \fBclock_set_time\fR\&.
+.TP
+\fBKERN_INVALID_LEDGER\fR
+The \fIledger\fR supplied to \fBclock_alarm\fR was not a ledger. \fBKERN_ABORTED\fR The alarm was terminated via use of \fBclock_set_time\fR\&.
+.TP
+\fBKERN_ABORTED\fR
+The alarm was terminated via use of \fBclock_set_time\fR\&.
+.TP
+\fIalarm_type\fR
+[in scalar] The alarm type value supplied to the \fBclock_alarm\fR call. Only the low order bits of this value are used by the kernel so the high order bits are available for application use as an alarm identifier. \fIwake_time\fR [in structure] The time when the alarm message was sent.
+.TP
+\fIwake_time\fR
+[in structure] The time when the alarm message was sent.
+.SH DESCRIPTION
+.PP
+A \fBclock_alarm_reply\fR function is called as the result
+of a message from the
+kernel indicating that a previously requested alarm time (\fBclock_alarm\fR)
+has arrived.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR host_get_clock_service (2),
+.BR clock_get_attributes (2),
+.BR clock_get_time (2),
+.BR clock_sleep (2),
+.BR clock_alarm (2),
+.BR clock_reply_server (2),
+.BR clock_set_time (2)

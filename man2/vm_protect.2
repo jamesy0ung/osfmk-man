@@ -1,0 +1,84 @@
+.TH VM_PROTECT 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBvm_protect\fR \- Set access privilege attribute for a region of virtual memory.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   vm_protect\fR
+                 \fB(vm_task_t\fR           \fItarget_task\fR,
+                  \fBvm_address_t\fR            \fIaddress\fR,
+                  \fBvm_size_t\fR                  \fIsize\fR,
+                  \fBboolean_t\fR           \fIset_maximum\fR,
+                  \fBvm_prot_t\fR        \fInew_protection\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItarget_task\fR
+[in task send right] The port for the task whose address space contains the region. \fIaddress\fR [in scalar] The starting address for the region. \fIsize\fR [in scalar] The number of bytes in the region. \fIset_maximum\fR [in scalar] Maximum/current indicator. If true, the new protection sets the maximum protection for the region. If false, the new protection sets the current protection for the region. If the maximum protection is set below the current protection, the current protection is also reset to the new maximum. \fInew_protection\fR [in scalar] The new protection for the region. Valid values are obtained by or'ing together the following values: \fBVM_PROT_READ\fR Allows read access. \fBVM_PROT_WRITE\fR Allows write access. \fBVM_PROT_EXECUTE\fR Allows execute access.
+.TP
+\fIaddress\fR
+[in scalar] The starting address for the region. \fIsize\fR [in scalar] The number of bytes in the region. \fIset_maximum\fR [in scalar] Maximum/current indicator. If true, the new protection sets the maximum protection for the region. If false, the new protection sets the current protection for the region. If the maximum protection is set below the current protection, the current protection is also reset to the new maximum. \fInew_protection\fR [in scalar] The new protection for the region. Valid values are obtained by or'ing together the following values: \fBVM_PROT_READ\fR Allows read access. \fBVM_PROT_WRITE\fR Allows write access. \fBVM_PROT_EXECUTE\fR Allows execute access.
+.TP
+\fIsize\fR
+[in scalar] The number of bytes in the region. \fIset_maximum\fR [in scalar] Maximum/current indicator. If true, the new protection sets the maximum protection for the region. If false, the new protection sets the current protection for the region. If the maximum protection is set below the current protection, the current protection is also reset to the new maximum. \fInew_protection\fR [in scalar] The new protection for the region. Valid values are obtained by or'ing together the following values: \fBVM_PROT_READ\fR Allows read access. \fBVM_PROT_WRITE\fR Allows write access. \fBVM_PROT_EXECUTE\fR Allows execute access.
+.TP
+\fIset_maximum\fR
+[in scalar] Maximum/current indicator. If true, the new protection sets the maximum protection for the region. If false, the new protection sets the current protection for the region. If the maximum protection is set below the current protection, the current protection is also reset to the new maximum. \fInew_protection\fR [in scalar] The new protection for the region. Valid values are obtained by or'ing together the following values: \fBVM_PROT_READ\fR Allows read access. \fBVM_PROT_WRITE\fR Allows write access. \fBVM_PROT_EXECUTE\fR Allows execute access.
+.TP
+\fInew_protection\fR
+[in scalar] The new protection for the region. Valid values are obtained by or'ing together the following values:
+.TP
+\fBVM_PROT_READ\fR
+Allows read access. \fBVM_PROT_WRITE\fR Allows write access. \fBVM_PROT_EXECUTE\fR Allows execute access.
+.TP
+\fBVM_PROT_WRITE\fR
+Allows write access. \fBVM_PROT_EXECUTE\fR Allows execute access.
+.TP
+\fBVM_PROT_EXECUTE\fR
+Allows execute access.
+.SH DESCRIPTION
+.PP
+The \fBvm_protect\fR function sets access privileges for
+a region within the specified 
+task's address space.
+The \fInew_protection\fR parameter specifies a combination
+of read, write, and 
+execute accesses that are allowed (rather than prohibited).
+
+The region starts at the beginning of the virtual page containing
+\fIaddress\fR; it ends 
+at the end of the virtual page containing \fIaddress\fR + 
+\fIsize\fR - 1.  Because of this 
+rounding to virtual page boundaries, the amount of memory protected may be 
+greater than \fIsize\fR\&.  Use \fBhost_page_size\fR 
+to find the current virtual page size.
+
+The enforcement of virtual memory protection is machine-dependent.
+Nominally read access requires \fBVM_PROT_READ\fR permission,
+write access requires 
+\fBVM_PROT_WRITE\fR permission, and execute access requires
+\fBVM_PROT_EXECUTE\fR permission.  However, some combinations
+of access rights may not be 
+supported.  In particular, the kernel interface allows write access to require 
+\fBVM_PROT_READ\fR and \fBVM_PROT_WRITE\fR permission and execute access to
+require \fBVM_PROT_READ\fR permission.
+NOTES
+
+This interface is machine word length specific because of the virtual address
+parameter.
+RETURN VALUES
+
+
+ \fBKERN_PROTECTION_FAILURE\fR
+
+The new protection increased the current or maximum protection
+beyond the existing maximum protection.
+
+ \fBKERN_INVALID_ADDRESS\fR
+
+The address is illegal or specifies a non-allocated region.
+.SH SEE ALSO
+Functions:
+.BR host_page_size (2),
+.BR vm_inherit (2),
+.BR vm_region (2)

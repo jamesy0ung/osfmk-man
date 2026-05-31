@@ -1,0 +1,28 @@
+.TH TASK_SET_PORT_SPACE 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBtask_set_port_space\fR \- Set the size of the target  task's port name space table.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   task_set_port_space\fR
+                \fB(task_t\fR                                    \fItask\fR,
+                 \fBint\fR                              \fItable_entries\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItask\fR
+[in send right] The port referencing the task whose port name space is to be set. \fItable_entries\fR [in scalar] The number of entries in the port name space table.
+.TP
+\fItable_entries\fR
+[in scalar] The number of entries in the port name space table.
+.SH DESCRIPTION
+.PP
+The \fBtask_set_port_space\fR function preallocates the specified number of
+entries in the specified task's IPC name space.
+.SH RETURN VALUES
+.TP
+\fBKERN_NO_SPACE\fR
+The requested table size exceeds the maximum allowable table size.
+.SH SEE ALSO
+Functions:
+.BR mach_port_allocate (2)

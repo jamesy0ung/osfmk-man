@@ -1,0 +1,74 @@
+.TH VM_MACHINE_ATTRIBUTE 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBvm_machine_attribute\fR \- Get/set the target memory region's special attributes.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   vm_machine_attribute\fR
+                \fB(vm_task_t\fR                          \fItarget_task\fR,
+                 \fBvm_address_t\fR                           \fIaddress\fR,
+                 \fBvm_size_t\fR                                 \fIsize\fR,
+                 \fBvm_machine_attribute_t\fR               \fIattribute\fR,
+                 \fBvm_machine_attribute_val_t\fR               \fIvalue\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItarget_task\fR
+[in task send right] The port for the task in whose address space the memory object is to be manipulated. \fIaddress\fR [in scalar] The starting address for the memory region. The granularity of rounding of this value to page boundaries is implementation dependent. \fIsize\fR [in scalar] The number of bytes in the region. The granularity of rounding of this value to page boundaries is implementation dependent. \fIattribute\fR [in scalar] The name of the attribute to be get/set. Possible values are: \fBMATTR_CACHE\fR Cachability. Aside from the generic values listed below, the following special values are defined: \fBMATTR_VAL_CACHE_FLUSH\fR Flush from all caches \fBMATTR_VAL_DCACHE_FLUSH\fR Flush from data caches \fBMATTR_VAL_ICACHE_FLUSH\fR Flush from instruction caches \fBMATTR_MIGRATE\fR Migratability. \fBMATTR_REPLICATE\fR Replicability. \fIvalue\fR [pointer to in/out scalar] The new value for the attribute. The old value is also returned in this variable. The new value can be a specific value listed above, or one of the following generic values: \fBMATTR_VAL_OFF\fR Turn attribute off. \fBMATTR_VAL_ON\fR Turn attribute on. \fBMATTR_VAL_GET\fR No change, just return current value.
+.TP
+\fIaddress\fR
+[in scalar] The starting address for the memory region. The granularity of rounding of this value to page boundaries is implementation dependent. \fIsize\fR [in scalar] The number of bytes in the region. The granularity of rounding of this value to page boundaries is implementation dependent. \fIattribute\fR [in scalar] The name of the attribute to be get/set. Possible values are: \fBMATTR_CACHE\fR Cachability. Aside from the generic values listed below, the following special values are defined: \fBMATTR_VAL_CACHE_FLUSH\fR Flush from all caches \fBMATTR_VAL_DCACHE_FLUSH\fR Flush from data caches \fBMATTR_VAL_ICACHE_FLUSH\fR Flush from instruction caches \fBMATTR_MIGRATE\fR Migratability. \fBMATTR_REPLICATE\fR Replicability. \fIvalue\fR [pointer to in/out scalar] The new value for the attribute. The old value is also returned in this variable. The new value can be a specific value listed above, or one of the following generic values: \fBMATTR_VAL_OFF\fR Turn attribute off. \fBMATTR_VAL_ON\fR Turn attribute on. \fBMATTR_VAL_GET\fR No change, just return current value.
+.TP
+\fIsize\fR
+[in scalar] The number of bytes in the region. The granularity of rounding of this value to page boundaries is implementation dependent. \fIattribute\fR [in scalar] The name of the attribute to be get/set. Possible values are: \fBMATTR_CACHE\fR Cachability. Aside from the generic values listed below, the following special values are defined: \fBMATTR_VAL_CACHE_FLUSH\fR Flush from all caches \fBMATTR_VAL_DCACHE_FLUSH\fR Flush from data caches \fBMATTR_VAL_ICACHE_FLUSH\fR Flush from instruction caches \fBMATTR_MIGRATE\fR Migratability. \fBMATTR_REPLICATE\fR Replicability. \fIvalue\fR [pointer to in/out scalar] The new value for the attribute. The old value is also returned in this variable. The new value can be a specific value listed above, or one of the following generic values: \fBMATTR_VAL_OFF\fR Turn attribute off. \fBMATTR_VAL_ON\fR Turn attribute on. \fBMATTR_VAL_GET\fR No change, just return current value.
+.TP
+\fIattribute\fR
+[in scalar] The name of the attribute to be get/set. Possible values are:
+.TP
+\fBMATTR_CACHE\fR
+Cachability. Aside from the generic values listed below, the following special values are defined:
+.TP
+\fBMATTR_VAL_CACHE_FLUSH\fR
+Flush from all caches \fBMATTR_VAL_DCACHE_FLUSH\fR Flush from data caches \fBMATTR_VAL_ICACHE_FLUSH\fR Flush from instruction caches
+.TP
+\fBMATTR_VAL_DCACHE_FLUSH\fR
+Flush from data caches \fBMATTR_VAL_ICACHE_FLUSH\fR Flush from instruction caches
+.TP
+\fBMATTR_VAL_ICACHE_FLUSH\fR
+Flush from instruction caches
+.TP
+\fBMATTR_MIGRATE\fR
+Migratability. \fBMATTR_REPLICATE\fR Replicability.
+.TP
+\fBMATTR_REPLICATE\fR
+Replicability.
+.TP
+\fIvalue\fR
+[pointer to in/out scalar] The new value for the attribute. The old value is also returned in this variable. The new value can be a specific value listed above, or one of the following generic values:
+.TP
+\fBMATTR_VAL_OFF\fR
+Turn attribute off. \fBMATTR_VAL_ON\fR Turn attribute on. \fBMATTR_VAL_GET\fR No change, just return current value.
+.TP
+\fBMATTR_VAL_ON\fR
+Turn attribute on. \fBMATTR_VAL_GET\fR No change, just return current value.
+.TP
+\fBMATTR_VAL_GET\fR
+No change, just return current value.
+.SH DESCRIPTION
+.PP
+The \fBvm_machine_attribute\fR function gets and sets special
+attributes of the 
+memory region implemented by the underlying \fBpmap\fR module.  These attributes 
+are properties such as cachability, migratability and replicability.
+The behavior of this function is machine dependent.
+.SH NOTES
+.PP
+This interface is machine word length specific because of the virtual address
+parameter.
+.SH RETURN VALUES
+.TP
+\fBKERN_INVALID_ADDRESS\fR
+The address is illegal or specifies a non-allocated region.
+.SH SEE ALSO
+Functions:
+.BR vm_wire (2)

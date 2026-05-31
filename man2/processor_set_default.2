@@ -1,0 +1,32 @@
+.TH PROCESSOR_SET_DEFAULT 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBprocessor_set_default\fR \- Return the default processor set.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t	processor_set_default\fR
+		\fB(host_t\fR	\fIhost\fR,
+		\fBprocessor_set_name_t\fR	\fIdefault_set_name\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIhost\fR
+[in host-name send right] The name (or control) port for the host for which the default processor set is desired. \fIdefault_set_name\fR [out processor-set-name send right] The returned name port for the default processor set.
+.TP
+\fIdefault_set_name\fR
+[out processor-set-name send right] The returned name port for the default processor set.
+.SH DESCRIPTION
+.PP
+The \fBprocessor_set_default\fR function returns the name
+port for the default
+processor set for the specified host.  The default processor
+set is used by all threads, 
+tasks and processors that are not explicitly assigned to other sets.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR processor_set_info (2),
+.BR thread_assign (2),
+.BR task_assign (2)

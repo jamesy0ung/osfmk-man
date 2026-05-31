@@ -1,0 +1,46 @@
+.TH MAPPED_TVALSPEC 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBmapped_tvalspec\fR
+.SH SYNOPSIS
+.nf
+
+\fBstruct mapped_tvalspec\fR
+\fB{\fR
+       \fBtvalspec_t\fR          \fImtv_time\fR\fB;\fR
+       \fBunsigned int\fR        \fImtv_csec\fR\fB;\fR
+\fB};\fR
+
+\fBtypedef struct mapped_tvalspec mapped_tvalspec_t;\fR
+.fi
+.SH FIELDS
+.TP
+\fImtv_time\fR
+Clock time. \fImtv_csec\fR A field used to synchronize with the kernel's setting of the time.
+.TP
+\fImtv_csec\fR
+A field used to synchronize with the kernel's setting of the time.
+.SH DESCRIPTION
+.PP
+The \fBmapped_tvalspec\fR structure defines the format of the 
+current-time structure 
+maintained by the kernel and visible through a mapped clock 
+(\fBclock_map_time\fR).  The data in this structure is updated at the 
+clock's current resolution and contains the same \fBtvalspec\fR value that 
+would be returned by \fBclock_get_time\fR\&.
+.SH NOTES
+.PP
+Because of the race between the referencing of the multiple fields
+in the clock 
+value and the kernel's setting them, they should be referenced as follows:
+
+
+   \fBtvalspec_t* ts;\fR
+   \fBdo\fR
+   \fB{\fR
+              \fBts-> tv_sec = mtime -> mtv_time.tv_sec;\fR
+              \fBts  -> tv_nsec = mtime -> mtv_time.tv_nsec;\fR
+   \fB} while (ts  -> tv_sec != mtime -> mtv_csec);\fR
+.SH SEE ALSO
+Functions:
+.BR clock_map_time (2),
+.BR clock_get_time (2)

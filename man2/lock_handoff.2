@@ -1,0 +1,48 @@
+.TH LOCK_HANDOFF 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBlock_handoff\fR \- Hand-off ownership of a lock.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   lock_handoff\fR
+                \fB(lock_set_t\fR                            \fIlock_set\fR,
+                 \fBint\fR                                    \fIlock_id\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIlock_set\fR
+[in send right] The port naming the lock set which represents the lock. \fIlock_id\fR [in scalar] The lock, represented by the lock set, to be handed off.
+.TP
+\fIlock_id\fR
+[in scalar] The lock, represented by the lock set, to be handed off.
+.SH DESCRIPTION
+.PP
+The \fBlock_handoff\fR function passes lock ownership from the calling
+thread to an anonymous accepting thread. The lock must be owned by the
+calling thread. If the accepting thread is not waiting to receive the
+lock, the calling thread will block until the hand-off is accepted.
+.SH RETURN VALUES
+.TP
+\fBKERN_INVALID_ARGUMENT\fR
+The specified lock_set is invalid, or the lock_id is out of range. \fBKERN_INVALID_RIGHT\fR The calling thread does not own the lock being handed off. \fBKERN_SUCCESS\fR The lock hand-off was successful. \fBKERN_LOCK_SET_DESTROYED\fR The specified lock has been destroyed. \fBKERN_ABORTED\fR While blocked to wait for the accepting thread to assume the lock's ownership, the calling thread was awoken by an unrelated event; the lock's handoff state is cleared.
+.TP
+\fBKERN_INVALID_RIGHT\fR
+The calling thread does not own the lock being handed off. \fBKERN_SUCCESS\fR The lock hand-off was successful. \fBKERN_LOCK_SET_DESTROYED\fR The specified lock has been destroyed. \fBKERN_ABORTED\fR While blocked to wait for the accepting thread to assume the lock's ownership, the calling thread was awoken by an unrelated event; the lock's handoff state is cleared.
+.TP
+\fBKERN_SUCCESS\fR
+The lock hand-off was successful. \fBKERN_LOCK_SET_DESTROYED\fR The specified lock has been destroyed. \fBKERN_ABORTED\fR While blocked to wait for the accepting thread to assume the lock's ownership, the calling thread was awoken by an unrelated event; the lock's handoff state is cleared.
+.TP
+\fBKERN_LOCK_SET_DESTROYED\fR
+The specified lock has been destroyed. \fBKERN_ABORTED\fR While blocked to wait for the accepting thread to assume the lock's ownership, the calling thread was awoken by an unrelated event; the lock's handoff state is cleared.
+.TP
+\fBKERN_ABORTED\fR
+While blocked to wait for the accepting thread to assume the lock's ownership, the calling thread was awoken by an unrelated event; the lock's handoff state is cleared.
+.SH SEE ALSO
+Functions:
+.BR lock_acquire (2),
+.BR lock_release (2),
+.BR lock_try (2),
+.BR lock_handoff_accept (2),
+.BR lock_make_stable (2),
+.BR lock_set_create (2),
+.BR lock_set_destroy (2)

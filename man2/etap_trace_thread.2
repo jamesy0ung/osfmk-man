@@ -1,0 +1,38 @@
+.TH ETAP_TRACE_THREAD 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBetap_trace_thread\fR \- Set a thread's ETAP trace status.
+.SH SYNOPSIS
+.nf
+
+\fB#include&ltmach/etap.h>\fR
+
+\fBkern_return_t   etap_trace_thread\fR
+                \fB(thread_act_t\fR                     \fItarget_thread\fR,
+                 \fBboolean_t\fR                               \fIactive\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItarget_thread\fR
+The port of the thread who's ETAP trace status will be toggled. \fIactive\fR The boolean value (either TRUE or FALSE) stating whether the thread's ETAP trace status will be activated or not. Passing TRUE will enable the thread's trace status and FALSE will deactivate it.
+.TP
+\fIactive\fR
+The boolean value (either TRUE or FALSE) stating whether the thread's ETAP trace status will be activated or not. Passing TRUE will enable the thread's trace status and FALSE will deactivate it.
+.SH DESCRIPTION
+.PP
+The \fBetap_trace_thread\fR system call is used to
+toggle the ETAP trace status of a thread.
+.SH RETURN VALUES
+.TP
+\fBKERN_SUCCESS\fR
+The call was performed successfully. \fBKERN_INVALID_ARGUMENT\fR The value of \fItarget_thread\fR does not name a valid thread. \fBKERN_FAILURE\fR ETAP is not configured in the kernel.
+.TP
+\fBKERN_INVALID_ARGUMENT\fR
+The value of \fItarget_thread\fR does not name a valid thread. \fBKERN_FAILURE\fR ETAP is not configured in the kernel.
+.TP
+\fBKERN_FAILURE\fR
+ETAP is not configured in the kernel.
+.SH SEE ALSO
+Functions:
+.BR etap_probe (2),
+.BR etap_trace_event (2),
+.BR etap_get_info (2)

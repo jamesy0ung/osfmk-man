@@ -1,0 +1,48 @@
+.TH TASK_SET_EMULATION_VECTOR 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBtask_set_emulation_vector\fR \- Establish the target task's user-level system call handlers.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   task_set_emulation_vector\fR
+                \fB(task_t\fR                                    \fItask\fR,
+                 \fBint\fR                               \fIvector_start\fR,
+                 \fBemulation_vector_t\fR            \fIemulation_vector\fR,
+                 \fBmach_msg_type_number_t\fR  \fIemulation_vector_count\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItask\fR
+[in task send right] The port for the task for which to establish the system call handler. \fIvector_start\fR [in scalar] The syscall number corresponding to the first element of \fIemulation_vector\fR\&. \fIemulation_vector\fR [pointer to in array of \fBvm_address_t\fR] An array of routine entrypoints for the system calls starting with syscall number \fIvector_start\fR\&. \fIemulation_vector_count\fR [in scalar] The number of elements in \fIemulation_vector\fR\&.
+.TP
+\fIvector_start\fR
+[in scalar] The syscall number corresponding to the first element of \fIemulation_vector\fR\&. \fIemulation_vector\fR [pointer to in array of \fBvm_address_t\fR] An array of routine entrypoints for the system calls starting with syscall number \fIvector_start\fR\&. \fIemulation_vector_count\fR [in scalar] The number of elements in \fIemulation_vector\fR\&.
+.TP
+\fIemulation_vector\fR
+[pointer to in array of \fBvm_address_t\fR] An array of routine entrypoints for the system calls starting with syscall number \fIvector_start\fR\&. \fIemulation_vector_count\fR [in scalar] The number of elements in \fIemulation_vector\fR\&.
+.TP
+\fIemulation_vector_count\fR
+[in scalar] The number of elements in \fIemulation_vector\fR\&.
+.SH DESCRIPTION
+.PP
+The \fBtask_set_emulation_vector\fR function establishes
+a handler within the task 
+for a set of system calls.  When a thread executes a system call
+with one of these 
+numbers, the system call will be redirected to the corresponding
+routine within 
+the task's address space.
+
+These emulation handler addresses are inherited by child processes.
+NOTES
+
+This interface is machine word length specific because of the
+virtual addresses 
+in the \fIemulation_vector\fR parameter.
+RETURN VALUES
+
+Only generic errors apply.
+RELATED INFORMATION
+
+Functions:
+\fBtask_get_emulation_vector\fR\&.

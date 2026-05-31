@@ -1,0 +1,28 @@
+.TH HOST_REBOOT 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBhost_reboot\fR \- Reboot this host.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   host_reboot\fR
+                \fB(host_priv_t\fR                          \fIhost_priv\fR,
+                 \fBint\fR                                    \fIoptions\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIhost_priv\fR
+[in host-control send right] The control port the host to be re-booted. \fIoptions\fR [in scalar] Reboot options. See \\*L\\*O for details.
+.TP
+\fIoptions\fR
+[in scalar] Reboot options. See \\*L\\*O for details.
+.SH DESCRIPTION
+.PP
+The \fBhost_reboot\fR function reboots the specified host.
+.SH NOTES
+.PP
+If successful, this call will not return.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+None:

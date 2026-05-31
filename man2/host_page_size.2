@@ -1,0 +1,26 @@
+.TH HOST_PAGE_SIZE 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBhost_page_size\fR \- Provide the system's virtual page size.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   host_page_size\fR
+                \fB(host_t\fR                                    \fIhost\fR,
+                 \fBvm_size_t\fR                            \fIpage_size\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIhost\fR
+[in host-name send right] The name (or control) port for the host for which the page size is desired. \fIpage_size\fR [out scalar] The host's page size (in bytes).
+.TP
+\fIpage_size\fR
+[out scalar] The host's page size (in bytes).
+.SH DESCRIPTION
+.PP
+The \fBhost_page_size\fR function returns the page size for the given host.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR mach_host_self (2)

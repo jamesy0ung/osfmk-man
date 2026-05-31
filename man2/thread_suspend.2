@@ -1,0 +1,53 @@
+.TH THREAD_SUSPEND 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBthread_suspend\fR \- Suspend a thread.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   thread_suspend\fR
+                \fB(thread_act_t\fR                     \fItarget_thread\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItarget_thread\fR
+[in thread send right] The thread to be suspended.
+.SH DESCRIPTION
+.PP
+The \fBthread_suspend\fR function increments the suspend
+count for \fItarget_thread\fR 
+and prevents the thread from executing any more user-level instructions.
+
+In this context, a user-level instruction can be either a machine instruction
+executed in user mode or a system trap instruction, including
+a page fault.  If a 
+thread is currently executing within a system trap, the kernel
+code may continue 
+to execute until it reaches the system return code or it may
+suspend within the 
+kernel code.  In either case, the system trap returns when the thread resumes. 
+
+To resume a suspended thread, use \fBthread_resume\fR\&.  If
+the suspend count is 
+greater than one, \fBthread_resume\fR must be repeated that
+number of times.
+CAUTIONS
+
+Unpredictable results may occur if a program suspends a thread and alters its 
+user state so that its direction is changed upon resuming.  Note that the
+\fBthread_abort\fR function allows a system call to be aborted
+only if it is progressing in a 
+predictable way.
+RETURN VALUES
+
+Only generic errors apply.
+RELATED INFORMATION
+
+Functions:
+\fBtask_resume\fR,
+\fBtask_suspend\fR,
+\fBthread_abort\fR,
+\fBthread_get_state\fR,
+\fBthread_info\fR,
+\fBthread_resume\fR,
+\fBthread_set_state\fR,
+\fBthread_terminate\fR\&.

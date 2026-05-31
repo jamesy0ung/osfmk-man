@@ -1,0 +1,30 @@
+.TH I386_IO_PORT_REMOVE 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBi386_io_port_remove\fR \- Disable target thread's ability to invoke operations on the
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   i386_io_port_remove\fR
+                \fB(thread_act_t\fR                        \fItarget_act\fR,
+                 \fBdevice_t\fR                                \fIdevice\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItarget_act\fR
+[in thread send right] Thread whose permission bitmap is to be cleared \fIdevice\fR [in device send right] Device whose permission is to be revoked
+.TP
+\fIdevice\fR
+[in device send right] Device whose permission is to be revoked
+.SH DESCRIPTION
+.PP
+The \fBi386_io_port_remove\fR function removes the specified
+device from the 
+thread's I/O permission bitmap, thereby prohibiting I/O instructions being
+executed against the device.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR i386_io_port_add (2),
+.BR i386_io_port_list (2)

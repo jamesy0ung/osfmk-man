@@ -1,0 +1,40 @@
+.TH TASK_SET_EMULATION 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBtask_set_emulation\fR \- Establish a user-level handler for a system call.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   task_set_emulation\fR
+                \fB(task_t\fR                                    \fItask\fR,
+                 \fBvm_address_t\fR                  \fIroutine_entry_pt\fR,
+                 \fBint\fR                             \fIsyscall_number\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItask\fR
+[in task port] The port for the task for which to establish the system call handler. \fIroutine_entry_pt\fR [in scalar] The address within the task of the handler for this particular system call. \fIsyscall_number\fR [in scalar] The number of the system call to be handled by this handler.
+.TP
+\fIroutine_entry_pt\fR
+[in scalar] The address within the task of the handler for this particular system call. \fIsyscall_number\fR [in scalar] The number of the system call to be handled by this handler.
+.TP
+\fIsyscall_number\fR
+[in scalar] The number of the system call to be handled by this handler.
+.SH DESCRIPTION
+.PP
+The \fBtask_set_emulation\fR function establishes a handler within the task
+for a particular system call. When a thread executes a system call
+with this particular number, the system call will be redirected to the
+specified routine within the task's address space. This is expected to
+be an address within the transparent emulation library.  These
+emulation handler addresses are inherited by child processes.
+.SH NOTES
+.PP
+This interface is machine word length specific because of the virtual
+address parameter.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR task_set_emulation_vector (2),
+.BR task_get_emulation_vector (2)

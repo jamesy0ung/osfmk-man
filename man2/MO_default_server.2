@@ -1,0 +1,47 @@
+.TH MEMORY_OBJECT_DEFAULT_SERVER 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBmemory_object_default_server\fR \- Handle kernel operation request targeted for the default pager.
+.SH SYNOPSIS
+.nf
+
+\fBboolean_t	memory_object_default_server\fR
+		\fB(mach_msg_header_t\fR	\fIrequest_msg\fR,
+		\fBmach_msg_header_t\fR	\fIreply_ms\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIin_msg\fR
+[pointer to in structure] The memory manager message received from the kernel. \fIout_msg\fR [out structure] A reply message. Note that no kernel messages to a memory manager expect a direct reply.
+.TP
+\fIout_msg\fR
+[out structure] A reply message. Note that no kernel messages to a memory manager expect a direct reply.
+.SH DESCRIPTION
+.PP
+The \fBmemory_object_default_server\fR function is the MIG generated server
+handling function to handle messages from the kernel targeted to the default
+memory manager.  This server function only handles messages unique
+to the default 
+memory manager.  Messages that are common to all memory managers are
+handled by \fBmemory_object_server\fR\&.
+
+A \\*Vmemory manager\\*O 
+is a server task that responds to specific messages from the 
+kernel in order to handle memory management functions for the kernel.  The 
+\fBmemory_object_default_server\fR function performs all necessary argument
+handling for a kernel message and calls one of the default memory manager
+functions.
+RETURN VALUES
+.TP
+\fBTRUE\fR
+The message was handled and the appropriate function was called. \fBFALSE\fR The message did not apply to this memory management interface and no other action was taken.
+.TP
+\fBFALSE\fR
+The message did not apply to this memory management interface and no other action was taken.
+.SH SEE ALSO
+Functions:
+.BR SMO_default_server (2),
+.BR memory_object_server (2),
+.BR memory_object_create (2),
+.BR MO_data_initialize (2),
+.BR DP_object_create (2),
+.BR default_pager_info (2)

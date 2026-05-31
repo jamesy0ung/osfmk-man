@@ -1,0 +1,36 @@
+.TH HOST_LOAD_INFO 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBhost_load_info\fR
+.SH SYNOPSIS
+.nf
+
+\fB#define CPU_STATE_USER     0\fR
+
+\fB#define CPU_STATE_SYSTEM   1\fR
+
+\fB#define CPU_STATE_IDLE     2\fR
+
+\fBstruct host_load_info\fR
+\fB{\fR
+       \fBinteger_t\fR        \fIavenrun\fR\fB[3];\fR
+       \fBinteger_t\fR    \fImach_factor\fR\fB[3];\fR
+\fB};\fR
+
+\fBtypedef struct host_load_info* host_load_info_t;\fR
+.fi
+.SH FIELDS
+.TP
+\fIavenrun\fR
+load average--average number of runnable processes divided by number of CPUs \fImach_factor\fR The processing resources available to a new thread--the number of CPUs divided by (1 + the number of threads)
+.TP
+\fImach_factor\fR
+The processing resources available to a new thread--the number of CPUs divided by (1 + the number of threads)
+.SH DESCRIPTION
+.PP
+The \fBhost_load_info\fR structure defines the loading information
+available about a 
+host.  The information returned is exponential averages over three periods of 
+time: 5, 30 and 60 seconds.
+.SH SEE ALSO
+Functions:
+.BR host_statistics (2)

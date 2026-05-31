@@ -1,0 +1,44 @@
+.TH HOST_GET_CLOCK_CONTROL 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBhost_get_clock_control\fR \- Return a send right to a kernel clock's control port.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   host_get_clock_control\fR
+                \fB(host_priv_t\fR                          \fIhost_priv\fR,
+                 \fBclock_id_t\fR                                  \fIid\fR,
+                 \fBclock_ctrl_t\fR                     \fIclock_control\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIhost_priv\fR
+[in host-control send right] The control port for the host owning the clock. \fIid\fR [in scalar] The identification of the desired kernel clock. These values are defined in \\*L\\*O. Although an implementation may define additional values, the following values are always defined (although only the REALTIME clock is required to be implemented): \fBREALTIME_CLOCK\fR A moderate resolution clock service that (typically) tracks time since the system last boot. \fBBATTERY_CLOCK\fR A (typically) low resolution clock (to the second) that survives power failures or service outages. \fBHIGHRES_CLOCK\fR A high resolution clock. \fIclock_control\fR [out clock-control send right] Control port for the clock.
+.TP
+\fIid\fR
+[in scalar] The identification of the desired kernel clock. These values are defined in \\*L\\*O. Although an implementation may define additional values, the following values are always defined (although only the REALTIME clock is required to be implemented):
+.TP
+\fBREALTIME_CLOCK\fR
+A moderate resolution clock service that (typically) tracks time since the system last boot. \fBBATTERY_CLOCK\fR A (typically) low resolution clock (to the second) that survives power failures or service outages. \fBHIGHRES_CLOCK\fR A high resolution clock.
+.TP
+\fBBATTERY_CLOCK\fR
+A (typically) low resolution clock (to the second) that survives power failures or service outages. \fBHIGHRES_CLOCK\fR A high resolution clock.
+.TP
+\fBHIGHRES_CLOCK\fR
+A high resolution clock.
+.TP
+\fIclock_control\fR
+[out clock-control send right] Control port for the clock.
+.SH DESCRIPTION
+.PP
+The \fBhost_get_clock_control\fR function returns a send
+right to the control port for 
+a kernel clock object.  This right is used to set the clock's
+resolution and time.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR clock_set_time (2),
+.BR clock_set_attributes (2),
+.BR host_get_clock_service (2)

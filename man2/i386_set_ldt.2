@@ -1,0 +1,34 @@
+.TH I386_SET_LDT 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBi386_set_ldt\fR \- Set per-thread segment descriptors.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   i386_set_ldt\fR
+                \fB(thread_act_t\fR                        \fItarget_act\fR,
+                 \fBint\fR                             \fIfirst_selector\fR,
+                 \fBdescriptor_list_t\fR                    \fIdesc_list\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItarget_act\fR
+[in thread send right] Thread whose segment descriptors are to be set. \fIfirst_selector\fR [in scalar] Selector value (segment register value) corresponding to the first segment whose descriptor is to be set. \fIdesc_list\fR [pointer to in array of \fBdescriptor_t\fR] Array of segment descriptors. The following forms are permitted: Empty descriptor. The \fBACC_P\fR flag (segment present) may or may not be set. \fBACC_CALL_GATE\fR--Converted into a system call gate. The \fBACC_P\fR flag must be set. All other descriptors must have both the \fBACC_P\fR flag set and specify user mode access (\fBACC_PL_U\fR). \fBACC_DATA\fR\&. \fBACC_DATA_W\fR\&. \fBACC_DATA_E\fR\&. \fBACC_DATA_EW\fR\&. \fBACC_CODE\fR\&. \fBACC_CODE_R\fR\&. \fBACC_CODE_C\fR\&. \fBACC_CODE_CR\fR\&. \fBACC_CALL_GATE_16\fR\&. \fBACC_CALL_GATE\fR\&.
+.TP
+\fIfirst_selector\fR
+[in scalar] Selector value (segment register value) corresponding to the first segment whose descriptor is to be set. \fIdesc_list\fR [pointer to in array of \fBdescriptor_t\fR] Array of segment descriptors. The following forms are permitted: Empty descriptor. The \fBACC_P\fR flag (segment present) may or may not be set. \fBACC_CALL_GATE\fR--Converted into a system call gate. The \fBACC_P\fR flag must be set. All other descriptors must have both the \fBACC_P\fR flag set and specify user mode access (\fBACC_PL_U\fR). \fBACC_DATA\fR\&. \fBACC_DATA_W\fR\&. \fBACC_DATA_E\fR\&. \fBACC_DATA_EW\fR\&. \fBACC_CODE\fR\&. \fBACC_CODE_R\fR\&. \fBACC_CODE_C\fR\&. \fBACC_CODE_CR\fR\&. \fBACC_CALL_GATE_16\fR\&. \fBACC_CALL_GATE\fR\&.
+.TP
+\fIdesc_list\fR
+[pointer to in array of \fBdescriptor_t\fR] Array of segment descriptors. The following forms are permitted:
+.SH DESCRIPTION
+.PP
+The \fBi386_set_ldt\fR function allows a thread to have a
+private local descriptor
+table (LDT) which allows its local segments to map various ranges
+of its address 
+space.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR i386_get_ldt (2)

@@ -1,0 +1,37 @@
+.TH PROCESSOR_EXIT 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBprocessor_exit\fR \- Exit a processor.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t	processor_exit\fR
+		\fB(processor_t\fR	\fIprocessor\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIprocessor\fR
+[in processor send right] The processor to be controlled.
+.SH DESCRIPTION
+.PP
+The \fBprocessor_exit\fR function allows privileged software
+to exit a processor in a 
+multi-processor that so allows it.  An exited processor is removed from the
+processor set to which it was assigned and ceases to be active.
+The interpretation of 
+this operation is machine dependent.
+.SH NOTES
+.PP
+This operation is machine dependent.  It may do nothing.
+.SH CAUTIONS
+.PP
+The ability to restart an exited processor is machine dependent.
+.SH RETURN VALUES
+.TP
+\fBKERN_FAILURE\fR
+The operation was not performed. A likely reason is that it is not supported on this processor.
+.SH SEE ALSO
+Functions:
+.BR processor_control (2),
+.BR processor_start (2),
+.BR processor_info (2),
+.BR host_processors (2)

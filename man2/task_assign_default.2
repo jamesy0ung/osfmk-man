@@ -1,0 +1,44 @@
+.TH TASK_ASSIGN_DEFAULT 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBtask_assign_default\fR \- Assign a task to the default processor set.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   task_assign_default\fR
+                \fB(task_t\fR                                    \fItask\fR,
+                 \fBboolean_t\fR                       \fIassign_threads\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItask\fR
+[in task send right] The port for the task to be assigned. \fIassign_threads\fR [in scalar] True if this assignment should apply as well to the threads within the task.
+.TP
+\fIassign_threads\fR
+[in scalar] True if this assignment should apply as well to the threads within the task.
+.SH DESCRIPTION
+.PP
+The \fBtask_assign_default\fR function assigns \fItask\fR to the
+default processor set.
+After the assignment is completed, newly created threads within
+this task will be 
+assigned to this processor set.  Any previous assignment of the
+task is nullified. 
+
+If \fIassign_threads\fR is \fBTRUE\fR, existing threads within the 
+task will also be assigned to the processor set.
+NOTES
+
+This variant of \fBtask_assign\fR exists because the control
+port for the default
+processor set is privileged, and therefore not available to most tasks.
+RETURN VALUES
+
+Only generic errors apply.
+RELATED INFORMATION
+
+Functions:
+\fBtask_assign\fR,
+\fBtask_get_assignment\fR,
+\fBprocessor_set_create\fR,
+\fBprocessor_set_info\fR,
+\fBthread_assign\fR\&.

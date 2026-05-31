@@ -1,0 +1,36 @@
+.TH TASK_SUSPEND 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBtask_suspend\fR \- Suspend the target task.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   task_suspend\fR
+                \fB(task_t\fR          \fItask\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItask\fR
+[in task send right] The port for the task to be suspended.
+.SH DESCRIPTION
+.PP
+The \fBtask_suspend\fR function increments the suspend count
+for task and stops all 
+threads within the task.  As long as the suspend count is positive, 
+no newly-created threads can execute.  The function does not return until all 
+of the task's threads have been suspended.
+.SH NOTES
+.PP
+To resume a suspended task and its threads, use \fBtask_resume\fR\&.
+If the suspend 
+count is greater than one, \fBtask_resume\fR must be repeated
+that number of times.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR task_create (2),
+.BR task_info (2),
+.BR task_resume (2),
+.BR task_terminate (2),
+.BR thread_suspend (2)

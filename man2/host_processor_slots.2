@@ -1,0 +1,34 @@
+.TH HOST_PROCESSOR_SLOTS 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBhost_processor_slots\fR \- Return a list of numbers that map processor slots to active processors.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   host_processor_slots\fR
+                \fB(host_t\fR                                    \fIhost\fR,
+                 \fBprocessor_slot_t\fR                         \fIslots\fR,
+                 \fBhost\fR                                     \fIcount\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIhost\fR
+[in host-name send right] The name (or control) port for the host for which information is to be obtained. \fIslots\fR [out array of \fIprocessor_slot_t\fR] An array of the processor slot numbers for active processors. \fIcount\fR [pointer to in/out scalar] On input, the maximum size of the slots buffer; on output, the number of returned slot numbers.
+.TP
+\fIslots\fR
+[out array of \fIprocessor_slot_t\fR] An array of the processor slot numbers for active processors. \fIcount\fR [pointer to in/out scalar] On input, the maximum size of the slots buffer; on output, the number of returned slot numbers.
+.TP
+\fIcount\fR
+[pointer to in/out scalar] On input, the maximum size of the slots buffer; on output, the number of returned slot numbers.
+.SH DESCRIPTION
+.PP
+The \fBhost_processor_slots\fR function returns an array
+of the processor slots
+defined for the host.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR host_info (2),
+.BR host_processors (2),
+.BR processor_info (2)

@@ -1,0 +1,37 @@
+.TH LEDGER_TRANSFER 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBledger_transfer\fR \- Transfer resources from a parent ledger to a child.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   ledger_transfer\fR
+                \fB(ledger_port_t\fR                    \fIparent_ledger\fR,
+                 \fBledger_port_t\fR                     \fIchild_ledger\fR,
+                 \fBledger_item_t\fR                         \fItransfer\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIparent_ledger\fR
+[in ledger send right] The parent ledger \fIchild_ledger\fR [in ledger send right] The child ledger \fItransfer\fR [in scalar] The resource amount to transfer. A positive amount moves the resource allocation from the parent to the child; a negative amount moves the reverse.
+.TP
+\fIchild_ledger\fR
+[in ledger send right] The child ledger \fItransfer\fR [in scalar] The resource amount to transfer. A positive amount moves the resource allocation from the parent to the child; a negative amount moves the reverse.
+.TP
+\fItransfer\fR
+[in scalar] The resource amount to transfer. A positive amount moves the resource allocation from the parent to the child; a negative amount moves the reverse.
+.SH DESCRIPTION
+.PP
+The \fBledger_transfer\fR function transfers resources from
+a parent to a child ledger.
+.SH NOTES
+.PP
+This interface is not implemented in OSF/1 R1.3.
+.SH RETURN VALUES
+.TP
+\fBKERN_RESOURCE_SHORTAGE\fR
+Transferring the resources would cause one ledger to exceed its limit.
+.SH SEE ALSO
+Functions:
+.BR ledger_create (2),
+.BR ledger_terminate (2),
+.BR ledger_read (2)

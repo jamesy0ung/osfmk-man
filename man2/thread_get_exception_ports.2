@@ -1,0 +1,94 @@
+.TH THREAD_GET_EXCEPTION_PORTS 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBthread_get_exception_ports\fR \- Return a send right to an exception port.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   thread_get_exception_ports\fR
+                \fB(thread_act_t\fR                            \fIthread\fR,
+                 \fBexception_mask_t\fR               \fIexception_types\fR,
+                 \fBexception_mask_array_t\fR     \fIold_exception_masks\fR,
+                 \fBold_exception_masks\fR        \fIold_exception_count\fR,
+                 \fBexception_port_array_t\fR     \fIold_exception_ports\fR,
+                 \fBexception_behavior_array_t\fR       \fIold_behaviors\fR,
+                 \fBexception_flavor_array_t\fR           \fIold_flavors\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIthread\fR
+[in thread send right] The thread for which to return the exception ports. \fIexception_types\fR [in scalar] A flag word indicating the types of exceptions for which the exception ports are desired: \fBEXC_MASK_BAD_ACCESS\fR Could not access memory. \fBEXC_MASK_BAD_INSTRUCTION\fR Instruction failed. Illegal or undefined instruction or operand. \fBEXC_MASK_ARITHMETIC\fR Arithmetic exception. \fBEXC_MASK_EMULATION\fR Emulation instruction. Emulation support instruction encountered. \fBEXC_MASK_SOFTWARE\fR Software generated exception. \fBEXC_MASK_BREAKPOINT\fR Trace, breakpoint, etc. \fBEXC_MASK_SYSCALL\fR System call requested. \fBEXC_MASK_MACH_SYSCALL\fR System call with a number in the Mach call range requested. \fIold_exception_masks\fR [out array of \fIexception_mask_t\fR] An array, each element being a mask specifying for which exception types the corresponding element of the other arrays apply. \fIold_exception_count\fR [pointer to in/out scalar] On input, the maximum size of the array buffers; on output, the number of returned sets returned. \fIold_exception_ports\fR [out array of exception send rights] The returned exception ports. \fIold_behaviors\fR [out array of \fIexception_behavior_t\fR] The type of exception message to be sent. Defined types are: \fBEXCEPTION_DEFAULT\fR Send a \fBcatch_exception_raise\fR message including the thread identity. \fBEXCEPTION_STATE\fR Send a \fBcatch_exception_raise_state\fR message including the thread state. \fBEXCEPTION_STATE_IDENTITY\fR Send a \fBcatch_exception_raise_state_identity\fR message including the thread identity and state. \fIold_flavors\fR [out array of \fIthread_state_flavor_t\fR] The type of state to be sent with the exception message. These types are defined in \\*L\\*O.
+.TP
+\fIexception_types\fR
+[in scalar] A flag word indicating the types of exceptions for which the exception ports are desired:
+.TP
+\fBEXC_MASK_BAD_ACCESS\fR
+Could not access memory. \fBEXC_MASK_BAD_INSTRUCTION\fR Instruction failed. Illegal or undefined instruction or operand. \fBEXC_MASK_ARITHMETIC\fR Arithmetic exception. \fBEXC_MASK_EMULATION\fR Emulation instruction. Emulation support instruction encountered. \fBEXC_MASK_SOFTWARE\fR Software generated exception. \fBEXC_MASK_BREAKPOINT\fR Trace, breakpoint, etc. \fBEXC_MASK_SYSCALL\fR System call requested. \fBEXC_MASK_MACH_SYSCALL\fR System call with a number in the Mach call range requested.
+.TP
+\fBEXC_MASK_BAD_INSTRUCTION\fR
+Instruction failed. Illegal or undefined instruction or operand. \fBEXC_MASK_ARITHMETIC\fR Arithmetic exception. \fBEXC_MASK_EMULATION\fR Emulation instruction. Emulation support instruction encountered. \fBEXC_MASK_SOFTWARE\fR Software generated exception. \fBEXC_MASK_BREAKPOINT\fR Trace, breakpoint, etc. \fBEXC_MASK_SYSCALL\fR System call requested. \fBEXC_MASK_MACH_SYSCALL\fR System call with a number in the Mach call range requested.
+.TP
+\fBEXC_MASK_ARITHMETIC\fR
+Arithmetic exception. \fBEXC_MASK_EMULATION\fR Emulation instruction. Emulation support instruction encountered. \fBEXC_MASK_SOFTWARE\fR Software generated exception. \fBEXC_MASK_BREAKPOINT\fR Trace, breakpoint, etc. \fBEXC_MASK_SYSCALL\fR System call requested. \fBEXC_MASK_MACH_SYSCALL\fR System call with a number in the Mach call range requested.
+.TP
+\fBEXC_MASK_EMULATION\fR
+Emulation instruction. Emulation support instruction encountered. \fBEXC_MASK_SOFTWARE\fR Software generated exception. \fBEXC_MASK_BREAKPOINT\fR Trace, breakpoint, etc. \fBEXC_MASK_SYSCALL\fR System call requested. \fBEXC_MASK_MACH_SYSCALL\fR System call with a number in the Mach call range requested.
+.TP
+\fBEXC_MASK_SOFTWARE\fR
+Software generated exception. \fBEXC_MASK_BREAKPOINT\fR Trace, breakpoint, etc. \fBEXC_MASK_SYSCALL\fR System call requested. \fBEXC_MASK_MACH_SYSCALL\fR System call with a number in the Mach call range requested.
+.TP
+\fBEXC_MASK_BREAKPOINT\fR
+Trace, breakpoint, etc. \fBEXC_MASK_SYSCALL\fR System call requested. \fBEXC_MASK_MACH_SYSCALL\fR System call with a number in the Mach call range requested.
+.TP
+\fBEXC_MASK_SYSCALL\fR
+System call requested. \fBEXC_MASK_MACH_SYSCALL\fR System call with a number in the Mach call range requested.
+.TP
+\fBEXC_MASK_MACH_SYSCALL\fR
+System call with a number in the Mach call range requested.
+.TP
+\fIold_exception_masks\fR
+[out array of \fIexception_mask_t\fR] An array, each element being a mask specifying for which exception types the corresponding element of the other arrays apply. \fIold_exception_count\fR [pointer to in/out scalar] On input, the maximum size of the array buffers; on output, the number of returned sets returned. \fIold_exception_ports\fR [out array of exception send rights] The returned exception ports. \fIold_behaviors\fR [out array of \fIexception_behavior_t\fR] The type of exception message to be sent. Defined types are: \fBEXCEPTION_DEFAULT\fR Send a \fBcatch_exception_raise\fR message including the thread identity. \fBEXCEPTION_STATE\fR Send a \fBcatch_exception_raise_state\fR message including the thread state. \fBEXCEPTION_STATE_IDENTITY\fR Send a \fBcatch_exception_raise_state_identity\fR message including the thread identity and state. \fIold_flavors\fR [out array of \fIthread_state_flavor_t\fR] The type of state to be sent with the exception message. These types are defined in \\*L\\*O.
+.TP
+\fIold_exception_count\fR
+[pointer to in/out scalar] On input, the maximum size of the array buffers; on output, the number of returned sets returned. \fIold_exception_ports\fR [out array of exception send rights] The returned exception ports. \fIold_behaviors\fR [out array of \fIexception_behavior_t\fR] The type of exception message to be sent. Defined types are: \fBEXCEPTION_DEFAULT\fR Send a \fBcatch_exception_raise\fR message including the thread identity. \fBEXCEPTION_STATE\fR Send a \fBcatch_exception_raise_state\fR message including the thread state. \fBEXCEPTION_STATE_IDENTITY\fR Send a \fBcatch_exception_raise_state_identity\fR message including the thread identity and state. \fIold_flavors\fR [out array of \fIthread_state_flavor_t\fR] The type of state to be sent with the exception message. These types are defined in \\*L\\*O.
+.TP
+\fIold_exception_ports\fR
+[out array of exception send rights] The returned exception ports. \fIold_behaviors\fR [out array of \fIexception_behavior_t\fR] The type of exception message to be sent. Defined types are: \fBEXCEPTION_DEFAULT\fR Send a \fBcatch_exception_raise\fR message including the thread identity. \fBEXCEPTION_STATE\fR Send a \fBcatch_exception_raise_state\fR message including the thread state. \fBEXCEPTION_STATE_IDENTITY\fR Send a \fBcatch_exception_raise_state_identity\fR message including the thread identity and state. \fIold_flavors\fR [out array of \fIthread_state_flavor_t\fR] The type of state to be sent with the exception message. These types are defined in \\*L\\*O.
+.TP
+\fIold_behaviors\fR
+[out array of \fIexception_behavior_t\fR] The type of exception message to be sent. Defined types are:
+.TP
+\fBEXCEPTION_DEFAULT\fR
+Send a \fBcatch_exception_raise\fR message including the thread identity. \fBEXCEPTION_STATE\fR Send a \fBcatch_exception_raise_state\fR message including the thread state. \fBEXCEPTION_STATE_IDENTITY\fR Send a \fBcatch_exception_raise_state_identity\fR message including the thread identity and state.
+.TP
+\fBEXCEPTION_STATE\fR
+Send a \fBcatch_exception_raise_state\fR message including the thread state. \fBEXCEPTION_STATE_IDENTITY\fR Send a \fBcatch_exception_raise_state_identity\fR message including the thread identity and state.
+.TP
+\fBEXCEPTION_STATE_IDENTITY\fR
+Send a \fBcatch_exception_raise_state_identity\fR message including the thread identity and state.
+.TP
+\fIold_flavors\fR
+[out array of \fIthread_state_flavor_t\fR] The type of state to be sent with the exception message. These types are defined in \\*L\\*O.
+.SH DESCRIPTION
+.PP
+The \fBthread_get_exception_ports\fR function returns send
+rights for a specified 
+set of exception ports belonging to \fIthread\fR\&.  The call returns
+a set of quadruples 
+ for each unique set of 
+ in effect for the thread where
+the exception 
+type mask indicates for which exception types the other values apply.
+.SH RETURN VALUES
+.TP
+\fBKERN_EXCEPTION_PROTECTED\fR
+One of the requested exception ports is protected and cannot be returned.
+.SH SEE ALSO
+Functions:
+.BR mach_thread_self (2),
+.BR task_get_exception_ports (2),
+.BR task_set_exception_ports (2),
+.BR task_swap_exception_ports (2),
+.BR thread_create (2),
+.BR thread_set_exception_ports (2),
+.BR TS_exception_ports (2),
+.BR catch_exception_raise (2)

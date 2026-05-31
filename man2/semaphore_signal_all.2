@@ -1,0 +1,33 @@
+.TH SEMAPHORE_SIGNAL_ALL 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBsemaphore_signal_all\fR \- Wake up all threads blocked on a semaphore.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   semaphore_signal_all\fR
+                \fB(semaphore_t\fR                          \fIsemaphore\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIsemaphore\fR
+[in send right] The port naming the semaphore to be signalled.
+.SH DESCRIPTION
+.PP
+The \fBsemaphore_signal_all\fR function wakes up all of the
+threads blocked on the semaphore. The semaphore count is reset to
+zero.
+.SH RETURN VALUES
+.TP
+\fBKERN_INVALID_ARGUMENT\fR
+The specified semaphore is invalid. \fBKERN_TERMINATED\fR The specified semaphore has been destroyed. \fBKERN_SUCCESS\fR The semaphore has been signalled.
+.TP
+\fBKERN_TERMINATED\fR
+The specified semaphore has been destroyed. \fBKERN_SUCCESS\fR The semaphore has been signalled.
+.TP
+\fBKERN_SUCCESS\fR
+The semaphore has been signalled.
+.SH SEE ALSO
+Functions:
+.BR semaphore_create (2),
+.BR semaphore_destroy (2),
+.BR semaphore_signal (2)

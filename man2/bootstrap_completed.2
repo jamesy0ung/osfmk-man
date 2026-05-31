@@ -1,0 +1,47 @@
+.TH BOOTSTRAP_COMPLETED 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBbootstrap_completed\fR
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   bootstrap_completed\fR
+                \fB(mach_port_t\fR                     \fIbootstrap_port\fR,
+                 \fBtask_t\fR                                    \fItask\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIbootstrap_port\fR
+The port representing the calling task's bootstrap server. \fItask\fR This parameter represents the calling task.
+.TP
+\fItask\fR
+This parameter represents the calling task.
+.SH DESCRIPTION
+.PP
+This interface allows a given server task to inform the bootstrap
+server that it is fully initialized and ready to handle requests.
+Upon receiving such notification, the bootstrap server can initialize
+any additional servers that may require services provided by the
+previously initialized server.
+
+Note the following:  not all servers that may be invoked by the bootstrap server
+send this message upon startup.  If the bootstrap server is told to
+wait for this message before spawning further servers (via setting a
+flag in the \fBbootstrap.conf\fR file) and the server just invoked never
+sends this message, the bootstrap server will wait forever.
+NOTES
+
+Currently, this interface is used exclusively by the default
+pager server so that the bootstrap server can defer initializing the
+OS server until the default pager is in place.  (In small memory
+configurations, an OS server may not be able to initialize
+successfully unless the default pager is ready to handle paging
+requests.)
+RETURN VALUES
+.TP
+\fBKERN_SUCCESS\fR
+The bootstrap server has updated the calling server's state with respect to bootstrap completion. \fBKERN_INVALID_ARGUMENT\fR The bootstrap server does not recognize the calling server (the task specified by the \fItask\fR parameter).
+.TP
+\fBKERN_INVALID_ARGUMENT\fR
+The bootstrap server does not recognize the calling server (the task specified by the \fItask\fR parameter).
+.SH SEE ALSO
+Functions:

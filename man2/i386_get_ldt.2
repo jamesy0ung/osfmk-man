@@ -1,0 +1,36 @@
+.TH I386_GET_LDT 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBi386_get_ldt\fR \- Return per-thread segment descriptors.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   i386_get_ldt\fR
+                \fB(thread_act_t\fR                        \fItarget_act\fR,
+                 \fBint\fR                             \fIfirst_selector\fR,
+                 \fBint\fR                              \fIdesired_count\fR,
+                 \fBdescriptor_list_t\fR                    \fIdesc_list\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItarget_act\fR
+[in thread send right] Thread whose segment descriptors are to be returned. \fIfirst_selector\fR [in scalar] Selector value (segment register value) corresponding to the first segment whose descriptor is to be returned. \fIdesired_count\fR [in scalar] Number of returned descriptors desired. \fIdesc_list\fR [out pointer to dynamic array of \fBdescriptor_t\fR] Array of segment descriptors.
+.TP
+\fIfirst_selector\fR
+[in scalar] Selector value (segment register value) corresponding to the first segment whose descriptor is to be returned. \fIdesired_count\fR [in scalar] Number of returned descriptors desired. \fIdesc_list\fR [out pointer to dynamic array of \fBdescriptor_t\fR] Array of segment descriptors.
+.TP
+\fIdesired_count\fR
+[in scalar] Number of returned descriptors desired. \fIdesc_list\fR [out pointer to dynamic array of \fBdescriptor_t\fR] Array of segment descriptors.
+.TP
+\fIdesc_list\fR
+[out pointer to dynamic array of \fBdescriptor_t\fR] Array of segment descriptors.
+.SH DESCRIPTION
+.PP
+The \fBi386_get_ldt\fR function returns per-thread segment
+descriptors from the 
+thread's local descriptor table (LDT).
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR i386_set_ldt (2)

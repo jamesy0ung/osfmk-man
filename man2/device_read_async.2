@@ -1,0 +1,49 @@
+.TH DEVICE_READ_ASYNC 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBdevice_read_async\fR
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   device_read_async\fR
+                \fB(mach_port_t\fR                             \fIdevice\fR,
+                 \fBmach_port_t\fR                              \fIqueue\fR,
+                 \fBmach_port_t\fR                         \fIrequest_id\fR,
+                 \fBdev_mode_t\fR                                \fImode\fR,
+                 \fBrecnum_t\fR                                \fIrecnum\fR,
+                 \fBio_buf_len_t\fR                      \fIbytes_wanted\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIdevice\fR
+[in device send right] A device port to the device to be read. \fIqueue\fR [in io_done queue send right] The port returned from io_done_queue_create. \fIrequest_id\fR [in send right] An unique request identifier that will be passed back as part of the io_done_result structure. \fImode\fR [in scalar] I/O mode value. Meaningful options are: \fBD_NOWAIT\fR Do not wait if data is unavailable. \fIrecnum\fR [in scalar] Record number to be read. \fIbytes_wanted\fR [in scalar] Size of data transfer.
+.TP
+\fIqueue\fR
+[in io_done queue send right] The port returned from io_done_queue_create. \fIrequest_id\fR [in send right] An unique request identifier that will be passed back as part of the io_done_result structure. \fImode\fR [in scalar] I/O mode value. Meaningful options are: \fBD_NOWAIT\fR Do not wait if data is unavailable. \fIrecnum\fR [in scalar] Record number to be read. \fIbytes_wanted\fR [in scalar] Size of data transfer.
+.TP
+\fIrequest_id\fR
+[in send right] An unique request identifier that will be passed back as part of the io_done_result structure. \fImode\fR [in scalar] I/O mode value. Meaningful options are: \fBD_NOWAIT\fR Do not wait if data is unavailable. \fIrecnum\fR [in scalar] Record number to be read. \fIbytes_wanted\fR [in scalar] Size of data transfer.
+.TP
+\fImode\fR
+[in scalar] I/O mode value. Meaningful options are: \fBD_NOWAIT\fR Do not wait if data is unavailable. \fIrecnum\fR [in scalar] Record number to be read. \fIbytes_wanted\fR [in scalar] Size of data transfer.
+.TP
+\fBD_NOWAIT\fR
+Do not wait if data is unavailable.
+.TP
+\fIrecnum\fR
+[in scalar] Record number to be read. \fIbytes_wanted\fR [in scalar] Size of data transfer.
+.TP
+\fIbytes_wanted\fR
+[in scalar] Size of data transfer.
+.SH DESCRIPTION
+.PP
+The \fBdevice_read_async\fR interface enqueues a read operation for a
+sequence of bytes from a device object. The meaning of recnum as well
+as the specific operation performed is device dependent.
+.SH RETURN VALUES
+.SH SEE ALSO
+Functions:
+.BR device_read_async_inband (2),
+.BR DR_overwrite_async (2),
+.BR device_write_async (2),
+.BR device_write_async_inband (2),
+.BR io_done_queue_create (2)

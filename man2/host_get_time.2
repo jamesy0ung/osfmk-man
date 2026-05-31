@@ -1,0 +1,30 @@
+.TH HOST_GET_TIME 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBhost_get_time\fR \- Return the current time.
+.SH SYNOPSIS
+.nf
+
+\fB#include< mach/mach_host.h>\fR
+
+\fBkern_return_t   host_get_time\fR
+                \fB(host_t\fR                                    \fIhost\fR,
+                 \fBtime_value_t\fR                      \fIcurrent_time\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIhost\fR
+[in host-name port] The name port the host for which the time is to be set. \fIcurrent_time\fR [out structure] Returned time value.
+.TP
+\fIcurrent_time\fR
+[out structure] Returned time value.
+.SH DESCRIPTION
+.PP
+The \fBhost_get_time\fR function returns the current time
+as seen by that \fIhost\fR\&.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR host_adjust_time (2),
+.BR host_set_time (2)

@@ -1,0 +1,56 @@
+.TH LOCK_SET_CREATE 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBlock_set_create\fR \- Create a new lock set.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   lock_set_create\fR
+                \fB(task_t\fR                                    \fItask\fR,
+                 \fBlock_set_t\fR                            \fIlock_set\fR,
+                 \fBint\fR                                      \fIlocks\fR,
+                 \fBint\fR                                     \fIpolicy\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItask\fR
+The task receiving the send right to the newly created lock set. \fIlock_set\fR [out send right] The port naming the lock set which represents the lock. \fIlocks\fR [in scalar] The number of locks the lock set will represent (must be a positive value). \fIpolicy\fR [in scalar] The blocked thread wakeup policy for the newly created lock set. Valid policies are: SYNC_POLICY_FIFO a first-in-first-out policy for scheduling thread wakeup. SYNC_POLICY_FIXED_PRIORITY a fixed priority policy for scheduling thread wakeup.
+.TP
+\fIlock_set\fR
+[out send right] The port naming the lock set which represents the lock. \fIlocks\fR [in scalar] The number of locks the lock set will represent (must be a positive value). \fIpolicy\fR [in scalar] The blocked thread wakeup policy for the newly created lock set. Valid policies are: SYNC_POLICY_FIFO a first-in-first-out policy for scheduling thread wakeup. SYNC_POLICY_FIXED_PRIORITY a fixed priority policy for scheduling thread wakeup.
+.TP
+\fIlocks\fR
+[in scalar] The number of locks the lock set will represent (must be a positive value). \fIpolicy\fR [in scalar] The blocked thread wakeup policy for the newly created lock set. Valid policies are: SYNC_POLICY_FIFO a first-in-first-out policy for scheduling thread wakeup. SYNC_POLICY_FIXED_PRIORITY a fixed priority policy for scheduling thread wakeup.
+.TP
+\fIpolicy\fR
+[in scalar] The blocked thread wakeup policy for the newly created lock set. Valid policies are:
+.TP
+SYNC_POLICY_FIFO
+a first-in-first-out policy for scheduling thread wakeup. SYNC_POLICY_FIXED_PRIORITY a fixed priority policy for scheduling thread wakeup.
+.TP
+SYNC_POLICY_FIXED_PRIORITY
+a fixed priority policy for scheduling thread wakeup.
+.SH DESCRIPTION
+.PP
+The \fBlock_set_create\fR function creates a new lock set representing a
+collection of associated locks. The lock set is associated with the
+specified task. A send right naming the lock set is returned to the
+caller.
+.SH RETURN VALUES
+.TP
+\fBKERN_SUCCESS\fR
+The lock set was created. \fBKERN_INVALID_ARGUMENT\fR Either the task or policy argument is invalid, or the locks argument has a value that is less than or equal to zero. \fBKERN_RESOURCE_SHORTAGE\fR The kernel could not allocate the lock set.
+.TP
+\fBKERN_INVALID_ARGUMENT\fR
+Either the task or policy argument is invalid, or the locks argument has a value that is less than or equal to zero. \fBKERN_RESOURCE_SHORTAGE\fR The kernel could not allocate the lock set.
+.TP
+\fBKERN_RESOURCE_SHORTAGE\fR
+The kernel could not allocate the lock set.
+.SH SEE ALSO
+Functions:
+.BR lock_acquire (2),
+.BR lock_make_stable (2),
+.BR lock_try (2),
+.BR lock_handoff (2),
+.BR lock_handoff_accept (2),
+.BR lock_try (2),
+.BR lock_set_destroy (2)

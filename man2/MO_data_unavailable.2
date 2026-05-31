@@ -1,0 +1,53 @@
+.TH MEMORY_OBJECT_DATA_UNAVAILABLE 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBmemory_object_data_unavailable\fR \- Instruct kernel to zero-fill pages as requested data does not exist.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   memory_object_data_unavailable\fR
+                \fB(memory_object_control_t\fR         \fImemory_control\fR,
+                 \fBvm_offset_t\fR                             \fIoffset\fR,
+                 \fBvm_size_t\fR                                 \fIsize\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fImemory_control\fR
+[in memory-cache-control send right] The memory cache control port to be used by the memory manager for cache management requests. This port is provided by the kernel in a \fBmemory_object_init\fR or a \fBmemory_object_create\fR call. \fIoffset\fR [in scalar] The offset within the memory object, in bytes. \fIsize\fR [in scalar] The number of bytes of data (starting at \fIoffset\fR). The number must convert to an integral number of memory object pages.
+.TP
+\fIoffset\fR
+[in scalar] The offset within the memory object, in bytes. \fIsize\fR [in scalar] The number of bytes of data (starting at \fIoffset\fR). The number must convert to an integral number of memory object pages.
+.TP
+\fIsize\fR
+[in scalar] The number of bytes of data (starting at \fIoffset\fR). The number must convert to an integral number of memory object pages.
+.SH DESCRIPTION
+.PP
+The \fBmemory_object_data_unavailable\fR function indicates
+that the memory 
+manager cannot provide the kernel with the data requested for
+the given region. 
+Instead, the kernel should provide the data for this region.
+
+A memory manager can use this call in any of the following situations:
+
+
+When the object was created by the kernel 
+(via \fBmemory_object_create\fR) and 
+the kernel has not yet provided data for the region (via either
+\fBmemory_object_data_initialize\fR or \fBmemory_object_data_return\fR).
+In this case, the
+object is a temporary memory object; the memory manager is the default 
+memory manager; and the kernel should provide zero-filled pages for the
+object.
+     
+
+When the object is a normal user-created memory object.  In this case, the 
+kernel should provide zero-filled pages for the region.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR memory_object_create (2),
+.BR memory_object_data_error (2),
+.BR memory_object_data_request (2),
+.BR memory_object_data_supply (2)

@@ -1,0 +1,65 @@
+.TH ETAP_TRACE_EVENT 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBetap_trace_event\fR
+.SH SYNOPSIS
+.nf
+
+\fB#include&ltmach/etap.h>\fR
+
+\fBkern_return_t   etap_trace_event\fR
+                \fB(etap_data_t\fR                               \fImode\fR,
+                 \fBmode\fR                                      \fItype\fR,
+                 \fBboolean_t\fR                               \fIenable\fR,
+                 \fBenable\fR                                   \fInargs\fR,
+                 \fBmode\fR                                      \fImode\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fImode\fR
+indicates the desired trace flavor or reset option and may be one, or more, of the following:
+.TP
+\fItype\fR
+used when measuring lock event contention or durations and may be one, or more, of the following:
+.TP
+\fIenable\fR
+a boolean value indicattin whether the event trace operation is to be enabled (TRUE) or disabled (FALSE). \fInargs\fR specifies how many arguments are passed in the args array. \fIargs\fR an array, each element of which is a character string representing a specific subsystem or event type. These values must correspond to the ones the kernel uses to represent the same subsystems and event types. The maximum length of a character string is EVENT_NAME_LENGTH (defined in \fBmach/etap.h\fR).
+.TP
+\fInargs\fR
+specifies how many arguments are passed in the args array. \fIargs\fR an array, each element of which is a character string representing a specific subsystem or event type. These values must correspond to the ones the kernel uses to represent the same subsystems and event types. The maximum length of a character string is EVENT_NAME_LENGTH (defined in \fBmach/etap.h\fR).
+.TP
+\fIargs\fR
+an array, each element of which is a character string representing a specific subsystem or event type. These values must correspond to the ones the kernel uses to represent the same subsystems and event types. The maximum length of a character string is EVENT_NAME_LENGTH (defined in \fBmach/etap.h\fR).
+.SH DESCRIPTION
+.PP
+The \fBetap_trace_event\fR system call is used to enable
+and disable kernel event probes (of a specified type) and all modes of lock event
+tracing. The call also supports a reset option, where the cumulative
+buffer data and all event type tracing is reset to zero. When the
+reset option is used, a new interval width can also be defined, using
+the \fInargs\fR parameter.
+
+To reset the ETAP instrumentation,
+the system call would utilize the mode parameter, passing the value of
+ETAP_RESET (All other parameters may equal NULL). If, at the time of
+reset, the \fInargs\fR parameter is assigned a value, then the
+cumulative buffer interval width will be adjusted to be the size of
+that value.  For example, the following system call would reset the
+ETAP instrumentation and adjust the cumulative buffer's interval width
+to 100ms:
+
+         etap_trace_event(ETAP_RESET, 0, 0, 100, 0);
+.SH RETURN VALUES
+.TP
+\fBKERN_SUCCESS\fR
+The call was performed successfully. \fBKERN_NO_SPACE\fR A shortage of kernel resources prevented the operation from completing; the kernel has cleaned up all residual state (the error indicates a "clean" failure). \fBKERN_FAILURE\fR ETAP is not configured in the kernel.
+.TP
+\fBKERN_NO_SPACE\fR
+A shortage of kernel resources prevented the operation from completing; the kernel has cleaned up all residual state (the error indicates a "clean" failure). \fBKERN_FAILURE\fR ETAP is not configured in the kernel.
+.TP
+\fBKERN_FAILURE\fR
+ETAP is not configured in the kernel.
+.SH SEE ALSO
+Functions:
+.BR etap_probe (2),
+.BR etap_trace_thread (2),
+.BR etap_get_info (2)

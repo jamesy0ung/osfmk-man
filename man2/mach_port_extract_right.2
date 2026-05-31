@@ -1,0 +1,57 @@
+.TH MACH_PORT_EXTRACT_RIGHT 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBmach_port_extract_right\fR \- Remove the specified right from the target task and return it to the caller.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   mach_port_extract_right\fR
+                \fB(ipc_space_t\fR                               \fItask\fR,
+                 \fBmach_port_name_t\fR                          \fIname\fR,
+                 \fBmach_msg_type_name_t\fR              \fIdesired_type\fR,
+                 \fBmach_port_poly_t\fR                        \fI*right\fR,
+                 \fBmach_msg_type_name_\fR             \fI*acquired_type\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItask\fR
+[in task send right] The task holding the port right. \fIname\fR [in scalar] The task's name for the port right. \fIdesired_type\fR [in scalar] IPC type, specifying how the right should be extracted. \fIright\fR [out random right] The extracted right. \fIacquired_type\fR [out scalar] The type of the extracted right.
+.TP
+\fIname\fR
+[in scalar] The task's name for the port right. \fIdesired_type\fR [in scalar] IPC type, specifying how the right should be extracted. \fIright\fR [out random right] The extracted right. \fIacquired_type\fR [out scalar] The type of the extracted right.
+.TP
+\fIdesired_type\fR
+[in scalar] IPC type, specifying how the right should be extracted. \fIright\fR [out random right] The extracted right. \fIacquired_type\fR [out scalar] The type of the extracted right.
+.TP
+\fIright\fR
+[out random right] The extracted right. \fIacquired_type\fR [out scalar] The type of the extracted right.
+.TP
+\fIacquired_type\fR
+[out scalar] The type of the extracted right.
+.SH DESCRIPTION
+.PP
+The \fBmach_port_extract_right\fR function extracts a port
+right from the target 
+task and returns it to the caller as if the task sent the right
+voluntarily, using
+\fIdesired_type\fR as the disposition for the right.  See \fBmach_msg\fR\&.
+
+The returned value of \fIacquired_type\fR will be
+\fBMACH_MSG_TYPE_PORT_SEND\fR if a send right is extracted, 
+\fBMACH_MSG_TYPE_PORT_RECEIVE\fR if a 
+receive right is extracted, and \fBMACH_MSG_TYPE_PORT_SEND_ONCE\fR if a 
+send-once right is extracted.
+NOTES
+
+This interface is machine word length specific because of the port name
+parameter.
+RETURN VALUES
+.TP
+\fBKERN_INVALID_NAME\fR
+\fIname\fR did not denote a right. \fBKERN_INVALID_RIGHT\fR \fIname\fR denoted an invalid right.
+.TP
+\fBKERN_INVALID_RIGHT\fR
+\fIname\fR denoted an invalid right.
+.SH SEE ALSO
+Functions:
+.BR mach_port_insert_right (2),
+.BR mach_msg (2)

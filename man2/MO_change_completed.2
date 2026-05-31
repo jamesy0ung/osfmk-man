@@ -1,0 +1,51 @@
+.TH MEMORY_OBJECT_CHANGE_COMPLETED 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBmemory_object_change_completed\fR
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   memory_object_change_completed\fR
+                \fB(memory_object_t\fR                     \fIreply_port\fR,
+                 \fBmemory_object_control_t\fR         \fImemory_control\fR,
+                 \fBmemory_object_flavor_t\fR                  \fIflavor\fR\fB);\fR
+
+
+\fBkern_return_t   seqnos_memory_object_change_completed\fR
+                \fB(memory_object_t\fR                     \fIreply_port\fR,
+                 \fBmach_port_seqno_t\fR                        \fIseqno\fR,
+                 \fBmemory_object_control_t\fR         \fImemory_control\fR,
+                 \fBmemory_object_flavor_t\fR                  \fIflavor\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIreply_port\fR
+[in reply (receive) right] The port supplied in the corresponding \fBmemory_object_change_attributes\fR call. \fIseqno\fR [in scalar] The sequence number of this message relative to the port named in the \fBmemory_object_change_attributes\fR call. \fImemory_control\fR [in memory-cache-control send right] The memory cache control port to be used for a response by the memory manager. If the memory object has been supplied to more than one kernel, this parameter identifies the kernel that is making the call. \fIflavor\fR [in scalar] The flavor of attributes changed by the corresponding \fBmemory_object_change_attributes\fR call.
+.TP
+\fIseqno\fR
+[in scalar] The sequence number of this message relative to the port named in the \fBmemory_object_change_attributes\fR call. \fImemory_control\fR [in memory-cache-control send right] The memory cache control port to be used for a response by the memory manager. If the memory object has been supplied to more than one kernel, this parameter identifies the kernel that is making the call. \fIflavor\fR [in scalar] The flavor of attributes changed by the corresponding \fBmemory_object_change_attributes\fR call.
+.TP
+\fImemory_control\fR
+[in memory-cache-control send right] The memory cache control port to be used for a response by the memory manager. If the memory object has been supplied to more than one kernel, this parameter identifies the kernel that is making the call. \fIflavor\fR [in scalar] The flavor of attributes changed by the corresponding \fBmemory_object_change_attributes\fR call.
+.TP
+\fIflavor\fR
+[in scalar] The flavor of attributes changed by the corresponding \fBmemory_object_change_attributes\fR call.
+.SH DESCRIPTION
+.PP
+A \fBmemory_object_change_completed\fR function is called
+as the result of a
+kernel message confirming the kernel's action in response to a
+\fBmemory_object_change_attributes\fR call from the memory manager.
+
+When the kernel completes the requested changes, it calls
+\fBmemory_object_change_completed\fR (asynchronously) using
+the port explicitly provided in 
+the \fBmemory_object_change_attributes\fR call.
+RETURN VALUES
+
+Only generic errors apply.
+RELATED INFORMATION
+
+Functions:
+\fBmemory_object_change_attributes\fR,
+\fBmemory_object_server\fR,
+\fBseqnos_memory_object_server\fR\&.

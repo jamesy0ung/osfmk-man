@@ -1,0 +1,41 @@
+.TH BOOTSTRAP_ARGUMENTS 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBbootstrap_arguments\fR \- Return a set of arguments to the bootstrap task.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   bootstrap_arguments\fR
+                \fB(mach_port_t\fR                          \fIbootstrap\fR,
+                 \fBtask_t\fR                                    \fItask\fR,
+                 \fBpointer_t\fR                            \fIpointer_t\fR,
+                 \fBmach_msg_type_number_t\fR  \fImach_msg_type_number_t\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIbootstrap\fR
+[in bootstrap send right] The bootstrap port for the task, obtained from \fBtask_get_special_ports\fR\&. \fItask\fR [in task send right] The task port for the task whose argument strings are requested. \fIarguments\fR [pointer to dynamic out array of characters] The argument strings for the task. This is an array of \fIargumentCnt\fR bytes, containing NUL characters separating the strings. \fIargumentsCnt\fR [out pointer to scalar] Number of bytes contained in \fIarguments\fR\&.
+.TP
+\fItask\fR
+[in task send right] The task port for the task whose argument strings are requested. \fIarguments\fR [pointer to dynamic out array of characters] The argument strings for the task. This is an array of \fIargumentCnt\fR bytes, containing NUL characters separating the strings. \fIargumentsCnt\fR [out pointer to scalar] Number of bytes contained in \fIarguments\fR\&.
+.TP
+\fIarguments\fR
+[pointer to dynamic out array of characters] The argument strings for the task. This is an array of \fIargumentCnt\fR bytes, containing NUL characters separating the strings. \fIargumentsCnt\fR [out pointer to scalar] Number of bytes contained in \fIarguments\fR\&.
+.TP
+\fIargumentsCnt\fR
+[out pointer to scalar] Number of bytes contained in \fIarguments\fR\&.
+.SH DESCRIPTION
+.PP
+The kernel will respond to the bootstrap task (task 1) with the
+arguments and environment specified to the boot loader. The bootstrap
+task can act as a server on this interface for the tasks that it
+creates in order to pass arguments to them. The \fBlibsa_mach.a\fR
+standalone Mach C runtime startup code uses \fBbootstrap_arguments\fR and
+\fBbootstrap_environment\fR to initialize \fIargc\fR, \fIargv\fR, 
+and \fIenvp\fR for \fBmain\fR\&.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR bootstrap_ports (2),
+.BR bootstrap_environment (2)

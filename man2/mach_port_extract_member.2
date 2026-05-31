@@ -1,0 +1,33 @@
+.TH MACH_PORT_EXTRACT_MEMBER 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBmach_port_extract_member\fR
+.SH SYNOPSIS
+.nf
+\fBkern_return_t   mach_port_extract_member
+\fR                \fB(ipc_space_t\fR                               \fItask\fR,
+                 \fBmach_port_name_t\fR                        \fImember\fR,
+                 \fBmach_port_name_t\fR                         set\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItask\fR
+[in task send right] The task holding the port set and receive right.
+.TP
+\fImember\fR
+[in scalar] The task's name for the receive right.
+.TP
+\fIset\fR
+[in scalar] The task's name for the port set.
+.SH DESCRIPTION
+.SH NOTES
+.SH RETURN VALUES
+.TP
+\fBKERN_INVALID_NAME\fR
+\fImember\fR or \fIset\fR did not denote a right.
+.TP
+\fBKERN_INVALID_RIGHT\fR
+\fImember\fR denoted a right, but not a receive right, or \fIset\fR denoted a right, but not a port set.
+.TP
+\fBKERN_NOT_IN_SET\fR
+\fImember\fR was not in \fIset\fR\&.
+.SH SEE ALSO

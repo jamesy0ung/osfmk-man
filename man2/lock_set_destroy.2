@@ -1,0 +1,47 @@
+.TH LOCK_SET_DESTROY 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBlock_set_destroy\fR \- Destroy a lock set and its associated locks.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   lock_set_destroy\fR
+                \fB(task_t\fR                                    \fItask\fR,
+                 \fBlock_set_t\fR                            \fIlock_set\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItask\fR
+The task associated with the lock set. \fIlock_set\fR [in send right] The port naming the lock set being destroyed.
+.TP
+\fIlock_set\fR
+[in send right] The port naming the lock set being destroyed.
+.SH DESCRIPTION
+.PP
+The \fBlock_set_destroy\fR function will destroy a lock set and all of its
+associated locks. Threads that are blocked on locks represented by the
+destroyed lock set are unblocked and will receive a
+KERN_LOCK_SET_DESTROYED error message indicating that the lock set was
+destroyed. The \fBlock_set_destroy\fR function will only succeed if the
+specified task is associated with the specified lock set.
+.SH RETURN VALUES
+.TP
+\fBKERN_INVALID_ARGUMENT\fR
+The specified lock set or task is invalid. \fBKERN_INVALID_RIGHT\fR The specified task does not own the specified lock set. \fBKERN_LOCK_SET_DESTROYED\fR The specified lock set does not exist. \fBKERN_SUCCESS\fR The lock set was destroyed.
+.TP
+\fBKERN_INVALID_RIGHT\fR
+The specified task does not own the specified lock set. \fBKERN_LOCK_SET_DESTROYED\fR The specified lock set does not exist. \fBKERN_SUCCESS\fR The lock set was destroyed.
+.TP
+\fBKERN_LOCK_SET_DESTROYED\fR
+The specified lock set does not exist. \fBKERN_SUCCESS\fR The lock set was destroyed.
+.TP
+\fBKERN_SUCCESS\fR
+The lock set was destroyed.
+.SH SEE ALSO
+Functions:
+.BR lock_acquire (2),
+.BR lock_make_stable (2),
+.BR lock_try (2),
+.BR lock_handoff (2),
+.BR lock_handoff_accept (2),
+.BR lock_try (2),
+.BR lock_set_create (2)

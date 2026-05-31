@@ -1,0 +1,30 @@
+.TH TASK_TERMINATE 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBtask_terminate\fR \- Terminate the target task and deallocate its resources.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   task_terminate\fR
+                \fB(task_t\fR            \fItask\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItask\fR
+[in task send right] The port for the task to be destroyed.
+.SH DESCRIPTION
+.PP
+The \fBtask_terminate\fR function kills task and all its
+threads, if any.  The kernel 
+frees all resources that are in use by the task.  The kernel
+destroys any port for 
+which the task holds the receive right.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR task_create (2),
+.BR task_suspend (2),
+.BR task_resume (2),
+.BR thread_terminate (2),
+.BR thread_suspend (2)

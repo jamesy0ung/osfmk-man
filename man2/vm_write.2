@@ -1,0 +1,51 @@
+.TH VM_WRITE 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBvm_write\fR \- Write data to the specified address in the target task's address space.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   vm_write\fR
+                \fB(vm_task_t\fR                          \fItarget_task\fR,
+                 \fBvm_address_t\fR                           \fIaddress\fR,
+                 \fBpointer_t\fR                                 \fIdata\fR,
+                 \fBmach_msg_type_number_t\fR              \fIdata_count\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItarget_task\fR
+[in task send right] The port for the task whose memory is to be written. \fIaddress\fR [in scalar] The address at which to start the write. \fIdata\fR [pointer to page aligned in array of bytes] An array of data to be written. \fIdata_count\fR [in scalar] The number of bytes in the array.
+.TP
+\fIaddress\fR
+[in scalar] The address at which to start the write. \fIdata\fR [pointer to page aligned in array of bytes] An array of data to be written. \fIdata_count\fR [in scalar] The number of bytes in the array.
+.TP
+\fIdata\fR
+[pointer to page aligned in array of bytes] An array of data to be written. \fIdata_count\fR [in scalar] The number of bytes in the array.
+.TP
+\fIdata_count\fR
+[in scalar] The number of bytes in the array.
+.SH DESCRIPTION
+.PP
+The \fBvm_write\fR function writes an array of data to a
+task's virtual memory.  It
+allows one task to write to another task's memory.
+
+The result of \fBvm_write\fR is as if \fItarget_task\fR had directly
+written into the set of 
+pages.  Hence, \fItarget_task\fR must have write permission to the pages.
+NOTES
+
+This interface is machine word length specific because of the virtual address
+parameter.
+RETURN VALUES
+.TP
+\fBKERN_PROTECTION_FAILURE\fR
+Specified memory is valid, but does not permit writing. \fBKERN_INVALID_ADDRESS\fR The address is illegal or specifies a non-allocated region.
+.TP
+\fBKERN_INVALID_ADDRESS\fR
+The address is illegal or specifies a non-allocated region.
+.SH SEE ALSO
+Functions:
+.BR vm_copy (2),
+.BR vm_protect (2),
+.BR vm_read (2),
+.BR host_page_size (2)

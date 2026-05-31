@@ -1,0 +1,60 @@
+.TH MACH_PORT_ALLOCATE_FULL 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBmach_port_allocate_full\fR \- Create a port right with full Mach port semantics.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   mach_port_allocate_full\fR
+                \fB(ipc_space_t\fR                               \fItask\fR,
+                 \fBmach_port_right_t\fR                        \fIright\fR,
+                 \fBsubsystem_t\fR                          \fIsubsystem\fR,
+                 \fBmach_port_qos_t\fR                            \fIqos\fR,
+                 \fBtask\fR                                      \fIname\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItask\fR
+[in task send right] The task acquiring the port right. \fIright\fR [in scalar] The kind of entity to be created. This is one of the following: \fBMACH_PORT_RIGHT_RECEIVE\fR \fBmach_port_allocate_full\fR creates a port. The new port is not a member of any port set. It doesn't have any extant send or send-once rights. Its make-send count is zero, its sequence number is zero, its queue limit is MACH_PORT_QLIMIT_DEFAULT, and it has no queued messages. The \fIname\fR parameter denotes the receive right for the new port. The owning task does not hold send rights for the new port, only the receive right. The \fBmach_port_insert_right\fR and \fBmach_port_extract_right\fR interfaces can be used to convert the receive right to a combined send/receive right. \fBMACH_PORT_RIGHT_PORT_SET\fR \fBmach_port_allocate_full\fR creates a port set. The new port set has no members. \fBMACH_PORT_RIGHT_DEAD_NAME\fR \fBmach_port_allocate_full\fR creates a dead name. The new dead name has one user reference. \fIsubsystem\fR [in scalar] The port right naming the subsystem the newly created port is to be associated with. \fIqos\fR [pointer to an in/out structure] Structure used to specify the desired "quality of service." This structure may be used to mandate the name of the returned port right and/or the port's "quality of service" attribute. The current implementation recognizes two such attributes: regular and realtime. \fIname\fR [out scalar] The task's name for the port right. This can be any name that wasn't in use.
+.TP
+\fIright\fR
+[in scalar] The kind of entity to be created. This is one of the following:
+.TP
+\fBMACH_PORT_RIGHT_RECEIVE\fR
+\fBmach_port_allocate_full\fR creates a port. The new port is not a member of any port set. It doesn't have any extant send or send-once rights. Its make-send count is zero, its sequence number is zero, its queue limit is MACH_PORT_QLIMIT_DEFAULT, and it has no queued messages. The \fIname\fR parameter denotes the receive right for the new port. The owning task does not hold send rights for the new port, only the receive right. The \fBmach_port_insert_right\fR and \fBmach_port_extract_right\fR interfaces can be used to convert the receive right to a combined send/receive right. \fBMACH_PORT_RIGHT_PORT_SET\fR \fBmach_port_allocate_full\fR creates a port set. The new port set has no members. \fBMACH_PORT_RIGHT_DEAD_NAME\fR \fBmach_port_allocate_full\fR creates a dead name. The new dead name has one user reference.
+.TP
+\fBMACH_PORT_RIGHT_PORT_SET\fR
+\fBmach_port_allocate_full\fR creates a port set. The new port set has no members. \fBMACH_PORT_RIGHT_DEAD_NAME\fR \fBmach_port_allocate_full\fR creates a dead name. The new dead name has one user reference.
+.TP
+\fBMACH_PORT_RIGHT_DEAD_NAME\fR
+\fBmach_port_allocate_full\fR creates a dead name. The new dead name has one user reference.
+.TP
+\fIsubsystem\fR
+[in scalar] The port right naming the subsystem the newly created port is to be associated with. \fIqos\fR [pointer to an in/out structure] Structure used to specify the desired "quality of service." This structure may be used to mandate the name of the returned port right and/or the port's "quality of service" attribute. The current implementation recognizes two such attributes: regular and realtime. \fIname\fR [out scalar] The task's name for the port right. This can be any name that wasn't in use.
+.TP
+\fIqos\fR
+[pointer to an in/out structure] Structure used to specify the desired "quality of service." This structure may be used to mandate the name of the returned port right and/or the port's "quality of service" attribute. The current implementation recognizes two such attributes: regular and realtime. \fIname\fR [out scalar] The task's name for the port right. This can be any name that wasn't in use.
+.TP
+\fIname\fR
+[out scalar] The task's name for the port right. This can be any name that wasn't in use.
+.SH DESCRIPTION
+.PP
+The \fBmach_port_allocate_full\fR function creates a new right in the
+specified task.  The new right's name is returned via the \fIname\fR parameter.
+The new port supports the full set of Mach port semantics (i.e. no_more_senders
+detection will work, if requested).
+.SH NOTES
+.PP
+This interface is machine word length specific because of the port
+name parameter.
+.SH RETURN VALUES
+.TP
+\fBKERN_NO_SPACE\fR
+There was no room in task's IPC name space for another right.
+.SH SEE ALSO
+Functions:
+.BR mach_port_allocate (2),
+.BR mach_port_allocate (2),
+.BR mach_port_allocate_name (2),
+.BR mach_port_deallocate (2),
+.BR mach_port_insert_right (2),
+.BR mach_port_extract_right (2)

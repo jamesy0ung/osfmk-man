@@ -1,0 +1,33 @@
+.TH DEVICE_CLOSE 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBdevice_close\fR \- De-establish a connection to a device.
+.SH SYNOPSIS
+.nf
+
+\fB#include< device/device.h>\fR
+
+\fBkern_return_t	device_close\fR
+		\fB(mach_port_t\fR	\fIdevice\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIdevice\fR
+[in device send right] A device port to the device to be closed.
+.SH DESCRIPTION
+.PP
+The \fBdevice_close\fR function destroys the associated device
+port.  The open count 
+for the named device is decremented.  If this count reaches zero, the close
+operation of the device driver is invoked, closing the device.
+.SH NOTES
+.PP
+\fBdevice_close\fR will destroy any mapped device windows
+obtained through this
+device port.
+.SH RETURN VALUES
+.TP
+\fBD_NO_SUCH_DEVICE\fR
+No device with that name, or the device is not operational.
+.SH SEE ALSO
+Functions:
+.BR device_open (2)

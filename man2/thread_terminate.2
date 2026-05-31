@@ -1,0 +1,26 @@
+.TH THREAD_TERMINATE 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBthread_terminate\fR \- Destroy a thread.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   thread_terminate\fR
+                \fB(thread_act_t\fR                     \fItarget_thread\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItarget_thread\fR
+[in thread send right] The thread to be destroyed.
+.SH DESCRIPTION
+.PP
+The \fBthread_terminate\fR function kills \fItarget_thread\fR\&.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR task_terminate (2),
+.BR task_threads (2),
+.BR thread_create (2),
+.BR thread_resume (2),
+.BR thread_suspend (2)

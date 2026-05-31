@@ -1,0 +1,37 @@
+.TH MACH_PORT_QOS 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBmach_port_qos\fR
+.SH SYNOPSIS
+.nf
+
+\fBtypedef struct mach_port_qos\fR
+        \fB{\fR
+               \fBboolean_t\fR      \fIname\fR\fB;\fR
+               \fBboolean_t\fR      \fIrt\fR\fB;\fR
+               \fBboolean_t\fR      \fIpad1\fR\fB;\fR
+               \fBboolean_t\fR      \fIpad2\fR\fB;\fR
+        \fB} mach_port_qos_t;\fR
+.fi
+.SH FIELDS
+.TP
+\fIname\fR
+If TRUE, the system will bestow the user-specified name on the newly allocated port. Otherwise, the system will choose the port's name. \fIrt\fR If TRUE, this field causes a realtime port to be allocated. Otherwise, a regular port will be allocated. \fIpad1\fR A 30 bit padding field. \fIpad2\fR A 32 bit padding field; with the \fIpad1\fR field, lengthens the structure to 64 bits.
+.TP
+\fIrt\fR
+If TRUE, this field causes a realtime port to be allocated. Otherwise, a regular port will be allocated. \fIpad1\fR A 30 bit padding field. \fIpad2\fR A 32 bit padding field; with the \fIpad1\fR field, lengthens the structure to 64 bits.
+.TP
+\fIpad1\fR
+A 30 bit padding field. \fIpad2\fR A 32 bit padding field; with the \fIpad1\fR field, lengthens the structure to 64 bits.
+.TP
+\fIpad2\fR
+A 32 bit padding field; with the \fIpad1\fR field, lengthens the structure to 64 bits.
+.SH DESCRIPTION
+.PP
+The \fBmach_port_qos\fR structure is used to specify a port's
+"quality of service" attributes when allocating the port via the
+\fBmach_port_allocate_qos\fR interface.
+.SH SEE ALSO
+Functions:
+.BR mach_port_allocate_qos (2),
+.BR mach_port_get_attributes (2),
+.BR mach_port_set_attributes (2)

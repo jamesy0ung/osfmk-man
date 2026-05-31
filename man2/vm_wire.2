@@ -1,0 +1,73 @@
+.TH VM_WIRE 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBvm_wire\fR \- Modify the target region's paging characteristics.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   vm_wire\fR
+                \fB(host_priv_t\fR                               \fIhost\fR,
+                 \fBvm_task_t\fR                          \fItarget_task\fR,
+                 \fBvm_address_t\fR                           \fIaddress\fR,
+                 \fBvm_size_t\fR                                 \fIsize\fR,
+                 \fBvm_prot_t\fR                         \fIwired_access\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIhost\fR
+[in host-control send right] The control port for the host for which information is to be obtained. \fItarget_task\fR [in task send right] The port for the task whose address space contains the region. \fIaddress\fR [in scalar] The starting address for the region. \fIsize\fR [in scalar] The number of bytes in the region. \fIwired_access\fR [in scalar] The pageability of the region. The following values cause the region to be wired and protected as specified (values may be combined): \fBVM_PROT_READ\fR \fBVM_PROT_WRITE\fR \fBVM_PROT_execute\fR The following value causes the region to be unwired (made pageable): \fBVM_PROT_NONE\fR
+.TP
+\fItarget_task\fR
+[in task send right] The port for the task whose address space contains the region. \fIaddress\fR [in scalar] The starting address for the region. \fIsize\fR [in scalar] The number of bytes in the region. \fIwired_access\fR [in scalar] The pageability of the region. The following values cause the region to be wired and protected as specified (values may be combined): \fBVM_PROT_READ\fR \fBVM_PROT_WRITE\fR \fBVM_PROT_execute\fR The following value causes the region to be unwired (made pageable): \fBVM_PROT_NONE\fR
+.TP
+\fIaddress\fR
+[in scalar] The starting address for the region. \fIsize\fR [in scalar] The number of bytes in the region. \fIwired_access\fR [in scalar] The pageability of the region. The following values cause the region to be wired and protected as specified (values may be combined): \fBVM_PROT_READ\fR \fBVM_PROT_WRITE\fR \fBVM_PROT_execute\fR The following value causes the region to be unwired (made pageable): \fBVM_PROT_NONE\fR
+.TP
+\fIsize\fR
+[in scalar] The number of bytes in the region. \fIwired_access\fR [in scalar] The pageability of the region. The following values cause the region to be wired and protected as specified (values may be combined): \fBVM_PROT_READ\fR \fBVM_PROT_WRITE\fR \fBVM_PROT_execute\fR The following value causes the region to be unwired (made pageable): \fBVM_PROT_NONE\fR
+.TP
+\fIwired_access\fR
+[in scalar] The pageability of the region. The following values cause the region to be wired and protected as specified (values may be combined):
+.TP
+\fBVM_PROT_READ\fR \fBVM_PROT_WRITE\fR \fBVM_PROT_execute\fR
+
+.TP
+\fBVM_PROT_WRITE\fR \fBVM_PROT_execute\fR
+
+.TP
+\fBVM_PROT_execute\fR
+
+.TP
+\fBVM_PROT_NONE\fR
+
+.SH DESCRIPTION
+.PP
+The \fBvm_wire\fR function sets the pageability privileges
+for a region within the 
+specified task's address space.  \fIwired_access\fR specifies the types
+of accesses to 
+the memory region which must not suffer from (internal) faults
+of any kind after 
+this call returns.  A non-null \fIwired_access\fR value indicates that
+the page is to be 
+"wired" into memory; a null value indicates "un-wiring".  The kernel maintains 
+for the region a count of the number of times the region is wired.  A page is 
+wired into physical memory if any task accessing it has a non-zero wired count 
+for the page.
+
+The region starts at the beginning of the virtual page containing
+\fIaddress\fR; it ends at the end of the virtual page containing 
+\fIaddress\fR + \fIsize\fR - 1.  Because of this 
+rounding to virtual page boundaries, the amount of memory affected may be 
+greater than \fIsize\fR\&.  Use \fBhost_page_size\fR to find the current 
+virtual page size.
+NOTES
+
+This interface is machine word length specific because of the virtual address
+parameter.
+RETURN VALUES
+.TP
+\fBKERN_INVALID_ADDRESS\fR
+The address is illegal or specifies a non-allocated region.
+.SH SEE ALSO
+Functions:
+.BR thread_wire (2)

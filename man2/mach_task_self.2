@@ -1,0 +1,30 @@
+.TH MACH_TASK_SELF 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBmach_task_self\fR
+.SH SYNOPSIS
+.nf
+
+\fB#include&ltmach/mach_traps.h>\fR
+
+\fBmach_port_t   mach_task_self (void)\fR
+.fi
+.SH PARAMETERS
+.PP
+None.
+.SH DESCRIPTION
+.PP
+The \fBmach_task_self\fR function returns send rights to
+the task's kernel port.
+.SH NOTES
+.PP
+This function call is redefined in the \fBmach_init.h\fR file
+to return the caller's \fBmach_task_self_\fR environment variable,
+which is cached on behalf of the caller's task at runtime.
+(The \fBmach_init.h\fR file is itself included via the
+\fBmach.h\fR file.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR task_set_special_port (2)

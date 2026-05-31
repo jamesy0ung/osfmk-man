@@ -1,0 +1,59 @@
+.TH MACH_PORT_TYPE 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBmach_port_type\fR \- Return the characteristics of the target port name.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   mach_port_type\fR
+                \fB(ipc_space_t\fR                               \fItask\fR,
+                 \fBmach_port_name_t\fR                          \fIname\fR,
+                 \fBmach_port_type_t\fR                         \fIptype\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItask\fR
+[in task send right] The task whose port name space is queried. \fIname\fR [in scalar] The name being queried. \fIptype\fR [out scalar] The type of the name. Indicates what kind of right the task holds for the port, port set, or dead name.
+.TP
+\fIname\fR
+[in scalar] The name being queried. \fIptype\fR [out scalar] The type of the name. Indicates what kind of right the task holds for the port, port set, or dead name.
+.TP
+\fIptype\fR
+[out scalar] The type of the name. Indicates what kind of right the task holds for the port, port set, or dead name.
+.SH DESCRIPTION
+.PP
+The \fBmach_port_type\fR function returns information about \fItask\fR\&'s 
+rights for a specific name in its port name space.  The returned 
+\fIptype\fR is a bit-mask indicating what rights \fItask\fR 
+holds with this name.  
+The bit-mask is composed of the following bits:
+.TP
+\fBMACH_PORT_TYPE_SEND\fR
+The name denotes send rights. \fBMACH_PORT_TYPE_RECEIVE\fR The name denotes a receive right. \fBMACH_PORT_TYPE_SEND_ONCE\fR The name denotes a send-once right. \fBMACH_PORT_TYPE_PORT_SET\fR The name denotes a port set. \fBMACH_PORT_TYPE_DEAD_NAME\fR The name is a dead name. \fBMACH_PORT_TYPE_DNREQUEST\fR A dead-name request has been registered for the right.
+.TP
+\fBMACH_PORT_TYPE_RECEIVE\fR
+The name denotes a receive right. \fBMACH_PORT_TYPE_SEND_ONCE\fR The name denotes a send-once right. \fBMACH_PORT_TYPE_PORT_SET\fR The name denotes a port set. \fBMACH_PORT_TYPE_DEAD_NAME\fR The name is a dead name. \fBMACH_PORT_TYPE_DNREQUEST\fR A dead-name request has been registered for the right.
+.TP
+\fBMACH_PORT_TYPE_SEND_ONCE\fR
+The name denotes a send-once right. \fBMACH_PORT_TYPE_PORT_SET\fR The name denotes a port set. \fBMACH_PORT_TYPE_DEAD_NAME\fR The name is a dead name. \fBMACH_PORT_TYPE_DNREQUEST\fR A dead-name request has been registered for the right.
+.TP
+\fBMACH_PORT_TYPE_PORT_SET\fR
+The name denotes a port set. \fBMACH_PORT_TYPE_DEAD_NAME\fR The name is a dead name. \fBMACH_PORT_TYPE_DNREQUEST\fR A dead-name request has been registered for the right.
+.TP
+\fBMACH_PORT_TYPE_DEAD_NAME\fR
+The name is a dead name. \fBMACH_PORT_TYPE_DNREQUEST\fR A dead-name request has been registered for the right.
+.TP
+\fBMACH_PORT_TYPE_DNREQUEST\fR
+A dead-name request has been registered for the right.
+.SH NOTES
+.PP
+This interface is machine word length specific because of the port name
+parameter.
+.SH RETURN VALUES
+.TP
+\fBKERN_INVALID_NAME\fR
+\fIname\fR did not denote a right.
+.SH SEE ALSO
+Functions:
+.BR mach_port_names (2),
+.BR mach_port_get_attributes (2),
+.BR mach_port_get_set_status (2)

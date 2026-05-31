@@ -1,0 +1,36 @@
+.TH TASK_SET_INFO 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBtask_set_info\fR \- Set task-specific information state.
+.SH SYNOPSIS
+.nf
+
+\fB#include&lttask_info.h>\fR
+
+\fBkern_return_t   task_set_info\fR
+                \fB(task_t\fR                             \fItarget_task\fR,
+                 \fBtask_flavor_t\fR                           \fIflavor\fR,
+                 \fBtask_info_t\fR                          \fItask_info\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItarget_task\fR
+The task whose information is to be set. \fIflavor\fR Specifies the type of information to be set. Currently the interface supports the setting of a single flavor: \fBTASK_USER_DATA\fR\&. \fItask_info\fR Specifies the information to be set.
+.TP
+\fIflavor\fR
+Specifies the type of information to be set. Currently the interface supports the setting of a single flavor: \fBTASK_USER_DATA\fR\&. \fItask_info\fR Specifies the information to be set.
+.TP
+\fItask_info\fR
+Specifies the information to be set.
+.SH DESCRIPTION
+.PP
+The \fBtask_set_info\fR interface provides the caller with
+the means to set the target task's \fIuser_data\fR field. This
+field may be used to specify arbitrarily task-specific data.
+.SH NOTES
+.PP
+Currently, this interface is used exclusively to provide freshly
+colocated user tasks with the short-circuited RPC glue vector.
+.SH RETURN VALUES
+.PP
+Only generic values apply.
+.SH SEE ALSO

@@ -1,0 +1,49 @@
+.TH LOCK_TRY 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBlock_try\fR \- Attempt to acquire access rights to a lock.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   lock_try\fR
+                \fB(lock_set_t\fR                            \fIlock_set\fR,
+                 \fBint\fR                                    \fIlock_id\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIlock_set\fR
+[in send right] The port naming the lock set which represents the lock. \fIlock_id\fR [in scalar] The lock, represented by the lock set, to be acquired.
+.TP
+\fIlock_id\fR
+[in scalar] The lock, represented by the lock set, to be acquired.
+.SH DESCRIPTION
+.PP
+The \fBlock_try\fR function attempts to acquire the specified lock without
+blocking. The return value indicates whether the lock was acquired.
+.SH RETURN VALUES
+.TP
+\fBKERN_INVALID_ARGUMENT\fR
+The specified lock_set is invalid, or the lock_id is out of range. \fBKERN_SUCCESS\fR The lock was acquired. \fBKERN_LOCK_UNSTABLE\fR The acquired lock has an unstable state. \fBKERN_LOCK_SET_DESTROYED\fR The specified lock has been destroyed. \fBKERN_LOCK_OWNED\fR Another thread currently owns the requested lock. \fBKERN_LOCK_OWNED_SELF\fR The calling thread already owns the lock.
+.TP
+\fBKERN_SUCCESS\fR
+The lock was acquired. \fBKERN_LOCK_UNSTABLE\fR The acquired lock has an unstable state. \fBKERN_LOCK_SET_DESTROYED\fR The specified lock has been destroyed. \fBKERN_LOCK_OWNED\fR Another thread currently owns the requested lock. \fBKERN_LOCK_OWNED_SELF\fR The calling thread already owns the lock.
+.TP
+\fBKERN_LOCK_UNSTABLE\fR
+The acquired lock has an unstable state. \fBKERN_LOCK_SET_DESTROYED\fR The specified lock has been destroyed. \fBKERN_LOCK_OWNED\fR Another thread currently owns the requested lock. \fBKERN_LOCK_OWNED_SELF\fR The calling thread already owns the lock.
+.TP
+\fBKERN_LOCK_SET_DESTROYED\fR
+The specified lock has been destroyed. \fBKERN_LOCK_OWNED\fR Another thread currently owns the requested lock. \fBKERN_LOCK_OWNED_SELF\fR The calling thread already owns the lock.
+.TP
+\fBKERN_LOCK_OWNED\fR
+Another thread currently owns the requested lock. \fBKERN_LOCK_OWNED_SELF\fR The calling thread already owns the lock.
+.TP
+\fBKERN_LOCK_OWNED_SELF\fR
+The calling thread already owns the lock.
+.SH SEE ALSO
+Functions:
+.BR lock_acquire (2),
+.BR lock_make_stable (2),
+.BR lock_release (2),
+.BR lock_handoff (2),
+.BR lock_handoff_accept (2),
+.BR lock_set_create (2),
+.BR lock_set_destroy (2)

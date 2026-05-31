@@ -1,0 +1,39 @@
+.TH CLOCK_SET_TIME 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBclock_set_time\fR \- Set the current time.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   clock_set_time\fR
+                \fB(clock_ctrl_t\fR                     \fIclock_control\fR,
+                 \fBtvalspec_t\fR                            \fInew_time\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIclock_control\fR
+[in clock-control send right] The control port for the clock. \fInew_time\fR [in structure] New time
+.TP
+\fInew_time\fR
+[in structure] New time
+.SH DESCRIPTION
+.PP
+The \fBclock_set_time\fR function sets the time kept by a
+clock.  Setting the clock 
+time will cause all pending clock alarms and sleeps to be terminated with
+timestamps set to the current clock time just prior to the new
+time being set with a
+return code of \fBKERN_ABORTED\fR\&.
+.SH CAUTIONS
+.PP
+The use of this function is \\*Vstrongly discouraged\\*O since it could affect the
+monotonically increasing nature of the clock.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR host_get_clock_control (2),
+.BR clock_set_attributes (2),
+.BR clock_get_time (2),
+.BR clock_alarm (2),
+.BR clock_sleep (2)

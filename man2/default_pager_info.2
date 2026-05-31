@@ -1,0 +1,43 @@
+.TH DEFAULT_PAGER_INFO 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBdefault_pager_info\fR
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   default_pager_info\fR
+                \fB(mach_port_t\fR                              \fIpager\fR,
+                 \fBdefault_pager_info_t\fR                      \fIinfo\fR\fB);\fR
+
+
+\fBkern_return_t   seqnos_default_pager_info\fR
+                \fB(mach_port_t\fR                              \fIpager\fR,
+                 \fBmach_port_seqno_t\fR                        \fIseqno\fR,
+                 \fBdefault_pager_info_t\fR                     \fI*info\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIpager\fR
+[in default-pager (receive) right] The default memory manager service port. \fIseqno\fR [in scalar] The sequence number of this message relative to the pager port. \fIinfo\fR [out structure] Total and free space consumption.
+.TP
+\fIseqno\fR
+[in scalar] The sequence number of this message relative to the pager port. \fIinfo\fR [out structure] Total and free space consumption.
+.TP
+\fIinfo\fR
+[out structure] Total and free space consumption.
+.SH DESCRIPTION
+.PP
+A \fBdefault_pager_info\fR function is called as the result
+of a message requesting 
+that the default memory manager return information concerning the default
+pager's paging partitions.  The kernel does not make this call
+itself (which is why it 
+can be a synchronous call); this request is only issued by (privileged) tasks
+holding the default memory manager port.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR HD_memory_manager (2),
+.BR MO_default_server (2),
+.BR SMO_default_server (2)

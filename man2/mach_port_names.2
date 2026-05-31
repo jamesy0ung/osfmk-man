@@ -1,0 +1,54 @@
+.TH MACH_PORT_NAMES 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBmach_port_names\fR \- Return information about a task's port name space.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   mach_port_names\fR
+                \fB(ipc_space_t\fR                               \fItask\fR,
+                 \fBmach_port_name_array_t\fR                  \fI*names\fR,
+                 \fBmach_msg_type_number_t\fR               \fI*namesCnt\fR,
+                 \fBmach_port_type_array_\fR                   \fI*types\fR,
+                 \fBmach_msg_type_number_t\fR               \fI*typesCnt\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItask\fR
+[in task send right] The task whose port name space is queried. \fInames\fR [out pointer to dynamic array of \fImach_port_name_t\fR] The names of the ports, port sets, and dead names in the task's port name space, in no particular order. \fInamesCnt\fR [out scalar] The number of names returned. \fItypes\fR [out pointer to dynamic array of \fImach_port_type_t\fR] The type of each corresponding name. Indicates what kind of rights the task holds with that name. \fItypesCnt\fR [out scalar] The number of types returned.
+.TP
+\fInames\fR
+[out pointer to dynamic array of \fImach_port_name_t\fR] The names of the ports, port sets, and dead names in the task's port name space, in no particular order. \fInamesCnt\fR [out scalar] The number of names returned. \fItypes\fR [out pointer to dynamic array of \fImach_port_type_t\fR] The type of each corresponding name. Indicates what kind of rights the task holds with that name. \fItypesCnt\fR [out scalar] The number of types returned.
+.TP
+\fInamesCnt\fR
+[out scalar] The number of names returned. \fItypes\fR [out pointer to dynamic array of \fImach_port_type_t\fR] The type of each corresponding name. Indicates what kind of rights the task holds with that name. \fItypesCnt\fR [out scalar] The number of types returned.
+.TP
+\fItypes\fR
+[out pointer to dynamic array of \fImach_port_type_t\fR] The type of each corresponding name. Indicates what kind of rights the task holds with that name. \fItypesCnt\fR [out scalar] The number of types returned.
+.TP
+\fItypesCnt\fR
+[out scalar] The number of types returned.
+.SH DESCRIPTION
+.PP
+The \fBmach_port_names\fR returns information about \fItask\fR\&'s
+port name space.  It
+returns task's currently active names, which represent some port,
+port set, or dead 
+name right.  For each name, it also returns what type of rights
+\fItask\fR holds (the 
+same information returned by \fBmach_port_type\fR).
+
+Note that when a call to \fBmach_port_names\fR returns, the
+number of entries in the two output arrays (\fInames\fR and \fItypes\fR)
+are equal (\fInamesCnt\fR equals \fItypesCnt\fR).  The fact that this
+interface returns two separate counts is an artifact of the Mach Interface Generator.
+NOTES
+
+This interface is machine word length specific because of the port name
+parameter and the returned port names.
+RETURN VALUES
+
+Only generic errors apply.
+RELATED INFORMATION
+
+Functions:
+\fBmach_port_type\fR\&.

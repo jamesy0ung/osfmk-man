@@ -1,0 +1,79 @@
+.TH ETAP_GET_INFO 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBetap_get_info\fR \- Map ETAP buffers and tables into server's address space.
+.SH SYNOPSIS
+.nf
+
+\fB#include&ltmach/etap.h>\fR
+
+\fBkern_return_t   etap_get_info\fR
+                \fB(host_priv_t\fR                          \fIpriv_port\fR,
+                 \fBint\fR                                        \fIint\fR,
+                 \fBint\fR                                        \fIint\fR,
+                 \fBvm_offset_t\fR                        \fIvm_offset_t\fR,
+                 \fBvm_offset_t\fR                        \fIvm_offset_t\fR,
+                 \fBint\fR                                        \fIint\fR,
+                 \fBint\fR                                        \fIint\fR,
+                 \fBint\fR                                        \fIint\fR,
+                 \fBint\fR                                        \fIint\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIpriv_port\fR
+the name of the Server's privileged device port (server_device_port), granting the Server access to this service. \fIet_entries\fR used to return number of entries in the event table. \fIst_entries\fR used to return number of entries in the subsystem table. \fIet_offset\fR used to return the event table's page offset. \fIst_offset\fR used to return the subsystem table's page offset. \fIcb_width\fR returns the current cumulative buffer interval width. \fImb_size\fR returns the size of the monitored buffers, \fImb_entries\fR returns the maximum number of entries in a monitored buffer. \fImb_cpus\fR returns the number of allocated monitored buffers (or supported CPUs).
+.TP
+\fIet_entries\fR
+used to return number of entries in the event table. \fIst_entries\fR used to return number of entries in the subsystem table. \fIet_offset\fR used to return the event table's page offset. \fIst_offset\fR used to return the subsystem table's page offset. \fIcb_width\fR returns the current cumulative buffer interval width. \fImb_size\fR returns the size of the monitored buffers, \fImb_entries\fR returns the maximum number of entries in a monitored buffer. \fImb_cpus\fR returns the number of allocated monitored buffers (or supported CPUs).
+.TP
+\fIst_entries\fR
+used to return number of entries in the subsystem table. \fIet_offset\fR used to return the event table's page offset. \fIst_offset\fR used to return the subsystem table's page offset. \fIcb_width\fR returns the current cumulative buffer interval width. \fImb_size\fR returns the size of the monitored buffers, \fImb_entries\fR returns the maximum number of entries in a monitored buffer. \fImb_cpus\fR returns the number of allocated monitored buffers (or supported CPUs).
+.TP
+\fIet_offset\fR
+used to return the event table's page offset. \fIst_offset\fR used to return the subsystem table's page offset. \fIcb_width\fR returns the current cumulative buffer interval width. \fImb_size\fR returns the size of the monitored buffers, \fImb_entries\fR returns the maximum number of entries in a monitored buffer. \fImb_cpus\fR returns the number of allocated monitored buffers (or supported CPUs).
+.TP
+\fIst_offset\fR
+used to return the subsystem table's page offset. \fIcb_width\fR returns the current cumulative buffer interval width. \fImb_size\fR returns the size of the monitored buffers, \fImb_entries\fR returns the maximum number of entries in a monitored buffer. \fImb_cpus\fR returns the number of allocated monitored buffers (or supported CPUs).
+.TP
+\fIcb_width\fR
+returns the current cumulative buffer interval width. \fImb_size\fR returns the size of the monitored buffers, \fImb_entries\fR returns the maximum number of entries in a monitored buffer. \fImb_cpus\fR returns the number of allocated monitored buffers (or supported CPUs).
+.TP
+\fImb_size\fR
+returns the size of the monitored buffers, \fImb_entries\fR returns the maximum number of entries in a monitored buffer. \fImb_cpus\fR returns the number of allocated monitored buffers (or supported CPUs).
+.TP
+\fImb_entries\fR
+returns the maximum number of entries in a monitored buffer. \fImb_cpus\fR returns the number of allocated monitored buffers (or supported CPUs).
+.TP
+\fImb_cpus\fR
+returns the number of allocated monitored buffers (or supported CPUs).
+.SH DESCRIPTION
+.PP
+The  \fBetap_get_info\fR interface provides the user space
+etap server or daemon with configuration and location information pertaining
+to the kernel's internal ETAP buffers; this information enables the caller
+to properly map the ETAP buffers and tables into its address
+space. When mapping is successfully completed, the Server displays the
+ETAP configuration on the console. The configuration output will
+resemble the following:
+.nf
+
+    ETAP configuration [ee:108 se:8 eo:a60 so:acc cw:0 ms:1008008 me:36 mc:1]
+    ETAP event table mapped
+    ETAP subsystem table mapped
+    ETAP monitored buffer #0 mapped
+.fi
+.PP
+The values between the brackets correspond with the arguments returned
+by the \fBetap_get_info\fR call (listed
+above). For example, "ee:108" indicates that the event table contains
+108 ETAP event types and "mc:1" indicates that one monitored buffer
+has been allocated.
+.SH RETURN VALUES
+.TP
+\fBKERN_SUCCESS\fR
+The call was performed successfully.
+.SH SEE ALSO
+Functions:
+.BR etap_probe (2),
+.BR etap_trace_thread (2),
+.BR etap_trace_event (2),
+.BR etap_trace_event (2)

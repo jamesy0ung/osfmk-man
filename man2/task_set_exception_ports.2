@@ -1,0 +1,96 @@
+.TH TASK_SET_EXCEPTION_PORTS 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBtask_set_exception_ports\fR \- Set target task's exception ports.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   task_set_exception_ports\fR
+                \fB(task_t\fR                                    \fItask\fR,
+                 \fBexception_mask_t\fR               \fIexception_types\fR,
+                 \fBmach_port_t\fR                     \fIexception_port\fR,
+                 \fBexception_behavior_t\fR                  \fIbehavior\fR,
+                 \fBthread_state_flavor_t\fR                   \fIflavor\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItask\fR
+[in task send right] The task for which to set the ports. \fIexception_types\fR [in scalar] A flag word indicating the types of exceptions for which the exception port applies: \fBEXC_MASK_BAD_ACCESS\fR Could not access memory. \fBEXC_MASK_BAD_INSTRUCTION\fR Instruction failed. Illegal or undefined instruction or operand. \fBEXC_MASK_ARITHMETIC\fR Arithmetic exception \fBEXC_MASK_EMULATION\fR Emulation instruction. Emulation support instruction encountered. \fBEXC_MASK_SOFTWARE\fR Software generated exception. \fBEXC_MASK_BREAKPOINT\fR Trace, breakpoint, etc. \fBEXC_MASK_SYSCALL\fR System call requested. \fBEXC_MASK_MACH_SYSCALL\fR System call with a number in the Mach call range requested. \fBEXC_MASK_RPC_ALERT \fR Exceptional condition encountered during execution of RPC. \fIexception_port\fR [in exception send right] The exception port for all selected exception types. \fIbehavior\fR [in scalar] The type of exception message to be sent. Defined types are: \fBEXCEPTION_DEFAULT\fR Send a \fBcatch_exception_raise\fR message including the thread identity. \fBEXCEPTION_STATE\fR Send a \fBcatch_exception_raise_state\fR message including the thread state. \fBEXCEPTION_STATE_PROTECTED\fR Send a \fBcatch_exception_raise_state\fR message including the thread state. Mark the exception port (and associated exceptions) as protected. \fBEXCEPTION_STATE_IDENTITY\fR Send a \fBcatch_exception_raise_state_identity\fR message including the thread identity and state. \fBEXCEPTION_STATE_IDENTITY_PROTECTED\fR Send a \fBcatch_exception_raise_state_identity\fR message including the thread identity and state. Mark the exception port (and associated exceptions) as protected. \fIflavor\fR [in scalar] The type of state to be sent with the exception message. These types are defined in \fB&ltmach/thread_states.h>\fR\&.
+.TP
+\fIexception_types\fR
+[in scalar] A flag word indicating the types of exceptions for which the exception port applies:
+.TP
+\fBEXC_MASK_BAD_ACCESS\fR
+Could not access memory. \fBEXC_MASK_BAD_INSTRUCTION\fR Instruction failed. Illegal or undefined instruction or operand. \fBEXC_MASK_ARITHMETIC\fR Arithmetic exception \fBEXC_MASK_EMULATION\fR Emulation instruction. Emulation support instruction encountered. \fBEXC_MASK_SOFTWARE\fR Software generated exception. \fBEXC_MASK_BREAKPOINT\fR Trace, breakpoint, etc. \fBEXC_MASK_SYSCALL\fR System call requested. \fBEXC_MASK_MACH_SYSCALL\fR System call with a number in the Mach call range requested. \fBEXC_MASK_RPC_ALERT \fR Exceptional condition encountered during execution of RPC.
+.TP
+\fBEXC_MASK_BAD_INSTRUCTION\fR
+Instruction failed. Illegal or undefined instruction or operand. \fBEXC_MASK_ARITHMETIC\fR Arithmetic exception \fBEXC_MASK_EMULATION\fR Emulation instruction. Emulation support instruction encountered. \fBEXC_MASK_SOFTWARE\fR Software generated exception. \fBEXC_MASK_BREAKPOINT\fR Trace, breakpoint, etc. \fBEXC_MASK_SYSCALL\fR System call requested. \fBEXC_MASK_MACH_SYSCALL\fR System call with a number in the Mach call range requested. \fBEXC_MASK_RPC_ALERT \fR Exceptional condition encountered during execution of RPC.
+.TP
+\fBEXC_MASK_ARITHMETIC\fR
+Arithmetic exception \fBEXC_MASK_EMULATION\fR Emulation instruction. Emulation support instruction encountered. \fBEXC_MASK_SOFTWARE\fR Software generated exception. \fBEXC_MASK_BREAKPOINT\fR Trace, breakpoint, etc. \fBEXC_MASK_SYSCALL\fR System call requested. \fBEXC_MASK_MACH_SYSCALL\fR System call with a number in the Mach call range requested. \fBEXC_MASK_RPC_ALERT \fR Exceptional condition encountered during execution of RPC.
+.TP
+\fBEXC_MASK_EMULATION\fR
+Emulation instruction. Emulation support instruction encountered. \fBEXC_MASK_SOFTWARE\fR Software generated exception. \fBEXC_MASK_BREAKPOINT\fR Trace, breakpoint, etc. \fBEXC_MASK_SYSCALL\fR System call requested. \fBEXC_MASK_MACH_SYSCALL\fR System call with a number in the Mach call range requested. \fBEXC_MASK_RPC_ALERT \fR Exceptional condition encountered during execution of RPC.
+.TP
+\fBEXC_MASK_SOFTWARE\fR
+Software generated exception. \fBEXC_MASK_BREAKPOINT\fR Trace, breakpoint, etc. \fBEXC_MASK_SYSCALL\fR System call requested. \fBEXC_MASK_MACH_SYSCALL\fR System call with a number in the Mach call range requested. \fBEXC_MASK_RPC_ALERT \fR Exceptional condition encountered during execution of RPC.
+.TP
+\fBEXC_MASK_BREAKPOINT\fR
+Trace, breakpoint, etc. \fBEXC_MASK_SYSCALL\fR System call requested. \fBEXC_MASK_MACH_SYSCALL\fR System call with a number in the Mach call range requested. \fBEXC_MASK_RPC_ALERT \fR Exceptional condition encountered during execution of RPC.
+.TP
+\fBEXC_MASK_SYSCALL\fR
+System call requested. \fBEXC_MASK_MACH_SYSCALL\fR System call with a number in the Mach call range requested. \fBEXC_MASK_RPC_ALERT \fR Exceptional condition encountered during execution of RPC.
+.TP
+\fBEXC_MASK_MACH_SYSCALL\fR
+System call with a number in the Mach call range requested. \fBEXC_MASK_RPC_ALERT \fR Exceptional condition encountered during execution of RPC.
+.TP
+\fBEXC_MASK_RPC_ALERT \fR
+Exceptional condition encountered during execution of RPC.
+.TP
+\fIexception_port\fR
+[in exception send right] The exception port for all selected exception types. \fIbehavior\fR [in scalar] The type of exception message to be sent. Defined types are: \fBEXCEPTION_DEFAULT\fR Send a \fBcatch_exception_raise\fR message including the thread identity. \fBEXCEPTION_STATE\fR Send a \fBcatch_exception_raise_state\fR message including the thread state. \fBEXCEPTION_STATE_PROTECTED\fR Send a \fBcatch_exception_raise_state\fR message including the thread state. Mark the exception port (and associated exceptions) as protected. \fBEXCEPTION_STATE_IDENTITY\fR Send a \fBcatch_exception_raise_state_identity\fR message including the thread identity and state. \fBEXCEPTION_STATE_IDENTITY_PROTECTED\fR Send a \fBcatch_exception_raise_state_identity\fR message including the thread identity and state. Mark the exception port (and associated exceptions) as protected. \fIflavor\fR [in scalar] The type of state to be sent with the exception message. These types are defined in \fB&ltmach/thread_states.h>\fR\&.
+.TP
+\fIbehavior\fR
+[in scalar] The type of exception message to be sent. Defined types are:
+.TP
+\fBEXCEPTION_DEFAULT\fR
+Send a \fBcatch_exception_raise\fR message including the thread identity. \fBEXCEPTION_STATE\fR Send a \fBcatch_exception_raise_state\fR message including the thread state. \fBEXCEPTION_STATE_PROTECTED\fR Send a \fBcatch_exception_raise_state\fR message including the thread state. Mark the exception port (and associated exceptions) as protected. \fBEXCEPTION_STATE_IDENTITY\fR Send a \fBcatch_exception_raise_state_identity\fR message including the thread identity and state. \fBEXCEPTION_STATE_IDENTITY_PROTECTED\fR Send a \fBcatch_exception_raise_state_identity\fR message including the thread identity and state. Mark the exception port (and associated exceptions) as protected.
+.TP
+\fBEXCEPTION_STATE\fR
+Send a \fBcatch_exception_raise_state\fR message including the thread state. \fBEXCEPTION_STATE_PROTECTED\fR Send a \fBcatch_exception_raise_state\fR message including the thread state. Mark the exception port (and associated exceptions) as protected. \fBEXCEPTION_STATE_IDENTITY\fR Send a \fBcatch_exception_raise_state_identity\fR message including the thread identity and state. \fBEXCEPTION_STATE_IDENTITY_PROTECTED\fR Send a \fBcatch_exception_raise_state_identity\fR message including the thread identity and state. Mark the exception port (and associated exceptions) as protected.
+.TP
+\fBEXCEPTION_STATE_PROTECTED\fR
+Send a \fBcatch_exception_raise_state\fR message including the thread state. Mark the exception port (and associated exceptions) as protected. \fBEXCEPTION_STATE_IDENTITY\fR Send a \fBcatch_exception_raise_state_identity\fR message including the thread identity and state. \fBEXCEPTION_STATE_IDENTITY_PROTECTED\fR Send a \fBcatch_exception_raise_state_identity\fR message including the thread identity and state. Mark the exception port (and associated exceptions) as protected.
+.TP
+\fBEXCEPTION_STATE_IDENTITY\fR
+Send a \fBcatch_exception_raise_state_identity\fR message including the thread identity and state. \fBEXCEPTION_STATE_IDENTITY_PROTECTED\fR Send a \fBcatch_exception_raise_state_identity\fR message including the thread identity and state. Mark the exception port (and associated exceptions) as protected.
+.TP
+\fBEXCEPTION_STATE_IDENTITY_PROTECTED\fR
+Send a \fBcatch_exception_raise_state_identity\fR message including the thread identity and state. Mark the exception port (and associated exceptions) as protected.
+.TP
+\fIflavor\fR
+[in scalar] The type of state to be sent with the exception message. These types are defined in \fB&ltmach/thread_states.h>\fR\&.
+.SH DESCRIPTION
+.PP
+The \fBtask_set_exception_ports\fR function sets a specified
+set of exception ports belonging to \fItask\fR\&.  A task exception port 
+is used when a thread specific exception port returns a non-success reply.
+.SH NOTES
+.PP
+If the value of the \fBEXC_MACH_SYSCALL\fR exception class exception port is 
+the host name port, Mach kernel traps are executed by the kernel as expected; 
+any other value causes the attempted execution of these system call numbers to 
+be considered an exception.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR mach_task_self (2),
+.BR task_get_exception_ports (2),
+.BR task_swap_exception_ports (2),
+.BR thread_set_exception_ports (2),
+.BR thread_create (2),
+.BR thread_get_exception_ports (2),
+.BR TS_exception_ports (2),
+.BR catch_exception_raise (2),
+.BR thread_abort (2)

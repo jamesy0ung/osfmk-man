@@ -1,0 +1,36 @@
+.TH THREAD_RESUME 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBthread_resume\fR \- Resume a thread.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   thread_resume\fR
+                \fB(thread_act_t\fR                     \fItarget_thread\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItarget_thread\fR
+[in thread send right] The thread to be resumed.
+.SH DESCRIPTION
+.PP
+The \fBthread_resume\fR function decrements the suspend count
+for \fItarget_thread\fR 
+by one.  The thread is resumed if its suspend count goes to zero.
+If the suspend 
+count is still positive, \fBthread_resume\fR must be repeated
+until the count reaches 
+zero.
+.SH NOTES
+.PP
+An attempt to lower the suspend count below zero is ignored.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR task_resume (2),
+.BR task_suspend (2),
+.BR thread_create (2),
+.BR thread_info (2),
+.BR thread_suspend (2),
+.BR thread_terminate (2)

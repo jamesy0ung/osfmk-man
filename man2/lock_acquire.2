@@ -1,0 +1,47 @@
+.TH LOCK_ACQUIRE 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBlock_acquire\fR \- Acquire access rights to a lock.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   lock_acquire\fR
+                \fB(lock_set_t\fR                            \fIlock_set\fR,
+                 \fBint\fR                                    \fIlock_id\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIlock_set\fR
+[in send right] The port naming the lock set which represents the lock. \fIlock_id\fR [in scalar] The lock, represented by the lock set, to be acquired.
+.TP
+\fIlock_id\fR
+[in scalar] The lock, represented by the lock set, to be acquired.
+.SH DESCRIPTION
+.PP
+The \fBlock_acquire\fR function acquires access rights to a specific lock
+being represented by a given lock set. If the lock is already
+controlled by another thread then the calling thread will block.
+.SH RETURN VALUES
+.TP
+\fBKERN_SUCCESS\fR
+The lock was acquired. \fBKERN_INVALID_ARGUMENT\fR The specified lock set is invalid, or the lock id is out of range. \fBKERN_LOCK_UNSTABLE\fR The acquired lock has an unstable state. \fBKERN_LOCK_SET_DESTROYED\fR The specified lock has been destroyed. \fBKERN_ABORTED\fR While blocked to wait for the specified lock to become available, the calling thread was awoken by an unrelated event, such as thread termination.
+.TP
+\fBKERN_INVALID_ARGUMENT\fR
+The specified lock set is invalid, or the lock id is out of range. \fBKERN_LOCK_UNSTABLE\fR The acquired lock has an unstable state. \fBKERN_LOCK_SET_DESTROYED\fR The specified lock has been destroyed. \fBKERN_ABORTED\fR While blocked to wait for the specified lock to become available, the calling thread was awoken by an unrelated event, such as thread termination.
+.TP
+\fBKERN_LOCK_UNSTABLE\fR
+The acquired lock has an unstable state. \fBKERN_LOCK_SET_DESTROYED\fR The specified lock has been destroyed. \fBKERN_ABORTED\fR While blocked to wait for the specified lock to become available, the calling thread was awoken by an unrelated event, such as thread termination.
+.TP
+\fBKERN_LOCK_SET_DESTROYED\fR
+The specified lock has been destroyed. \fBKERN_ABORTED\fR While blocked to wait for the specified lock to become available, the calling thread was awoken by an unrelated event, such as thread termination.
+.TP
+\fBKERN_ABORTED\fR
+While blocked to wait for the specified lock to become available, the calling thread was awoken by an unrelated event, such as thread termination.
+.SH SEE ALSO
+Functions:
+.BR lock_release (2),
+.BR lock_try (2),
+.BR lock_handoff (2),
+.BR lock_handoff_accept (2),
+.BR lock_make_stable (2),
+.BR lock_set_create (2),
+.BR lock_set_destroy (2)

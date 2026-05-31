@@ -1,0 +1,40 @@
+.TH SEMAPHORE_SIGNAL 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBsemaphore_signal\fR \- Increments the semaphore count.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   semaphore_signal\fR
+                \fB(semaphore_t\fR                          \fIsemaphore\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIsemaphore\fR
+[in send right] The port naming the semaphore to be signalled.
+.SH DESCRIPTION
+.PP
+The \fBsemaphore_signal\fR function increments the semaphore count. If the
+count goes non-negative (i.e. greater than or equal to 0) and a thread
+is blocked on the semaphore, then the waiting thread is scheduled to
+execute. If multiple threads are blocked on the semaphore, the thread
+scheduled to execute is selected according to the wakeup policy of the
+semaphore (set when the semaphore was created via \fBsemaphore_create\fR).
+Device driver interrupt service routines may safely execute
+\fBsemaphore_signal\fR operations without causing a deadlock.
+.SH RETURN VALUES
+.TP
+\fBKERN_INVALID_ARGUMENT\fR
+The specified semaphore is invalid. \fBKERN_TERMINATED\fR The specified semaphore has been destroyed. \fBKERN_SUCCESS\fR The semaphore has been signalled.
+.TP
+\fBKERN_TERMINATED\fR
+The specified semaphore has been destroyed. \fBKERN_SUCCESS\fR The semaphore has been signalled.
+.TP
+\fBKERN_SUCCESS\fR
+The semaphore has been signalled.
+.SH SEE ALSO
+Functions:
+.BR semaphore_create (2),
+.BR semaphore_destroy (2),
+.BR semaphore_signal_all (2),
+.BR semaphore_wait (2),
+.BR device_get_status (2)

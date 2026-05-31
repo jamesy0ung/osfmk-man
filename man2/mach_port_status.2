@@ -1,0 +1,61 @@
+.TH MACH_PORT_STATUS 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBmach_port_status\fR
+.SH SYNOPSIS
+.nf
+
+\fBstruct mach_port_status\fR
+\fB{\fR
+       \fBmach_port_rights_t\fR         \fImps_pset\fR\fB;\fR
+       \fBmach_port_seqno_t\fR         \fImps_seqno\fR\fB;\fR
+       \fBmach_port_mscount_t\fR     \fImps_mscount\fR\fB;\fR
+       \fBmach_port_msgcount_t\fR     \fImps_qlimit\fR\fB;\fR
+       \fBmach_port_msgcount_t\fR   \fImps_msgcount\fR\fB;\fR
+       \fBmach_port_rights_t\fR     \fImps_sorights\fR\fB;\fR
+       \fBboolean_t\fR               \fImps_srights\fR\fB;\fR
+       \fBboolean_t\fR             \fImps_pdrequest\fR\fB;\fR
+       \fBboolean_t\fR             \fImps_nsrequest\fR\fB;\fR
+       \fBunsigned int\fR              \fImps_flags\fR\fB;\fR
+\fB};\fR
+
+\fBtypedef struct mach_port_status mach_port_status_t;\fR
+.fi
+.SH FIELDS
+.TP
+\fImps_pset\fR
+Count of containing psets. \fImps_seqno\fR Current sequence number for the port. \fImps_mscount\fR Make-send count. \fImps_msgcount\fR Upper limit for the number of messages that may be queued to the port before the system blocks send operations. \fImps_msgcount\fR Number of messages currently queued on the port. \fImps_sorights\fR How many send-once rights. \fImps_srights\fR Specifies whether or not send rights exist for the port (in this or any other task). \fImps_pdrequest\fR Specifies whether or not a port-deleted notification has been requested. \fImps_nsrequest\fR True if no-senders notification requested. \fImps_flags\fR Flags associated with the port.
+.TP
+\fImps_seqno\fR
+Current sequence number for the port. \fImps_mscount\fR Make-send count. \fImps_msgcount\fR Upper limit for the number of messages that may be queued to the port before the system blocks send operations. \fImps_msgcount\fR Number of messages currently queued on the port. \fImps_sorights\fR How many send-once rights. \fImps_srights\fR Specifies whether or not send rights exist for the port (in this or any other task). \fImps_pdrequest\fR Specifies whether or not a port-deleted notification has been requested. \fImps_nsrequest\fR True if no-senders notification requested. \fImps_flags\fR Flags associated with the port.
+.TP
+\fImps_mscount\fR
+Make-send count. \fImps_msgcount\fR Upper limit for the number of messages that may be queued to the port before the system blocks send operations. \fImps_msgcount\fR Number of messages currently queued on the port. \fImps_sorights\fR How many send-once rights. \fImps_srights\fR Specifies whether or not send rights exist for the port (in this or any other task). \fImps_pdrequest\fR Specifies whether or not a port-deleted notification has been requested. \fImps_nsrequest\fR True if no-senders notification requested. \fImps_flags\fR Flags associated with the port.
+.TP
+\fImps_msgcount\fR
+Upper limit for the number of messages that may be queued to the port before the system blocks send operations. \fImps_msgcount\fR Number of messages currently queued on the port. \fImps_sorights\fR How many send-once rights. \fImps_srights\fR Specifies whether or not send rights exist for the port (in this or any other task). \fImps_pdrequest\fR Specifies whether or not a port-deleted notification has been requested. \fImps_nsrequest\fR True if no-senders notification requested. \fImps_flags\fR Flags associated with the port.
+.TP
+\fImps_msgcount\fR
+Number of messages currently queued on the port. \fImps_sorights\fR How many send-once rights. \fImps_srights\fR Specifies whether or not send rights exist for the port (in this or any other task). \fImps_pdrequest\fR Specifies whether or not a port-deleted notification has been requested. \fImps_nsrequest\fR True if no-senders notification requested. \fImps_flags\fR Flags associated with the port.
+.TP
+\fImps_sorights\fR
+How many send-once rights. \fImps_srights\fR Specifies whether or not send rights exist for the port (in this or any other task). \fImps_pdrequest\fR Specifies whether or not a port-deleted notification has been requested. \fImps_nsrequest\fR True if no-senders notification requested. \fImps_flags\fR Flags associated with the port.
+.TP
+\fImps_srights\fR
+Specifies whether or not send rights exist for the port (in this or any other task). \fImps_pdrequest\fR Specifies whether or not a port-deleted notification has been requested. \fImps_nsrequest\fR True if no-senders notification requested. \fImps_flags\fR Flags associated with the port.
+.TP
+\fImps_pdrequest\fR
+Specifies whether or not a port-deleted notification has been requested. \fImps_nsrequest\fR True if no-senders notification requested. \fImps_flags\fR Flags associated with the port.
+.TP
+\fImps_nsrequest\fR
+True if no-senders notification requested. \fImps_flags\fR Flags associated with the port.
+.TP
+\fImps_flags\fR
+Flags associated with the port.
+.SH DESCRIPTION
+.PP
+The \fBmach_port_status\fR structure is used to provide
+information about a port in response to an invocation of the
+\fBmach_port_get_attributes\fR interface.
+.SH SEE ALSO
+Functions:
+.BR mach_port_get_attributes (2)

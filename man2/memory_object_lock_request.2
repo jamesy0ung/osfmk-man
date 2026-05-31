@@ -1,0 +1,125 @@
+.TH MEMORY_OBJECT_LOCK_REQUEST 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBmemory_object_lock_request\fR \- Restrict access to memory object data.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   memory_object_lock_request\fR
+                \fB(memory_object_control_t\fR         \fImemory_control\fR,
+                 \fBvm_offset_t\fR                             \fIoffset\fR,
+                 \fBvm_size_t\fR                                 \fIsize\fR,
+                 \fBmemory_object_return_t\fR           \fIshould_return\fR,
+                 \fBboolean_t\fR                         \fIshould_flush\fR,
+                 \fBvm_prot_t\fR                           \fIlock_value\fR,
+                 \fBmach_port_t\fR                         \fIreply_port\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fImemory_control\fR
+[in memory-cache-control send right] The memory cache control port to be used by the memory manager for cache management requests. This port is provided by the kernel in a \fBmemory_object_init\fR call. \fIoffset\fR [in scalar] The offset within the memory object, in bytes. \fIsize\fR [in scalar] The number of bytes of data (starting at \fIoffset\fR) to be affected. The number must convert to an integral number of memory object pages. \fIshould_return\fR [in scalar] Clean indicator. Values are: \fBMEMORY_OBJECT_RETURN_NONE\fR Don't return any pages. If \fIshould_flush\fR is \fBTRUE\fR, pages will be discarded. \fBMEMORY_OBJECT_RETURN_DIRTY\fR Return only dirty (modified) pages. If \fIshould_flush\fR is \fBTRUE\fR, precious pages will be discarded; otherwise, the kernel maintains responsibility for precious pages. \fBMEMORY_OBJECT_RETURN_ALL\fR Both dirty and precious pages are returned. If \fIshould_flush\fR is \fBFALSE\fR, the kernel maintains responsibility for the precious pages. \fBMEMORY_OBJECT_RETURN_ANYTHING\fR Any resident pages are returned. If \fIshould_flush\fR is \fBTRUE\fR, precious pages will be discarded; otherwise, the kernel maintains responsibility for precious pages. \fIshould_flush\fR [in scalar] Flush indicator. If true, the kernel discards all pages within the range. \fIlock_value\fR [in scalar] One or more forms of access \fInot\fR permitted for the specified data. Valid values are: \fBVM_PROT_NO_CHANGE\fR Do not change the protection of any pages. \fBVM_PROT_NONE\fR Prohibits no access (that is, all forms of access are permitted). \fBVM_PROT_READ\fR Prohibits read access. \fBVM_PROT_WRITE\fR Prohibits write access. \fBVM_PROT_EXECUTE\fR Prohibits execute access. \fBVM_PROT_ALL\fR Prohibits all forms of access. \fIreply_port\fR [in reply receive (to be converted to send) right] The response port to be used by the kernel on a call to \fBmemory_object_lock_completed\fR, or \fBMACH_PORT_NULL\fR if no response is required.
+.TP
+\fIoffset\fR
+[in scalar] The offset within the memory object, in bytes. \fIsize\fR [in scalar] The number of bytes of data (starting at \fIoffset\fR) to be affected. The number must convert to an integral number of memory object pages. \fIshould_return\fR [in scalar] Clean indicator. Values are: \fBMEMORY_OBJECT_RETURN_NONE\fR Don't return any pages. If \fIshould_flush\fR is \fBTRUE\fR, pages will be discarded. \fBMEMORY_OBJECT_RETURN_DIRTY\fR Return only dirty (modified) pages. If \fIshould_flush\fR is \fBTRUE\fR, precious pages will be discarded; otherwise, the kernel maintains responsibility for precious pages. \fBMEMORY_OBJECT_RETURN_ALL\fR Both dirty and precious pages are returned. If \fIshould_flush\fR is \fBFALSE\fR, the kernel maintains responsibility for the precious pages. \fBMEMORY_OBJECT_RETURN_ANYTHING\fR Any resident pages are returned. If \fIshould_flush\fR is \fBTRUE\fR, precious pages will be discarded; otherwise, the kernel maintains responsibility for precious pages. \fIshould_flush\fR [in scalar] Flush indicator. If true, the kernel discards all pages within the range. \fIlock_value\fR [in scalar] One or more forms of access \fInot\fR permitted for the specified data. Valid values are: \fBVM_PROT_NO_CHANGE\fR Do not change the protection of any pages. \fBVM_PROT_NONE\fR Prohibits no access (that is, all forms of access are permitted). \fBVM_PROT_READ\fR Prohibits read access. \fBVM_PROT_WRITE\fR Prohibits write access. \fBVM_PROT_EXECUTE\fR Prohibits execute access. \fBVM_PROT_ALL\fR Prohibits all forms of access. \fIreply_port\fR [in reply receive (to be converted to send) right] The response port to be used by the kernel on a call to \fBmemory_object_lock_completed\fR, or \fBMACH_PORT_NULL\fR if no response is required.
+.TP
+\fIsize\fR
+[in scalar] The number of bytes of data (starting at \fIoffset\fR) to be affected. The number must convert to an integral number of memory object pages. \fIshould_return\fR [in scalar] Clean indicator. Values are: \fBMEMORY_OBJECT_RETURN_NONE\fR Don't return any pages. If \fIshould_flush\fR is \fBTRUE\fR, pages will be discarded. \fBMEMORY_OBJECT_RETURN_DIRTY\fR Return only dirty (modified) pages. If \fIshould_flush\fR is \fBTRUE\fR, precious pages will be discarded; otherwise, the kernel maintains responsibility for precious pages. \fBMEMORY_OBJECT_RETURN_ALL\fR Both dirty and precious pages are returned. If \fIshould_flush\fR is \fBFALSE\fR, the kernel maintains responsibility for the precious pages. \fBMEMORY_OBJECT_RETURN_ANYTHING\fR Any resident pages are returned. If \fIshould_flush\fR is \fBTRUE\fR, precious pages will be discarded; otherwise, the kernel maintains responsibility for precious pages. \fIshould_flush\fR [in scalar] Flush indicator. If true, the kernel discards all pages within the range. \fIlock_value\fR [in scalar] One or more forms of access \fInot\fR permitted for the specified data. Valid values are: \fBVM_PROT_NO_CHANGE\fR Do not change the protection of any pages. \fBVM_PROT_NONE\fR Prohibits no access (that is, all forms of access are permitted). \fBVM_PROT_READ\fR Prohibits read access. \fBVM_PROT_WRITE\fR Prohibits write access. \fBVM_PROT_EXECUTE\fR Prohibits execute access. \fBVM_PROT_ALL\fR Prohibits all forms of access. \fIreply_port\fR [in reply receive (to be converted to send) right] The response port to be used by the kernel on a call to \fBmemory_object_lock_completed\fR, or \fBMACH_PORT_NULL\fR if no response is required.
+.TP
+\fIshould_return\fR
+[in scalar] Clean indicator. Values are:
+.TP
+\fBMEMORY_OBJECT_RETURN_NONE\fR
+Don't return any pages. If \fIshould_flush\fR is \fBTRUE\fR, pages will be discarded. \fBMEMORY_OBJECT_RETURN_DIRTY\fR Return only dirty (modified) pages. If \fIshould_flush\fR is \fBTRUE\fR, precious pages will be discarded; otherwise, the kernel maintains responsibility for precious pages. \fBMEMORY_OBJECT_RETURN_ALL\fR Both dirty and precious pages are returned. If \fIshould_flush\fR is \fBFALSE\fR, the kernel maintains responsibility for the precious pages. \fBMEMORY_OBJECT_RETURN_ANYTHING\fR Any resident pages are returned. If \fIshould_flush\fR is \fBTRUE\fR, precious pages will be discarded; otherwise, the kernel maintains responsibility for precious pages.
+.TP
+\fBMEMORY_OBJECT_RETURN_DIRTY\fR
+Return only dirty (modified) pages. If \fIshould_flush\fR is \fBTRUE\fR, precious pages will be discarded; otherwise, the kernel maintains responsibility for precious pages. \fBMEMORY_OBJECT_RETURN_ALL\fR Both dirty and precious pages are returned. If \fIshould_flush\fR is \fBFALSE\fR, the kernel maintains responsibility for the precious pages. \fBMEMORY_OBJECT_RETURN_ANYTHING\fR Any resident pages are returned. If \fIshould_flush\fR is \fBTRUE\fR, precious pages will be discarded; otherwise, the kernel maintains responsibility for precious pages.
+.TP
+\fBMEMORY_OBJECT_RETURN_ALL\fR
+Both dirty and precious pages are returned. If \fIshould_flush\fR is \fBFALSE\fR, the kernel maintains responsibility for the precious pages. \fBMEMORY_OBJECT_RETURN_ANYTHING\fR Any resident pages are returned. If \fIshould_flush\fR is \fBTRUE\fR, precious pages will be discarded; otherwise, the kernel maintains responsibility for precious pages.
+.TP
+\fBMEMORY_OBJECT_RETURN_ANYTHING\fR
+Any resident pages are returned. If \fIshould_flush\fR is \fBTRUE\fR, precious pages will be discarded; otherwise, the kernel maintains responsibility for precious pages.
+.TP
+\fIshould_flush\fR
+[in scalar] Flush indicator. If true, the kernel discards all pages within the range. \fIlock_value\fR [in scalar] One or more forms of access \fInot\fR permitted for the specified data. Valid values are: \fBVM_PROT_NO_CHANGE\fR Do not change the protection of any pages. \fBVM_PROT_NONE\fR Prohibits no access (that is, all forms of access are permitted). \fBVM_PROT_READ\fR Prohibits read access. \fBVM_PROT_WRITE\fR Prohibits write access. \fBVM_PROT_EXECUTE\fR Prohibits execute access. \fBVM_PROT_ALL\fR Prohibits all forms of access. \fIreply_port\fR [in reply receive (to be converted to send) right] The response port to be used by the kernel on a call to \fBmemory_object_lock_completed\fR, or \fBMACH_PORT_NULL\fR if no response is required.
+.TP
+\fIlock_value\fR
+[in scalar] One or more forms of access \fInot\fR permitted for the specified data. Valid values are:
+.TP
+\fBVM_PROT_NO_CHANGE\fR
+Do not change the protection of any pages. \fBVM_PROT_NONE\fR Prohibits no access (that is, all forms of access are permitted). \fBVM_PROT_READ\fR Prohibits read access. \fBVM_PROT_WRITE\fR Prohibits write access. \fBVM_PROT_EXECUTE\fR Prohibits execute access. \fBVM_PROT_ALL\fR Prohibits all forms of access.
+.TP
+\fBVM_PROT_NONE\fR
+Prohibits no access (that is, all forms of access are permitted). \fBVM_PROT_READ\fR Prohibits read access. \fBVM_PROT_WRITE\fR Prohibits write access. \fBVM_PROT_EXECUTE\fR Prohibits execute access. \fBVM_PROT_ALL\fR Prohibits all forms of access.
+.TP
+\fBVM_PROT_READ\fR
+Prohibits read access. \fBVM_PROT_WRITE\fR Prohibits write access. \fBVM_PROT_EXECUTE\fR Prohibits execute access. \fBVM_PROT_ALL\fR Prohibits all forms of access.
+.TP
+\fBVM_PROT_WRITE\fR
+Prohibits write access. \fBVM_PROT_EXECUTE\fR Prohibits execute access. \fBVM_PROT_ALL\fR Prohibits all forms of access.
+.TP
+\fBVM_PROT_EXECUTE\fR
+Prohibits execute access. \fBVM_PROT_ALL\fR Prohibits all forms of access.
+.TP
+\fBVM_PROT_ALL\fR
+Prohibits all forms of access.
+.TP
+\fIreply_port\fR
+[in reply receive (to be converted to send) right] The response port to be used by the kernel on a call to \fBmemory_object_lock_completed\fR, or \fBMACH_PORT_NULL\fR if no response is required.
+.SH DESCRIPTION
+.PP
+The \fBmemory_object_lock_request\fR function allows the memory manager to 
+make the following requests of the kernel:
+.IP \(bu 2
+Clean the pages within the specified range by writing back all changed (that 
+is, dirty) and precious pages.  The kernel uses the
+\fBmemory_object_data_return\fR call to write back the data.
+The \fIshould_return\fR parameter must be set to 
+non-zero.
+     
+
+Flush all cached data within the specified range.  The kernel invalidates the 
+range of data and revokes all uses of that data.  The \fIshould_flush\fR 
+parameter must be set to true.
+     
+
+Alter access restrictions specified in the \fBmemory_object_data_supply\fR
+call 
+or a previous \fBmemory_object_lock_request\fR call.  The
+\fIlock_value\fR parameter 
+must specify the new access restrictions.  Note that this parameter can be 
+used to unlock previously locked data.
+.PP
+Once the kernel performs all of the actions requested by this
+call, it issues a 
+\fBmemory_object_lock_completed\fR call using the \fIreply_to\fR port.
+.SH NOTES
+.PP
+The \fBmemory_object_lock_request\fR call affects only data
+that is cached at the 
+time of the call.  Access restrictions cannot be applied to pages
+for which data 
+has not been provided.
+
+When a running thread requires an access that is currently prohibited,
+the kernel 
+issues a \fBmemory_object_data_unlock\fR call specifying
+the access required.  The 
+memory manager can then use \fBmemory_object_lock_request\fR to relax its
+access restrictions on the data.
+
+To indicate that an unlock request is invalid (that is, requires
+permission that can 
+never be granted), the memory manager must first flush the page.  When the
+kernel requests the data again with the higher permission, the
+memory manager can 
+indicate the error by responding with a call to 
+\fBmemory_object_data_error\fR\&.
+RETURN VALUES
+
+Only generic errors apply.
+RELATED INFORMATION
+
+Functions:
+\fBmemory_object_data_supply\fR,
+\fBmemory_object_data_unlock\fR,
+\fBmemory_object_lock_completed\fR\&.

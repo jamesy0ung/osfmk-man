@@ -1,0 +1,33 @@
+.TH HOST_DEFAULT_MEMORY_MANAGER 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBhost_default_memory_manager\fR \- Establish the official connection between the kernel and its default pager task.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   host_default_memory_manager\fR
+                \fB(host_priv_t\fR                          \fIhost_priv\fR,
+                 \fBmach_port_make_send_t\fR          \fIdefault_manager\fR,
+                 \fBvm_size_t\fR                         \fIcluster_size\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIhost_priv\fR
+[in host-control send right] The control port naming the host for which the default memory manager is to be set. \fIdefault_manager\fR [pointer to in/out default-pager send right] A memory manager port to the new default memory manager. If this value is \fBMACH_PORT_NULL\fR, the old memory manager is not changed. The old memory manager port is returned in this variable. \fIcluster_size\fR [in scalar] The preferred cluster size (in bytes) for temporary memory objects.
+.TP
+\fIdefault_manager\fR
+[pointer to in/out default-pager send right] A memory manager port to the new default memory manager. If this value is \fBMACH_PORT_NULL\fR, the old memory manager is not changed. The old memory manager port is returned in this variable. \fIcluster_size\fR [in scalar] The preferred cluster size (in bytes) for temporary memory objects.
+.TP
+\fIcluster_size\fR
+[in scalar] The preferred cluster size (in bytes) for temporary memory objects.
+.SH DESCRIPTION
+.PP
+The \fBhost_default_memory_manager\fR function establishes the default
+memory manager for a host.  The named manager will be the target for future
+\fBmemory_object_create\fR calls.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR memory_object_create (2),
+.BR vm_allocate (2)

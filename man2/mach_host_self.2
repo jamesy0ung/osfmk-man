@@ -1,0 +1,24 @@
+.TH MACH_HOST_SELF 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBmach_host_self\fR
+.SH SYNOPSIS
+.nf
+
+host_name_port_t   mach_host_self( void );
+.fi
+.SH PARAMETERS
+.PP
+None.
+.SH DESCRIPTION
+.PP
+The \fBmach_host_self\fR function
+returns send rights to the task's host self port.
+By default, this is the name port for the current host
+but can be a different value if so set.
+.SH RETURN VALUES
+.PP
+[host-self send right] Send rights to the host's name port.
+.SH SEE ALSO
+Functions:
+.BR host_info (2),
+.BR task_set_special_port (2)

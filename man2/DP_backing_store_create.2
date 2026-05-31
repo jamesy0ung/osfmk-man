@@ -1,0 +1,47 @@
+.TH DEFAULT_PAGER_BACKING_STORE_CREATE 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBdefault_pager_backing_store_create\fR
+.SH SYNOPSIS
+.nf
+
+\fB#include< mach/default_pager_object.h>\fR
+
+\fBkern_return_t   default_pager_backing_store_create\fR
+                \fB(mach_port_t\fR                              \fIpager\fR,
+                 \fBint\fR                                   \fIpriority\fR,
+                 \fBint\fR                                     \fIclsize\fR,
+                 \fBmach_port_t\fR                      \fIbacking_store\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIpager\fR
+[in default pager (receive) right] The default pager service port. \fIpriority\fR [in scalar] The scheduling priority for the backing store service thread(s). \fIclsize\fR [in scalar] The preferred cluster size (in bytes) for the backing store object. \fIbacking_store\fR [out backing store (receive) right] The port used to manipulate the created backing store.
+.TP
+\fIpriority\fR
+[in scalar] The scheduling priority for the backing store service thread(s). \fIclsize\fR [in scalar] The preferred cluster size (in bytes) for the backing store object. \fIbacking_store\fR [out backing store (receive) right] The port used to manipulate the created backing store.
+.TP
+\fIclsize\fR
+[in scalar] The preferred cluster size (in bytes) for the backing store object. \fIbacking_store\fR [out backing store (receive) right] The port used to manipulate the created backing store.
+.TP
+\fIbacking_store\fR
+[out backing store (receive) right] The port used to manipulate the created backing store.
+.SH DESCRIPTION
+.PP
+The \fBdefault_pager_backing_store_create\fR function is called to create a
+new backing storage object. The kernel does not make this call itself
+(which is why it can be a synchronous call); this request is only
+issued by tasks (privileged) holding the default pager service port.
+.SH RETURN VALUES
+.TP
+\fBKERN_FAILURE\fR
+The default pager does not support this operation. \fBKERN_INVALID_ARGUMENT\fR The pager port does not represent a valid default pager. \fBKERN_SUCCESS\fR The operation was successful.
+.TP
+\fBKERN_INVALID_ARGUMENT\fR
+The pager port does not represent a valid default pager. \fBKERN_SUCCESS\fR The operation was successful.
+.TP
+\fBKERN_SUCCESS\fR
+The operation was successful.
+.SH SEE ALSO
+Functions:
+.BR DP_backing_store_delete (2),
+.BR DP_backing_store_info (2)

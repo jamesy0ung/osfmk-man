@@ -1,0 +1,71 @@
+.TH MEMORY_OBJECT_INIT 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBmemory_object_init\fR
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   memory_object_init\fR
+		\fB(memory_object_t\fR                \fImemory_object\fR,
+		 \fBmemory_object_control_t       \fR\fImemory_control\fR,
+		 \fBvm_size_t\fR            \fImemory_object_page_size\fR\fB);\fR
+
+
+\fBkern_return_t   seqnos_memory_object_init\fR
+		\fB(memory_object_t\fR                \fImemory_object\fR,
+		 \fBmach_port_seqno_t\fR                      \fIseqno\fR,
+		 \fBmemory_object_control_t\fR       \fImemory_control\fR,
+		 \fBvm_size_t\fR            \fImemory_object_page_size\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fImemory_object\fR
+[in abstract-memory-object port] The abstract memory object port that represents the memory object data, as supplied to the kernel in a vm_map call. \fIseqno\fR [in scalar] The sequence number of this message relative to the abstract memory object port. \fImemory_control\fR [in memory-cache-control port] The memory cache control port to be used by the memory manager. If the memory object has been supplied to more than one kernel, this parameter identifies the kernel that is making the call. \fImemory_object_page_size\fR [in scalar] The page size used by the kernel. All calls involving this kernel must use data sizes that are integral multiples of this page size.
+.TP
+\fIseqno\fR
+[in scalar] The sequence number of this message relative to the abstract memory object port. \fImemory_control\fR [in memory-cache-control port] The memory cache control port to be used by the memory manager. If the memory object has been supplied to more than one kernel, this parameter identifies the kernel that is making the call. \fImemory_object_page_size\fR [in scalar] The page size used by the kernel. All calls involving this kernel must use data sizes that are integral multiples of this page size.
+.TP
+\fImemory_control\fR
+[in memory-cache-control port] The memory cache control port to be used by the memory manager. If the memory object has been supplied to more than one kernel, this parameter identifies the kernel that is making the call. \fImemory_object_page_size\fR [in scalar] The page size used by the kernel. All calls involving this kernel must use data sizes that are integral multiples of this page size.
+.TP
+\fImemory_object_page_size\fR
+[in scalar] The page size used by the kernel. All calls involving this kernel must use data sizes that are integral multiples of this page size.
+.SH DESCRIPTION
+.PP
+A \fBmemory_object_init\fR function is called as the result
+of a kernel message notifying a memory manager that the kernel has
+been asked to map the specified memory object into a task's virtual
+address space.  When asked to map a memory object for the first time,
+the kernel responds by making a \fBmemory_object_init\fR
+call on the abstract memory object. This call is provided as a
+convenience to the memory manager, to allow it to initialize data
+structures and prepare to receive other requests.
+
+In addition to the
+abstract memory object port itself, the call provides
+a memory cache control port that the memory manager can use to
+control use of its data by the kernel. The memory manager gets send
+rights for this port.
+
+The kernel holds send rights for the abstract memory object port, and
+both send and receive rights for the memory cache control port.
+The call also supplies the virtual page size to be used for
+the memory mapping. The memory manager can use this size to detect
+mappings that use different data structures at initialization time, or
+to allocate buffers for use in reading data.
+
+If a memory object is
+mapped into the address space of more than one task on different hosts
+(with independent kernels), the memory manager will receive a
+\fBmemory_object_init\fR call from each kernel, containing
+a unique set of control and name ports. Note that each kernel may also
+use a different page size.
+RETURN VALUES
+
+
+Any return value other than \fBKERN_SUCCESS\fR
+or \fBMIG_NO_REPLY\fRwill cause
+\fBmach_msg_server\fR to remove the memory cache control reference.
+RELATED INFORMATION
+
+Functions:
+\fBmemory_object_terminate\fR\&.

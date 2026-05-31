@@ -1,0 +1,82 @@
+.TH VM_STATISTICS 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBvm_statistics\fR
+.SH SYNOPSIS
+.nf
+
+\fBstruct vm_statistics\fR
+\fB{\fR
+       \fBinteger_t\fR       \fIfree_count\fR\fB;\fR
+       \fBinteger_t\fR       \fIactive_count\fR\fB;\fR
+       \fBinteger_t\fR       \fIinactive_count\fR\fB;\fR
+       \fBinteger_t\fR       \fIwire_count\fR\fB;\fR
+       \fBinteger_t\fR       \fIzero_fill_count\fR\fB;\fR
+       \fBinteger_t\fR       \fIreactivations\fR\fB;\fR
+       \fBinteger_t\fR       \fIpageins\fR\fB;\fR
+       \fBinteger_t\fR       \fIpageouts\fR\fB;\fR
+       \fBinteger_t\fR       \fIfaults\fR\fB;\fR
+       \fBinteger_t\fR       \fIcow_faults\fR\fB;\fR
+       \fBinteger_t\fR       \fIlookups\fR\fB;\fR
+       \fBinteger_t\fR       \fIhits\fR\fB;\fR
+\fB};\fR
+
+\fBtypedef struct vm_statistics* vm_statistics_t;\fR
+.fi
+.SH FIELDS
+.TP
+\fIfree_count\fR
+The total number of free pages in the system. \fIactive_count\fR The total number of pages currently in use and pageable. \fIinactive_count\fR The number of inactive pages. \fIwire_count\fR The number of pages that are wired in memory and cannot be paged out. \fIzero_fill_count\fR The number of zero-fill pages. \fIreactivations\fR The number of reactivated pages. \fIpageins\fR The number of requests for pages from a pager (such as the i-node pager). \fIpageouts\fR The number of pages that have been paged out. \fIfaults\fR The number of times the \fBvm_fault\fR routine has been called. \fIcow_faults\fR The number of copy-on-write faults. \fIlookups\fR The number of object cache lookups. \fIhits\fR The number of object cache hits.
+.TP
+\fIactive_count\fR
+The total number of pages currently in use and pageable. \fIinactive_count\fR The number of inactive pages. \fIwire_count\fR The number of pages that are wired in memory and cannot be paged out. \fIzero_fill_count\fR The number of zero-fill pages. \fIreactivations\fR The number of reactivated pages. \fIpageins\fR The number of requests for pages from a pager (such as the i-node pager). \fIpageouts\fR The number of pages that have been paged out. \fIfaults\fR The number of times the \fBvm_fault\fR routine has been called. \fIcow_faults\fR The number of copy-on-write faults. \fIlookups\fR The number of object cache lookups. \fIhits\fR The number of object cache hits.
+.TP
+\fIinactive_count\fR
+The number of inactive pages. \fIwire_count\fR The number of pages that are wired in memory and cannot be paged out. \fIzero_fill_count\fR The number of zero-fill pages. \fIreactivations\fR The number of reactivated pages. \fIpageins\fR The number of requests for pages from a pager (such as the i-node pager). \fIpageouts\fR The number of pages that have been paged out. \fIfaults\fR The number of times the \fBvm_fault\fR routine has been called. \fIcow_faults\fR The number of copy-on-write faults. \fIlookups\fR The number of object cache lookups. \fIhits\fR The number of object cache hits.
+.TP
+\fIwire_count\fR
+The number of pages that are wired in memory and cannot be paged out. \fIzero_fill_count\fR The number of zero-fill pages. \fIreactivations\fR The number of reactivated pages. \fIpageins\fR The number of requests for pages from a pager (such as the i-node pager). \fIpageouts\fR The number of pages that have been paged out. \fIfaults\fR The number of times the \fBvm_fault\fR routine has been called. \fIcow_faults\fR The number of copy-on-write faults. \fIlookups\fR The number of object cache lookups. \fIhits\fR The number of object cache hits.
+.TP
+\fIzero_fill_count\fR
+The number of zero-fill pages. \fIreactivations\fR The number of reactivated pages. \fIpageins\fR The number of requests for pages from a pager (such as the i-node pager). \fIpageouts\fR The number of pages that have been paged out. \fIfaults\fR The number of times the \fBvm_fault\fR routine has been called. \fIcow_faults\fR The number of copy-on-write faults. \fIlookups\fR The number of object cache lookups. \fIhits\fR The number of object cache hits.
+.TP
+\fIreactivations\fR
+The number of reactivated pages. \fIpageins\fR The number of requests for pages from a pager (such as the i-node pager). \fIpageouts\fR The number of pages that have been paged out. \fIfaults\fR The number of times the \fBvm_fault\fR routine has been called. \fIcow_faults\fR The number of copy-on-write faults. \fIlookups\fR The number of object cache lookups. \fIhits\fR The number of object cache hits.
+.TP
+\fIpageins\fR
+The number of requests for pages from a pager (such as the i-node pager). \fIpageouts\fR The number of pages that have been paged out. \fIfaults\fR The number of times the \fBvm_fault\fR routine has been called. \fIcow_faults\fR The number of copy-on-write faults. \fIlookups\fR The number of object cache lookups. \fIhits\fR The number of object cache hits.
+.TP
+\fIpageouts\fR
+The number of pages that have been paged out. \fIfaults\fR The number of times the \fBvm_fault\fR routine has been called. \fIcow_faults\fR The number of copy-on-write faults. \fIlookups\fR The number of object cache lookups. \fIhits\fR The number of object cache hits.
+.TP
+\fIfaults\fR
+The number of times the \fBvm_fault\fR routine has been called. \fIcow_faults\fR The number of copy-on-write faults. \fIlookups\fR The number of object cache lookups. \fIhits\fR The number of object cache hits.
+.TP
+\fIcow_faults\fR
+The number of copy-on-write faults. \fIlookups\fR The number of object cache lookups. \fIhits\fR The number of object cache hits.
+.TP
+\fIlookups\fR
+The number of object cache lookups. \fIhits\fR The number of object cache hits.
+.TP
+\fIhits\fR
+The number of object cache hits.
+.SH DESCRIPTION
+.PP
+The \fBvm_statistics\fR structure defines the statistics
+available on the kernel's use of 
+virtual memory.  The statistics record virtual memory usage since
+the kernel was booted.
+
+For related information for a specific task, see the \fBtask_basic_info\fR
+structure.
+NOTES
+
+This structure is machine word length specific because of the memory sizes
+returned.
+RELATED INFORMATION
+
+Functions:
+\fBtask_info\fR,
+\fBhost_page_size\fR\&. 
+
+Data Structures:
+\fBtask_basic_info\fR\&.

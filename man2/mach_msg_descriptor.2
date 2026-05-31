@@ -1,0 +1,93 @@
+.TH MACH_MSG_DESCRIPTOR 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBmach_msg_descriptor\fR
+.SH SYNOPSIS
+.nf
+
+\fBtypedef struct\fR
+\fB{\fR
+       \fBvoid*\fR                             \fIpad1\fR\fB;\fR
+       \fBmach_msg_size_t\fR                   \fIpad2\fR\fB;\fR
+       \fBunsigned int\fR                      \fIpad3\fR\fB : 24;\fR
+       \fBmach_msg_descriptor_type_t\fR        \fItype\fR\fB : 8;\fR
+\fB} mach_msg_type_descriptor_t;\fR
+
+\fBtypedef struct\fR
+\fB{\fR
+       \fBmach_port_t\fR                       \fIname\fR\fB;\fR
+       \fBmach_msg_size_t\fR                   \fIpad1\fR\fB;\fR
+       \fBunsigned int\fR                      \fIpad2\fR\fB : 16;\fR
+       \fBmach_msg_type_name_t\fR       \fIdisposition\fR\fB : 8;\fR
+       \fBmach_msg_descriptor_type_t\fR        \fItype\fR\fB : 8;\fR
+\fB} mach_msg_port_descriptor_t;\fR
+
+\fBtypedef struct\fR
+\fB{\fR
+       \fBvoid*\fR                          \fIaddress\fR\fB;\fR
+       \fBmach_msg_size_t\fR                   \fIsize\fR\fB;\fR
+       \fBboolean_t\fR                   \fIdeallocate\fR\fB : 8;\fR
+       \fBmach_msg_copy_options_t\fR           \fIcopy\fR\fB : 8;\fR
+       \fBunsigned int\fR                      \fIpad1\fR\fB : 8;\fR
+       \fBmach_msg_descriptor_type_t\fR        \fItype\fR\fB : 8;\fR
+\fB} mach_msg_ool_descriptor_t;\fR
+
+\fBtypedef struct\fR
+\fB{\fR
+       \fBvoid*\fR                           \fIaddress\fR\fB;\fR
+       \fBmach_msg_size_t\fR                   \fIcount\fR\fB;\fR
+       \fBboolean_t\fR                    \fIdeallocate\fR\fB : 8;\fR
+       \fBmach_msg_copy_options_t\fR            \fIcopy\fR\fB : 8;\fR
+       \fBmach_msg_type_name_t\fR        \fIdisposition\fR\fB : 8;\fR
+       \fBmach_msg_descriptor_type_t\fR         \fItype\fR\fB : 8;\fR
+\fB} mach_msg_ool_ports_descriptor_t;\fR
+
+\fBtypedef union\fR
+\fB{\fR
+       \fBmach_msg_port_descriptor_t\fR             \fIport\fR\fB;\fR
+       \fBmach_msg_ool_descriptor_t\fR       \fIout_of_line\fR\fB;\fR
+       \fBmach_msg_ool_ports_descriptor_t\fR   \fIool_ports\fR\fB;\fR
+       \fBmach_msg_type_descriptor_t\fR             \fItype\fR\fB;\fR
+\fB} mach_msg_descriptor_t;\fR
+.fi
+.SH FIELDS
+.TP
+\fIname\fR
+For single port descriptors, the name of the port whose right is being sent. \fIdisposition\fR For single port or out-of-line port array descriptors, the IPC processing to be done for the rights for the named ports. \fIaddress\fR For out-of-line data or port array descriptors, the address of the out-of-line data or port (name) array. \fIsize\fR For out-of-line data descriptors, the size of the out-of-line region, in bytes. \fIdeallocate\fR For out-of-line data descriptors, true if the set of pages containing the array should be de-allocated when the message is sent. \fIcopy\fR For out-of-line descriptors, a description of the method by which the data should be copied. \fIcount\fR For out-of-line port array descriptors, the number of port names in the array. \fItype\fR For any type of descriptor, the type of descriptor. \fIport\fR A descriptor that describes a single port right. \fIout_of_line\fR A descriptor that describes an out-of-line data array. \fIool_ports\fR A descriptor that describes an out-of-line port array.
+.TP
+\fIdisposition\fR
+For single port or out-of-line port array descriptors, the IPC processing to be done for the rights for the named ports. \fIaddress\fR For out-of-line data or port array descriptors, the address of the out-of-line data or port (name) array. \fIsize\fR For out-of-line data descriptors, the size of the out-of-line region, in bytes. \fIdeallocate\fR For out-of-line data descriptors, true if the set of pages containing the array should be de-allocated when the message is sent. \fIcopy\fR For out-of-line descriptors, a description of the method by which the data should be copied. \fIcount\fR For out-of-line port array descriptors, the number of port names in the array. \fItype\fR For any type of descriptor, the type of descriptor. \fIport\fR A descriptor that describes a single port right. \fIout_of_line\fR A descriptor that describes an out-of-line data array. \fIool_ports\fR A descriptor that describes an out-of-line port array.
+.TP
+\fIaddress\fR
+For out-of-line data or port array descriptors, the address of the out-of-line data or port (name) array. \fIsize\fR For out-of-line data descriptors, the size of the out-of-line region, in bytes. \fIdeallocate\fR For out-of-line data descriptors, true if the set of pages containing the array should be de-allocated when the message is sent. \fIcopy\fR For out-of-line descriptors, a description of the method by which the data should be copied. \fIcount\fR For out-of-line port array descriptors, the number of port names in the array. \fItype\fR For any type of descriptor, the type of descriptor. \fIport\fR A descriptor that describes a single port right. \fIout_of_line\fR A descriptor that describes an out-of-line data array. \fIool_ports\fR A descriptor that describes an out-of-line port array.
+.TP
+\fIsize\fR
+For out-of-line data descriptors, the size of the out-of-line region, in bytes. \fIdeallocate\fR For out-of-line data descriptors, true if the set of pages containing the array should be de-allocated when the message is sent. \fIcopy\fR For out-of-line descriptors, a description of the method by which the data should be copied. \fIcount\fR For out-of-line port array descriptors, the number of port names in the array. \fItype\fR For any type of descriptor, the type of descriptor. \fIport\fR A descriptor that describes a single port right. \fIout_of_line\fR A descriptor that describes an out-of-line data array. \fIool_ports\fR A descriptor that describes an out-of-line port array.
+.TP
+\fIdeallocate\fR
+For out-of-line data descriptors, true if the set of pages containing the array should be de-allocated when the message is sent. \fIcopy\fR For out-of-line descriptors, a description of the method by which the data should be copied. \fIcount\fR For out-of-line port array descriptors, the number of port names in the array. \fItype\fR For any type of descriptor, the type of descriptor. \fIport\fR A descriptor that describes a single port right. \fIout_of_line\fR A descriptor that describes an out-of-line data array. \fIool_ports\fR A descriptor that describes an out-of-line port array.
+.TP
+\fIcopy\fR
+For out-of-line descriptors, a description of the method by which the data should be copied. \fIcount\fR For out-of-line port array descriptors, the number of port names in the array. \fItype\fR For any type of descriptor, the type of descriptor. \fIport\fR A descriptor that describes a single port right. \fIout_of_line\fR A descriptor that describes an out-of-line data array. \fIool_ports\fR A descriptor that describes an out-of-line port array.
+.TP
+\fIcount\fR
+For out-of-line port array descriptors, the number of port names in the array. \fItype\fR For any type of descriptor, the type of descriptor. \fIport\fR A descriptor that describes a single port right. \fIout_of_line\fR A descriptor that describes an out-of-line data array. \fIool_ports\fR A descriptor that describes an out-of-line port array.
+.TP
+\fItype\fR
+For any type of descriptor, the type of descriptor. \fIport\fR A descriptor that describes a single port right. \fIout_of_line\fR A descriptor that describes an out-of-line data array. \fIool_ports\fR A descriptor that describes an out-of-line port array.
+.TP
+\fIport\fR
+A descriptor that describes a single port right. \fIout_of_line\fR A descriptor that describes an out-of-line data array. \fIool_ports\fR A descriptor that describes an out-of-line port array.
+.TP
+\fIout_of_line\fR
+A descriptor that describes an out-of-line data array. \fIool_ports\fR A descriptor that describes an out-of-line port array.
+.TP
+\fIool_ports\fR
+A descriptor that describes an out-of-line port array.
+.SH DESCRIPTION
+.PP
+A \fBmach_msg_descriptor\fR structure describes the processing
+to be performed 
+for an element of kernel-processed data in a Mach message.
+.SH SEE ALSO
+Functions:
+.BR mach_msg (2)

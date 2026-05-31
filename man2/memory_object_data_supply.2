@@ -1,0 +1,88 @@
+.TH MEMORY_OBJECT_DATA_SUPPLY 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBmemory_object_data_supply\fR \- Provide kernel with data previously requested by the kernel's Memory Management facility.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   memory_object_data_supply\fR
+                \fB(mem_object_control_port_t\fR       \fImemory_control\fR,
+                 \fBvm_offset_t\fR                             \fIoffset\fR,
+                 \fBpointer_t\fR                                 \fIdata\fR,
+                 \fBmach_msg_type_number_t\fR              \fIdata_count\fR,
+                 \fBboolean_t\fR                           \fIdeallocate\fR,
+                 \fBvm_prot_t\fR                           \fIlock_value\fR,
+                 \fBboolean_t\fR                             \fIprecious\fR,
+                 \fBmach_port_t\fR                         \fIreply_port\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fImemory_control\fR
+[in memory-cache-control send right] The memory cache control port to be used by the memory manager for cache management requests. This port is provided by the kernel in a \fBmemory_object_init\fR or \fBmemory_object_create\fR call. \fIoffset\fR [in scalar] The offset within the memory object, in bytes. \fIdata\fR [pointer to page aligned in array of bytes] The address of the data being provided to the kernel. \fIdata_count\fR [in scalar] The amount of data to be provided. The number must be an integral number of memory object pages. \fIdeallocate\fR [in scalar] If \fBTRUE\fR, the pages to be copied (starting at data) will be deallocated from the memory manager's address space as a result of being copied into the message, allowing the pages to be moved into the kernel instead of being physically copied. \fIlock_value\fR [in scalar] One or more forms of access \fInot\fR permitted for the specified data. Valid values are: \fBVM_PROT_NONE\fR Prohibits no access (that is, all forms of access are permitted). \fBVM_PROT_READ\fR Prohibits read access. \fBVM_PROT_WRITE\fR Prohibits write access. \fBVM_PROT_EXECUTE\fR Prohibits execute access. \fBVM_PROT_ALL\fR Prohibits all forms of access. \fIprecious\fR [in scalar] If \fBTRUE\fR, the pages being supplied are "precious," that is, the memory manager is not (necessarily) retaining its own copy. These pages must be returned to the manager when evicted from memory, even if not modified. \fIreply_port\fR [in reply receive (to be converted to send) right] A port to which the kernel should send a \fBmemory_object_supply_completed\fR to indicate the status of the accepted data. \fBMACH_PORT_NULL\fR is allowed. The reply message indicates which pages have been accepted.
+.TP
+\fIoffset\fR
+[in scalar] The offset within the memory object, in bytes. \fIdata\fR [pointer to page aligned in array of bytes] The address of the data being provided to the kernel. \fIdata_count\fR [in scalar] The amount of data to be provided. The number must be an integral number of memory object pages. \fIdeallocate\fR [in scalar] If \fBTRUE\fR, the pages to be copied (starting at data) will be deallocated from the memory manager's address space as a result of being copied into the message, allowing the pages to be moved into the kernel instead of being physically copied. \fIlock_value\fR [in scalar] One or more forms of access \fInot\fR permitted for the specified data. Valid values are: \fBVM_PROT_NONE\fR Prohibits no access (that is, all forms of access are permitted). \fBVM_PROT_READ\fR Prohibits read access. \fBVM_PROT_WRITE\fR Prohibits write access. \fBVM_PROT_EXECUTE\fR Prohibits execute access. \fBVM_PROT_ALL\fR Prohibits all forms of access. \fIprecious\fR [in scalar] If \fBTRUE\fR, the pages being supplied are "precious," that is, the memory manager is not (necessarily) retaining its own copy. These pages must be returned to the manager when evicted from memory, even if not modified. \fIreply_port\fR [in reply receive (to be converted to send) right] A port to which the kernel should send a \fBmemory_object_supply_completed\fR to indicate the status of the accepted data. \fBMACH_PORT_NULL\fR is allowed. The reply message indicates which pages have been accepted.
+.TP
+\fIdata\fR
+[pointer to page aligned in array of bytes] The address of the data being provided to the kernel. \fIdata_count\fR [in scalar] The amount of data to be provided. The number must be an integral number of memory object pages. \fIdeallocate\fR [in scalar] If \fBTRUE\fR, the pages to be copied (starting at data) will be deallocated from the memory manager's address space as a result of being copied into the message, allowing the pages to be moved into the kernel instead of being physically copied. \fIlock_value\fR [in scalar] One or more forms of access \fInot\fR permitted for the specified data. Valid values are: \fBVM_PROT_NONE\fR Prohibits no access (that is, all forms of access are permitted). \fBVM_PROT_READ\fR Prohibits read access. \fBVM_PROT_WRITE\fR Prohibits write access. \fBVM_PROT_EXECUTE\fR Prohibits execute access. \fBVM_PROT_ALL\fR Prohibits all forms of access. \fIprecious\fR [in scalar] If \fBTRUE\fR, the pages being supplied are "precious," that is, the memory manager is not (necessarily) retaining its own copy. These pages must be returned to the manager when evicted from memory, even if not modified. \fIreply_port\fR [in reply receive (to be converted to send) right] A port to which the kernel should send a \fBmemory_object_supply_completed\fR to indicate the status of the accepted data. \fBMACH_PORT_NULL\fR is allowed. The reply message indicates which pages have been accepted.
+.TP
+\fIdata_count\fR
+[in scalar] The amount of data to be provided. The number must be an integral number of memory object pages. \fIdeallocate\fR [in scalar] If \fBTRUE\fR, the pages to be copied (starting at data) will be deallocated from the memory manager's address space as a result of being copied into the message, allowing the pages to be moved into the kernel instead of being physically copied. \fIlock_value\fR [in scalar] One or more forms of access \fInot\fR permitted for the specified data. Valid values are: \fBVM_PROT_NONE\fR Prohibits no access (that is, all forms of access are permitted). \fBVM_PROT_READ\fR Prohibits read access. \fBVM_PROT_WRITE\fR Prohibits write access. \fBVM_PROT_EXECUTE\fR Prohibits execute access. \fBVM_PROT_ALL\fR Prohibits all forms of access. \fIprecious\fR [in scalar] If \fBTRUE\fR, the pages being supplied are "precious," that is, the memory manager is not (necessarily) retaining its own copy. These pages must be returned to the manager when evicted from memory, even if not modified. \fIreply_port\fR [in reply receive (to be converted to send) right] A port to which the kernel should send a \fBmemory_object_supply_completed\fR to indicate the status of the accepted data. \fBMACH_PORT_NULL\fR is allowed. The reply message indicates which pages have been accepted.
+.TP
+\fIdeallocate\fR
+[in scalar] If \fBTRUE\fR, the pages to be copied (starting at data) will be deallocated from the memory manager's address space as a result of being copied into the message, allowing the pages to be moved into the kernel instead of being physically copied. \fIlock_value\fR [in scalar] One or more forms of access \fInot\fR permitted for the specified data. Valid values are: \fBVM_PROT_NONE\fR Prohibits no access (that is, all forms of access are permitted). \fBVM_PROT_READ\fR Prohibits read access. \fBVM_PROT_WRITE\fR Prohibits write access. \fBVM_PROT_EXECUTE\fR Prohibits execute access. \fBVM_PROT_ALL\fR Prohibits all forms of access. \fIprecious\fR [in scalar] If \fBTRUE\fR, the pages being supplied are "precious," that is, the memory manager is not (necessarily) retaining its own copy. These pages must be returned to the manager when evicted from memory, even if not modified. \fIreply_port\fR [in reply receive (to be converted to send) right] A port to which the kernel should send a \fBmemory_object_supply_completed\fR to indicate the status of the accepted data. \fBMACH_PORT_NULL\fR is allowed. The reply message indicates which pages have been accepted.
+.TP
+\fIlock_value\fR
+[in scalar] One or more forms of access \fInot\fR permitted for the specified data. Valid values are:
+.TP
+\fBVM_PROT_NONE\fR
+Prohibits no access (that is, all forms of access are permitted). \fBVM_PROT_READ\fR Prohibits read access. \fBVM_PROT_WRITE\fR Prohibits write access. \fBVM_PROT_EXECUTE\fR Prohibits execute access. \fBVM_PROT_ALL\fR Prohibits all forms of access.
+.TP
+\fBVM_PROT_READ\fR
+Prohibits read access. \fBVM_PROT_WRITE\fR Prohibits write access. \fBVM_PROT_EXECUTE\fR Prohibits execute access. \fBVM_PROT_ALL\fR Prohibits all forms of access.
+.TP
+\fBVM_PROT_WRITE\fR
+Prohibits write access. \fBVM_PROT_EXECUTE\fR Prohibits execute access. \fBVM_PROT_ALL\fR Prohibits all forms of access.
+.TP
+\fBVM_PROT_EXECUTE\fR
+Prohibits execute access. \fBVM_PROT_ALL\fR Prohibits all forms of access.
+.TP
+\fBVM_PROT_ALL\fR
+Prohibits all forms of access.
+.TP
+\fIprecious\fR
+[in scalar] If \fBTRUE\fR, the pages being supplied are "precious," that is, the memory manager is not (necessarily) retaining its own copy. These pages must be returned to the manager when evicted from memory, even if not modified. \fIreply_port\fR [in reply receive (to be converted to send) right] A port to which the kernel should send a \fBmemory_object_supply_completed\fR to indicate the status of the accepted data. \fBMACH_PORT_NULL\fR is allowed. The reply message indicates which pages have been accepted.
+.TP
+\fIreply_port\fR
+[in reply receive (to be converted to send) right] A port to which the kernel should send a \fBmemory_object_supply_completed\fR to indicate the status of the accepted data. \fBMACH_PORT_NULL\fR is allowed. The reply message indicates which pages have been accepted.
+.SH DESCRIPTION
+.PP
+The \fBmemory_object_data_supply\fR function supplies the
+kernel with a range of 
+data for the specified memory object.  A memory manager can only provide data 
+that was requested by a \fBmemory_object_data_request\fR
+call from the kernel.
+.SH NOTES
+.PP
+The kernel accepts only integral numbers of pages.  It discards
+any partial pages 
+without notification.
+.SH CAUTIONS
+.PP
+A memory manager must be careful that it not attempt to provide data that has 
+not been explicitly requested.  In particular, a memory manager
+must ensure that 
+it does not provide writable data again before it receives back modifications 
+from the kernel.  This may require that the memory manager remember which 
+pages it has provided, or that it exercise other cache control functions (via
+\fBmemory_object_lock_request\fR) before proceeding.  The kernel prohibits the
+overwriting of live data pages and will not accept pages it has not requested.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR memory_object_data_error (2),
+.BR memory_object_data_request (2),
+.BR MO_data_unavailable (2),
+.BR memory_object_lock_request (2),
+.BR MO_supply_completed (2)

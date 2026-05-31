@@ -1,0 +1,44 @@
+.TH THREAD_GET_STATE 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBthread_get_state\fR \- Return the execution state for a thread.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   thread_get_state\fR
+                \fB(thread_act_t\fR                     \fItarget_thread\fR,
+                 \fBthread_state_flavor_t\fR                   \fIflavor\fR,
+                 \fBthread_state_t\fR                       \fIold_state\fR,
+                 \fBmach_msg_type_number_t\fR         \fIold_state_count\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItarget_thread\fR
+[in thread send right] The thread for which the execution state is to be returned. The calling thread cannot specify itself. \fIflavor\fR [in scalar] The type of execution state to be returned. Valid values correspond to supported machined architectures. \fIold_state\fR [out structure] State information for the specified thread. \fIold_state_count\fR [in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units).
+.TP
+\fIflavor\fR
+[in scalar] The type of execution state to be returned. Valid values correspond to supported machined architectures. \fIold_state\fR [out structure] State information for the specified thread. \fIold_state_count\fR [in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units).
+.TP
+\fIold_state\fR
+[out structure] State information for the specified thread. \fIold_state_count\fR [in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units).
+.TP
+\fIold_state_count\fR
+[in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units).
+.SH DESCRIPTION
+.PP
+The \fBthread_get_state\fR function returns the execution
+state (for example, the
+machine registers) for \fItarget_thread\fR\&. flavor specifies the type
+of state information 
+returned.
+
+The format of the data returned is machine specific; it is defined in 
+\\*L\\*O.
+RETURN VALUES
+
+Only generic errors apply.
+RELATED INFORMATION
+
+Functions:
+\fBtask_info\fR,
+\fBthread_info\fR,
+\fBthread_set_state\fR\&.

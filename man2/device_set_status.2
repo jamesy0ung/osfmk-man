@@ -1,0 +1,51 @@
+.TH DEVICE_SET_STATUS 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBdevice_set_status\fR \- Set device status.
+.SH SYNOPSIS
+.nf
+
+\fB#include< device/device.h>\fR
+
+\fBkern_return_t   device_set_status\fR
+                \fB(mach_port_t\fR                             \fIdevice\fR,
+                 \fBdev_flavor_t\fR                            \fIflavor\fR,
+                 \fBdev_status_t\fR                            \fIstatus\fR,
+                 \fBmach_msg_type_number_t\fR            \fIstatus_count\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIdevice\fR
+[in device send right] A device port to the device to be manipulated. \fIflavor\fR [in scalar] The type of status information to set. \fIstatus\fR [pointer to in array of natural-sized units] The status information to set. \fIstatus_count\fR [in scalar] The size of the status information (in natural-sized units).
+.TP
+\fIflavor\fR
+[in scalar] The type of status information to set. \fIstatus\fR [pointer to in array of natural-sized units] The status information to set. \fIstatus_count\fR [in scalar] The size of the status information (in natural-sized units).
+.TP
+\fIstatus\fR
+[pointer to in array of natural-sized units] The status information to set. \fIstatus_count\fR [in scalar] The size of the status information (in natural-sized units).
+.TP
+\fIstatus_count\fR
+[in scalar] The size of the status information (in natural-sized units).
+.SH DESCRIPTION
+.PP
+The \fBdevice_set_status\fR function sets device status.
+The possible values of \fIflavor\fR 
+as well as the corresponding meanings are device dependent.
+.SH RETURN VALUES
+.TP
+\fBD_DEVICE_DOWN\fR
+Device has been shut down \fBD_IO_ERROR\fR Hardware I/O error \fBD_NO_SUCH_DEVICE\fR No device with that name, or the device is not operational. \fBD_OUT_OF_BAND\fR Out-of-band condition occurred on device (such as typing \fB&ltCtrl&gt-C\fR). \fBD_READ_ONLY\fR Data cannot be written to this device.
+.TP
+\fBD_IO_ERROR\fR
+Hardware I/O error \fBD_NO_SUCH_DEVICE\fR No device with that name, or the device is not operational. \fBD_OUT_OF_BAND\fR Out-of-band condition occurred on device (such as typing \fB&ltCtrl&gt-C\fR). \fBD_READ_ONLY\fR Data cannot be written to this device.
+.TP
+\fBD_NO_SUCH_DEVICE\fR
+No device with that name, or the device is not operational. \fBD_OUT_OF_BAND\fR Out-of-band condition occurred on device (such as typing \fB&ltCtrl&gt-C\fR). \fBD_READ_ONLY\fR Data cannot be written to this device.
+.TP
+\fBD_OUT_OF_BAND\fR
+Out-of-band condition occurred on device (such as typing \fB&ltCtrl&gt-C\fR). \fBD_READ_ONLY\fR Data cannot be written to this device.
+.TP
+\fBD_READ_ONLY\fR
+Data cannot be written to this device.
+.SH SEE ALSO
+Functions:
+.BR device_get_status (2)

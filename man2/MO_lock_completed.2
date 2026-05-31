@@ -1,0 +1,73 @@
+.TH MEMORY_OBJECT_LOCK_COMPLETED 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBmemory_object_lock_completed\fR
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   memory_object_lock_completed\fR
+                \fB(memory_object_t\fR                     \fIreply_port\fR,
+                 \fBmemory_object_control_t\fR         \fImemory_control\fR,
+                 \fBvm_offset_t\fR                             \fIoffset\fR,
+                 \fBvm_size_t\fR                               \fIlength\fR\fB);\fR
+
+
+\fBkern_return_t   seqnos_memory_object_lock_completed\fR
+                \fB(memory_object_t\fR                     \fIreply_port\fR,
+                 \fBmach_port_seqno_t\fR                        \fIseqno\fR,
+                 \fBmemory_object_control_t\fR         \fImemory_control\fR,
+                 \fBvm_offset_t\fR                             \fIoffset\fR,
+                 \fBvm_size_t\fR                               \fIlength\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIreply_port\fR
+[in reply (receive) right] The port supplied in the corresponding \fBmemory_object_lock_request\fR call. \fIseqno\fR [in scalar] The sequence number of this message relative to the port named in the \fBmemory_object_lock_completed\fR message. \fImemory_control\fR [in memory-cache-control send right] The memory cache control port to be used for a response by the memory manager. If the memory object has been supplied to more than one kernel, this parameter identifies the kernel that is making the call. \fIoffset\fR [in scalar] The offset within the memory object. \fIlength\fR [in scalar] The number of bytes to which the call refers, starting at \fIoffset\fR\&. The number converts to an integral number of memory object pages.
+.TP
+\fIseqno\fR
+[in scalar] The sequence number of this message relative to the port named in the \fBmemory_object_lock_completed\fR message. \fImemory_control\fR [in memory-cache-control send right] The memory cache control port to be used for a response by the memory manager. If the memory object has been supplied to more than one kernel, this parameter identifies the kernel that is making the call. \fIoffset\fR [in scalar] The offset within the memory object. \fIlength\fR [in scalar] The number of bytes to which the call refers, starting at \fIoffset\fR\&. The number converts to an integral number of memory object pages.
+.TP
+\fImemory_control\fR
+[in memory-cache-control send right] The memory cache control port to be used for a response by the memory manager. If the memory object has been supplied to more than one kernel, this parameter identifies the kernel that is making the call. \fIoffset\fR [in scalar] The offset within the memory object. \fIlength\fR [in scalar] The number of bytes to which the call refers, starting at \fIoffset\fR\&. The number converts to an integral number of memory object pages.
+.TP
+\fIoffset\fR
+[in scalar] The offset within the memory object. \fIlength\fR [in scalar] The number of bytes to which the call refers, starting at \fIoffset\fR\&. The number converts to an integral number of memory object pages.
+.TP
+\fIlength\fR
+[in scalar] The number of bytes to which the call refers, starting at \fIoffset\fR\&. The number converts to an integral number of memory object pages.
+.SH DESCRIPTION
+.PP
+A \fBmemory_object_lock_completed\fR function is called as
+the result of a kernel 
+message confirming the kernel's action in response to a
+\fBmemory_object_lock_request\fR call from the memory manager.  
+The memory manager can use the \fBmemory_object_lock_request\fR call to:
+.IP \(bu 2
+Alter access restrictions specified in the \fBmemory_object_data_supply\fR
+call or a previous \fBmemory_object_lock_request\fR call.
+
+
+Write back modifications made in memory.
+
+
+Invalidate its cached data.
+.PP
+When the kernel completes the requested actions, it calls
+\fBmemory_object_lock_completed\fR (asynchronously) using
+the port explicitly provided in the 
+\fBmemory_object_lock_request\fR call.  Because the memory manager cannot 
+know which pages have been modified, or even which pages remain in the 
+cache, it cannot know how many pages will be written back in response to a 
+\fBmemory_object_lock_request\fR call.  Receiving the
+\fBmemory_object_lock_completed\fR call is the only sure
+means of detecting completion.  The completion call 
+includes the offset and length values from the consistency request
+to distinguish 
+it from other consistency requests.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR memory_object_lock_request (2),
+.BR memory_object_server (2),
+.BR SMO_server (2)

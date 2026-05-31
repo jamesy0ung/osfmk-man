@@ -1,0 +1,45 @@
+.TH MEMORY_OBJECT_GET_ATTRIBUTES 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBmemory_object_get_attributes\fR \- Return current attributes for a memory object.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   memory_object_get_attributes\fR
+                \fB(memory_object_control_t\fR         \fImemory_control\fR,
+                 \fBmemory_object_flavor_t\fR                  \fIflavor\fR,
+                 \fBmemory_object_info_t\fR                \fIattributes\fR,
+                 \fBmach_msg_type_number_t\fR        \fIattributes_count\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fImemory_control\fR
+[in memory-cache-control send right] The memory cache control port to be used by the memory manager for cache management requests. This port is provided by the kernel in a \fBmemory_object_notify\fR call. \fIflavor\fR [in scalar] The type of information to be returned. Valid values are: \fBMEMORY_OBJECT_PERFORMANCE_INFO\fR Performance related attributes such as the cache indicator and the cluster size. \fIattributes\fR should specify a structure of type \fBmemory_object_perf_info\fR\&. \fBMEMORY_OBJECT_BEHAVIOR_INFO\fR Behavior related attributes such as the copy strategy and sync invalidate flag. \fIattributes\fR should specify a structure of type \fBmemory_object_behavior_info\fR\&. \fBMEMORY_OBJECT_ATTRIBUTES_INFO\fR Behavior and performance related attributes such as the copy strategy, cache indicator, and cluster size. \fIattributes\fR should specify a structure of type \fBmemory_object_attr_info\fR\&. \fIattributes\fR [out structure] Current attributes. \fIattributes_count\fR [in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units).
+.TP
+\fIflavor\fR
+[in scalar] The type of information to be returned. Valid values are:
+.TP
+\fBMEMORY_OBJECT_PERFORMANCE_INFO\fR
+Performance related attributes such as the cache indicator and the cluster size. \fIattributes\fR should specify a structure of type \fBmemory_object_perf_info\fR\&. \fBMEMORY_OBJECT_BEHAVIOR_INFO\fR Behavior related attributes such as the copy strategy and sync invalidate flag. \fIattributes\fR should specify a structure of type \fBmemory_object_behavior_info\fR\&. \fBMEMORY_OBJECT_ATTRIBUTES_INFO\fR Behavior and performance related attributes such as the copy strategy, cache indicator, and cluster size. \fIattributes\fR should specify a structure of type \fBmemory_object_attr_info\fR\&.
+.TP
+\fBMEMORY_OBJECT_BEHAVIOR_INFO\fR
+Behavior related attributes such as the copy strategy and sync invalidate flag. \fIattributes\fR should specify a structure of type \fBmemory_object_behavior_info\fR\&. \fBMEMORY_OBJECT_ATTRIBUTES_INFO\fR Behavior and performance related attributes such as the copy strategy, cache indicator, and cluster size. \fIattributes\fR should specify a structure of type \fBmemory_object_attr_info\fR\&.
+.TP
+\fBMEMORY_OBJECT_ATTRIBUTES_INFO\fR
+Behavior and performance related attributes such as the copy strategy, cache indicator, and cluster size. \fIattributes\fR should specify a structure of type \fBmemory_object_attr_info\fR\&.
+.TP
+\fIattributes\fR
+[out structure] Current attributes. \fIattributes_count\fR [in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units).
+.TP
+\fIattributes_count\fR
+[in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units).
+.SH DESCRIPTION
+.PP
+The \fBmemory_object_get_attributes\fR function retrieves
+the current attributes for 
+the specified memory object.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR MO_change_attributes (2)

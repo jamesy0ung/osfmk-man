@@ -1,0 +1,45 @@
+.TH THREAD_SET_SPECIAL_PORT 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBthread_set_special_port\fR \- Set caller-specified special port belonging to the target thread.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   thread_set_special_port\fR
+                \fB(thread_act_t\fR                            \fIthread\fR,
+                 \fBint\fR                                 \fIwhich_port\fR,
+                 \fBmach_port_t\fR                       \fIspecial_port\fR\fB);\fR
+.fi
+.SS "Macro form"
+.nf
+
+\fBkern_return_t   thread_set_kernel_port\fR
+                \fB(thread_act_t\fR                            \fIthread\fR,
+                 \fBmach_port_t\fR                       \fIspecial_port\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIthread\fR
+[in thread send right] The thread for which to set the port. \fIwhich_port\fR [in scalar] The special port to be set. Valid values are: \fBTHREAD_KERNEL_PORT\fR [thread-self port] The thread's kernel port. Used by the kernel to receive messages from the thread. This is the movable port for the thread and different from \fBmach_thread_self\fR(immovable). \fIspecial_port\fR [in thread-special send right] The value for the port.
+.TP
+\fIwhich_port\fR
+[in scalar] The special port to be set. Valid values are:
+.TP
+\fBTHREAD_KERNEL_PORT\fR
+[thread-self port] The thread's kernel port. Used by the kernel to receive messages from the thread. This is the movable port for the thread and different from \fBmach_thread_self\fR(immovable).
+.TP
+\fIspecial_port\fR
+[in thread-special send right] The value for the port.
+.SH DESCRIPTION
+.PP
+The \fBthread_set_special_port\fR function sets a special
+port belonging to \fIthread\fR\&.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR mach_thread_self (2),
+.BR task_get_special_port (2),
+.BR task_set_special_port (2),
+.BR thread_create (2),
+.BR thread_get_special_port (2)

@@ -1,0 +1,45 @@
+.TH PROCESSOR_INFO 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBprocessor_info\fR \- Return information about a processor.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t	processor_info\fR
+		\fB(processor_t\fR	\fIprocessor\fR,
+		\fBprocessor_flavor_t\fR	\fIflavor\fR,
+		\fBhost_t\fR	\fIhost\fR,
+		\fBprocessor_info_t\fR	\fIprocessor_info\fR,
+		\fBmach_msg_type_number_t\fR	\fIprocessor_info_count\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIprocessor\fR
+[in processor send right] A processor port for which information is desired. \fIflavor\fR [in scalar] The type of information requested. \fBPROCESSOR_BASIC_INFO\fR Basic information, slot number, running status, etc. The returned structure is \fBprocessor_basic_info\fR\&. \fIhost\fR [out host-name send right] The host on which the processor resides. This is the host name port. \fIprocessor_info\fR [out structure] Information about the processor. \fIprocessor_info_count\fR [in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units).
+.TP
+\fIflavor\fR
+[in scalar] The type of information requested. \fBPROCESSOR_BASIC_INFO\fR Basic information, slot number, running status, etc. The returned structure is \fBprocessor_basic_info\fR\&. \fIhost\fR [out host-name send right] The host on which the processor resides. This is the host name port. \fIprocessor_info\fR [out structure] Information about the processor. \fIprocessor_info_count\fR [in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units).
+.TP
+\fBPROCESSOR_BASIC_INFO\fR
+Basic information, slot number, running status, etc. The returned structure is \fBprocessor_basic_info\fR\&.
+.TP
+\fIhost\fR
+[out host-name send right] The host on which the processor resides. This is the host name port. \fIprocessor_info\fR [out structure] Information about the processor. \fIprocessor_info_count\fR [in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units).
+.TP
+\fIprocessor_info\fR
+[out structure] Information about the processor. \fIprocessor_info_count\fR [in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units).
+.TP
+\fIprocessor_info_count\fR
+[in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units).
+.SH DESCRIPTION
+.PP
+The \fBprocessor_info\fR function returns selected information
+for a processor, as specified by \fIflavor\fR\&.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR processor_start (2),
+.BR processor_exit (2),
+.BR processor_control (2),
+.BR host_processors (2)

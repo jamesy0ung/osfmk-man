@@ -1,0 +1,54 @@
+.TH MEMORY_OBJECT_TERMINATE 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBmemory_object_terminate\fR
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   memory_object_terminate\fR
+                \fB(memory_object_t\fR                  \fImemory_object\fR,
+                 \fBmemory_object_control_t\fR         \fImemory_control\fR\fB);\fR
+
+
+
+\fBkern_return_t   seqnos_memory_object_terminate\fR
+                \fB(memory_object_t\fR                  \fImemory_object\fR,
+                 \fBmach_port_seqno_t\fR                        \fIseqno\fR,
+                 \fBmemory_object_control_t\fR         \fImemory_control\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fImemory_object\fR
+[in abstract-memory-object (receive) right] The abstract memory object port that represents the memory object data. \fIseqno\fR [in scalar] The sequence number of this message relative to the abstract memory object port. \fImemory_control\fR [in memory-cache-control receive right] The memory cache control port to be used for a response by the memory manager. If the memory object has been supplied to more than one kernel, this parameter identifies the kernel that is making the call.
+.TP
+\fIseqno\fR
+[in scalar] The sequence number of this message relative to the abstract memory object port. \fImemory_control\fR [in memory-cache-control receive right] The memory cache control port to be used for a response by the memory manager. If the memory object has been supplied to more than one kernel, this parameter identifies the kernel that is making the call.
+.TP
+\fImemory_control\fR
+[in memory-cache-control receive right] The memory cache control port to be used for a response by the memory manager. If the memory object has been supplied to more than one kernel, this parameter identifies the kernel that is making the call.
+.SH DESCRIPTION
+.PP
+A \fBmemory_object_terminate\fR function is called as the
+result of a kernel
+message notifying a memory manager that no mappings of the specified memory
+object remain.  The kernel makes this call to allow the memory
+manager to clean 
+up data structures associated with the deallocated mappings.
+The call provides 
+receive rights to the memory cache control port so that the memory manager 
+can retrieve any messages it sent into this port before knowing the memory
+object was being terminated and then destroy the port.  The kernel also
+relinquishes its rights for all memory object ports.
+
+The kernel terminates a memory object only after all address space mappings of 
+the object have been deallocated, or upon explicit request by the memory
+manager.
+RETURN VALUES
+
+Only generic errors apply.
+RELATED INFORMATION
+
+Functions:
+\fBmemory_object_destroy\fR,
+\fBmach_port_deallocate\fR,
+\fBmemory_object_server\fR,
+\fBseqnos_memory_object_server\fR\&.

@@ -1,0 +1,58 @@
+.TH POLICY_TIMESHARE_INFO 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBpolicy_timeshare_info\fR
+.SH SYNOPSIS
+.nf
+
+\fBstruct policy_timeshare_limit\fR
+\fB{\fR
+       \fBint\fR            \fImax_priority\fR\fB;\fR
+\fB};\fR
+
+\fBstruct policy_timeshare_base\fR
+\fB{\fR
+       \fBint\fR           \fIbase_priority\fR\fB;\fR
+\fB};\fR
+
+\fBstruct policy_timeshare_info\fR
+\fB{\fR
+       \fBint\fR            \fImax_priority\fR\fB;\fR
+       \fBint\fR           \fIbase_priority\fR\fB;\fR
+       \fBint\fR            \fIcur_priority\fR\fB;\fR
+       \fBboolean_t\fR         \fIdepressed\fR\fB;\fR
+       \fBint\fR        \fIdepress_priority\fR\fB;\fR
+\fB};\fR
+.fi
+.SH FIELDS
+.TP
+\fImax_priority\fR
+Maximum scheduling priority. \fIbase_priority\fR Base scheduling priority. \fIcur_priority\fR Current scheduling priority. \fIdepressed\fR True if scheduling priority is depressed. \fIdepress_priority\fR Scheduling priority from which depressed.
+.TP
+\fIbase_priority\fR
+Base scheduling priority. \fIcur_priority\fR Current scheduling priority. \fIdepressed\fR True if scheduling priority is depressed. \fIdepress_priority\fR Scheduling priority from which depressed.
+.TP
+\fIcur_priority\fR
+Current scheduling priority. \fIdepressed\fR True if scheduling priority is depressed. \fIdepress_priority\fR Scheduling priority from which depressed.
+.TP
+\fIdepressed\fR
+True if scheduling priority is depressed. \fIdepress_priority\fR Scheduling priority from which depressed.
+.TP
+\fIdepress_priority\fR
+Scheduling priority from which depressed.
+.SH DESCRIPTION
+.PP
+The \fBpolicy_timeshare_info\fR structure defines the timeshare
+scheduling policy
+information.
+Timeshare threads have three priorities associated with them by the system:
+.SH SEE ALSO
+Functions:
+.BR thread_info (2),
+.BR task_info (2),
+.BR processor_set_info (2),
+.BR P_set_policy_control (2),
+.BR P_set_policy_disable (2),
+.BR P_set_policy_enable (2),
+.BR task_policy (2),
+.BR thread_policy (2),
+.BR thread_set_policy (2)

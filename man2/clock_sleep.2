@@ -1,0 +1,59 @@
+.TH CLOCK_SLEEP 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBclock_sleep\fR
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   clock_sleep\fR
+                \fB(mach_port_t\fR                         \fIclock_name\fR,
+                 \fBsleep_type_t\fR                        \fIsleep_type\fR,
+                 \fBtvalspec_t\fR                          \fIsleep_time\fR,
+                 \fBclock_name\fR                           \fIwake_time\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIclock_name\fR
+[in clock-name send right] The name (or control) port for the clock. \fIsleep_type\fR [in scalar] How to interpret the sleep_time value: \fBTIME_RELATIVE\fR Interpret the sleep time as relative to the current time. \fBTIME_ABSOLUTE\fR Interpret the sleep time as an absolute time. \fIsleep_time\fR [in structure] The time when the sleep is to terminate. \fIwake_time\fR [out structure] The actual (absolute) time at which the sleep terminated.
+.TP
+\fIsleep_type\fR
+[in scalar] How to interpret the sleep_time value:
+.TP
+\fBTIME_RELATIVE\fR
+Interpret the sleep time as relative to the current time. \fBTIME_ABSOLUTE\fR Interpret the sleep time as an absolute time.
+.TP
+\fBTIME_ABSOLUTE\fR
+Interpret the sleep time as an absolute time.
+.TP
+\fIsleep_time\fR
+[in structure] The time when the sleep is to terminate. \fIwake_time\fR [out structure] The actual (absolute) time at which the sleep terminated.
+.TP
+\fIwake_time\fR
+[out structure] The actual (absolute) time at which the sleep terminated.
+.SH DESCRIPTION
+.PP
+The \fBclock_sleep\fR system trap delays the invoking
+thread until a specified time.  This sleep may be aborted by
+\fBthread_abort\fR\&.  Not all clocks provide this service
+but the REALTIME clock must.
+
+If the specified time is in the past, the call returns immediately
+with the wake time being the current time.  If the clock's time is
+changed (\fBclock_set_time\fR), the sleep will be
+interrupted.  The thread will waken at the service time nearest the
+specified sleep time as governed by the current clock alarm
+resolution.
+RETURN VALUES
+.TP
+\fBKERN_FAILURE\fR
+The clock does not support a sleep service. \fBKERN_ABORTED\fR The sleep was interrupted by thread_abort or terminated via use of clock_set_time.
+.TP
+\fBKERN_ABORTED\fR
+The sleep was interrupted by thread_abort or terminated via use of clock_set_time.
+.SH SEE ALSO
+Functions:
+.BR host_get_clock_service (2),
+.BR clock_get_attributes (2),
+.BR clock_get_time (2),
+.BR clock_alarm (2),
+.BR clock_set_time (2),
+.BR thread_abort (2)

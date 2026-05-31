@@ -1,0 +1,37 @@
+.TH CLOCK_MAP_TIME 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBclock_map_time\fR \- Return a memory object that maps a clock.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   clock_map_time\fR
+                \fB(clock_t\fR                             \fIclock_name\fR,
+                 \fBmemory_object_t\fR                   \fIclock_memory\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIclock_name\fR
+[in clock-name send right] The name (or control) port for the clock. \fIclock_memory\fR [out memory-object-representative send right] Mapped clock time memory object representative.
+.TP
+\fIclock_memory\fR
+[out memory-object-representative send right] Mapped clock time memory object representative.
+.SH DESCRIPTION
+.PP
+The \fBclock_map_time\fR function returns a memory object representative port
+representing read access to a memory object that contains (at offset zero) a 
+mapped version of the clock time (structure \fBmapped_tvalspec\fR).  
+The returned right is suitable as an argument for \fBvm_map\fR\&.
+.SH NOTES
+.PP
+Not all clocks provide this service, but the REALTIME clock must.
+.SH RETURN VALUES
+.TP
+\fBKERN_FAILURE\fR
+The specified clock does not provide this service.
+.SH SEE ALSO
+Functions:
+.BR host_get_clock_service (2),
+.BR clock_get_attributes (2),
+.BR clock_get_time (2),
+.BR clock_sleep (2),
+.BR clock_alarm (2)

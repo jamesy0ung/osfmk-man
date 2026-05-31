@@ -1,0 +1,53 @@
+.TH THREAD_SET_POLICY 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBthread_set_policy\fR \- Set target thread's scheduling policy state. (Protected Interface.)
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   thread_set_policy\fR
+                \fB(thread_act_t\fR                            \fIthread\fR,
+                 \fBprocessor_set_t\fR                  \fIprocessor_set\fR,
+                 \fBpolicy_t\fR                                \fIpolicy\fR,
+                 \fBpolicy_base_t\fR                             \fIbase\fR,
+                 \fBmach_msg_type_number_t\fR              \fIbase_count\fR,
+                 \fBpolicy_limit_t\fR                           \fIlimit\fR,
+                 \fBmach_msg_type_number_\fR              \fIlimit_count\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIthread\fR
+[in thread send right] The thread scheduling policy is to be set. \fIprocessor_set\fR [in processor-set-control send right] The control port for the processor set to which the thread is currently assigned. \fIpolicy\fR [in scalar] Policy to be set. The values currently defined are \fBPOLICY_TIMESHARE\fR, \fBPOLICY_RR\fR (round robin) and \fBPOLICY_FIFO\fR (firstin, first-out). \fIbase\fR [pointer to in structure] Base policy specific data, \fBpolicy_fifo_base\fR, \fBpolicy_rr_base\fR or \fBpolicy_timeshare_base\fR\&. \fIbase_count\fR [in scalar] The size of the buffer (in natural-sized units). \fIlimit\fR [pointer to in structure] Policy specific limits, \fBpolicy_fifo_limit\fR, \fBpolicy_rr_limit\fR or \fBpolicy_timeshare_limit\fR\&. \fIlimit_count\fR [in scalar] The size of the buffer (in natural-sized units).
+.TP
+\fIprocessor_set\fR
+[in processor-set-control send right] The control port for the processor set to which the thread is currently assigned. \fIpolicy\fR [in scalar] Policy to be set. The values currently defined are \fBPOLICY_TIMESHARE\fR, \fBPOLICY_RR\fR (round robin) and \fBPOLICY_FIFO\fR (firstin, first-out). \fIbase\fR [pointer to in structure] Base policy specific data, \fBpolicy_fifo_base\fR, \fBpolicy_rr_base\fR or \fBpolicy_timeshare_base\fR\&. \fIbase_count\fR [in scalar] The size of the buffer (in natural-sized units). \fIlimit\fR [pointer to in structure] Policy specific limits, \fBpolicy_fifo_limit\fR, \fBpolicy_rr_limit\fR or \fBpolicy_timeshare_limit\fR\&. \fIlimit_count\fR [in scalar] The size of the buffer (in natural-sized units).
+.TP
+\fIpolicy\fR
+[in scalar] Policy to be set. The values currently defined are \fBPOLICY_TIMESHARE\fR, \fBPOLICY_RR\fR (round robin) and \fBPOLICY_FIFO\fR (firstin, first-out). \fIbase\fR [pointer to in structure] Base policy specific data, \fBpolicy_fifo_base\fR, \fBpolicy_rr_base\fR or \fBpolicy_timeshare_base\fR\&. \fIbase_count\fR [in scalar] The size of the buffer (in natural-sized units). \fIlimit\fR [pointer to in structure] Policy specific limits, \fBpolicy_fifo_limit\fR, \fBpolicy_rr_limit\fR or \fBpolicy_timeshare_limit\fR\&. \fIlimit_count\fR [in scalar] The size of the buffer (in natural-sized units).
+.TP
+\fIbase\fR
+[pointer to in structure] Base policy specific data, \fBpolicy_fifo_base\fR, \fBpolicy_rr_base\fR or \fBpolicy_timeshare_base\fR\&. \fIbase_count\fR [in scalar] The size of the buffer (in natural-sized units). \fIlimit\fR [pointer to in structure] Policy specific limits, \fBpolicy_fifo_limit\fR, \fBpolicy_rr_limit\fR or \fBpolicy_timeshare_limit\fR\&. \fIlimit_count\fR [in scalar] The size of the buffer (in natural-sized units).
+.TP
+\fIbase_count\fR
+[in scalar] The size of the buffer (in natural-sized units). \fIlimit\fR [pointer to in structure] Policy specific limits, \fBpolicy_fifo_limit\fR, \fBpolicy_rr_limit\fR or \fBpolicy_timeshare_limit\fR\&. \fIlimit_count\fR [in scalar] The size of the buffer (in natural-sized units).
+.TP
+\fIlimit\fR
+[pointer to in structure] Policy specific limits, \fBpolicy_fifo_limit\fR, \fBpolicy_rr_limit\fR or \fBpolicy_timeshare_limit\fR\&. \fIlimit_count\fR [in scalar] The size of the buffer (in natural-sized units).
+.TP
+\fIlimit_count\fR
+[in scalar] The size of the buffer (in natural-sized units).
+.SH DESCRIPTION
+.PP
+The \fBthread_set_policy\fR function sets the scheduling
+attributes, both base and limit, for \fIthread\fR\&. 
+\fIpolicy\fR may be any policy implemented by the processor set 
+whether or not it is enabled.
+.SH RETURN VALUES
+.TP
+\fBKERN_INVALID_PROCESSOR_SET\fR
+\fIprocessor_set\fR is not the thread's processor set control port.
+.SH SEE ALSO
+Functions:
+.BR P_set_policy_control (2),
+.BR thread_policy (2),
+.BR task_policy (2),
+.BR task_set_policy (2)

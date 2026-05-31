@@ -1,0 +1,56 @@
+.TH VM_DEALLOCATE 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBvm_deallocate\fR \- Deallocate a region of virtual memory.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   vm_deallocate\fR
+                \fB(vm_task_t\fR                          \fItarget_task\fR,
+                 \fBvm_address_t\fR                           \fIaddress\fR,
+                 \fBvm_size_t\fR                                 \fIsize\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItarget_task\fR
+[in task send right] The port for the task in whose address space the region is to be deallocated. \fIaddress\fR [in scalar] The starting address for the region. \fIsize\fR [in scalar] The number of bytes to deallocate.
+.TP
+\fIaddress\fR
+[in scalar] The starting address for the region. \fIsize\fR [in scalar] The number of bytes to deallocate.
+.TP
+\fIsize\fR
+[in scalar] The number of bytes to deallocate.
+.SH DESCRIPTION
+.PP
+The \fBvm_deallocate\fR function deallocates a region of
+virtual memory in the
+specified task's address space.
+The region starts at the beginning of the virtual page containing
+\fIaddress\fR and ends 
+at the end of the virtual page containing \fIaddress\fR
++ \fIsize\fR - 1.  Because of this 
+rounding to virtual page boundaries, the amount of memory deallocated may be 
+greater than \fIsize\fR\&.  Use \fBhost_page_size\fR 
+to find the current virtual page size.
+
+\fBvm_deallocate\fR affects only \fItarget_task\fR\&.  Other tasks
+that have access to the deallocated memory can continue to reference it.
+NOTES
+
+\fBvm_deallocate\fR can be used to deallocate memory passed
+as out-of-line data in a 
+message.
+
+This interface is machine word length specific because of the virtual address
+parameter.
+RETURN VALUES
+
+
+ \fBKERN_INVALID_ADDRESS\fR
+
+The address is illegal or specifies a non-allocated region.
+.SH SEE ALSO
+Functions:
+.BR mach_msg (2),
+.BR vm_allocate (2),
+.BR vm_map (2),
+.BR host_page_size (2)

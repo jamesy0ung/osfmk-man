@@ -1,0 +1,37 @@
+.TH TVALSPEC 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBtvalspec\fR
+.SH SYNOPSIS
+.nf
+
+\fBstruct tvalspec\fR
+\fB{\fR
+       \fBunsigned int\fR       \fItv_sec\fR\fB;\fR
+       \fBclock_res_t\fR       \fItv_nsec\fR\fB;\fR
+\fB};\fR
+
+\fBtypedef struct tvalspec tvalspec_t;\fR
+.fi
+.SH FIELDS
+.TP
+\fItv_sec\fR
+Seconds. \fItv_nsec\fR Nanoseconds.
+.TP
+\fItv_nsec\fR
+Nanoseconds.
+.SH DESCRIPTION
+.PP
+The \fBtvalspec\fR structure defines the format of the time
+structure supplied to or
+returned from the kernel.  This definition conforms to the Posix
+1003.4 \fItimespec\fR 
+definition where the \fItv_nsec\fR structure member is valid
+if (0 =< \fItv_nsec\fR < 109) and 
+the time period described is ((\fItv_sec\fR * 109) + \fItv_nsec\fR) nanoseconds.
+.SH SEE ALSO
+Functions:
+.BR clock_get_time (2),
+.BR clock_set_time (2),
+.BR clock_sleep (2),
+.BR clock_alarm (2),
+.BR clock_alarm_reply (2)

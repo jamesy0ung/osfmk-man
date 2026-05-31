@@ -1,0 +1,35 @@
+.TH TASK_THREADS 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBtask_threads\fR \- Return the target task's list of threads.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   task_threads\fR
+                \fB(task_t\fR                                    \fItask\fR,
+                 \fBthread_act_port_array_t\fR            \fIthread_list\fR,
+                 \fBmach_msg_type_number_t*\fR           \fIthread_count\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItask\fR
+[in task send right] The port for the task for which the thread list is to be returned. \fIthread_list\fR [out pointer to dynamic array of thread send rights] The returned list of threads within \fItask\fR, in no particular order. \fIthread_count\fR [out scalar] The returned count of threads in \fIthread_list\fR\&.
+.TP
+\fIthread_list\fR
+[out pointer to dynamic array of thread send rights] The returned list of threads within \fItask\fR, in no particular order. \fIthread_count\fR [out scalar] The returned count of threads in \fIthread_list\fR\&.
+.TP
+\fIthread_count\fR
+[out scalar] The returned count of threads in \fIthread_list\fR\&.
+.SH DESCRIPTION
+.PP
+The \fBtask_threads\fR function returns a list of the threads
+within \fItask\fR\&.  The calling 
+task or thread also receives a send right to the kernel port
+for each listed thread.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR thread_create (2),
+.BR thread_terminate (2),
+.BR thread_suspend (2)

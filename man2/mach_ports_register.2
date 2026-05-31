@@ -1,0 +1,101 @@
+.TH MACH_PORTS_REGISTER 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBmach_ports_register\fR \- Register an array of well-known ports on behalf of the target task.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   mach_ports_register\fR
+                \fB(task_t\fR                             \fItarget_task\fR,
+                 \fBmach_port_array_t\fR                \fIinit_port_set\fR,
+                 \fBtarget_task\fR              \fIinit_port_array_count\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItarget_task\fR
+[in task send right] The task for which the ports are to be registered. \fIinit_port_set\fR [in pointer to array of registered send rights] The array of ports to register. \fIinit_port_array_count\fR [in scalar] The number of ports in the array. Note that while this is a variable, the kernel accepts only a limited number of ports. The maximum number of ports is defined by the global constant \fBMACH_PORTS_SLOTS_USED\fR\&.
+.TP
+\fIinit_port_set\fR
+[in pointer to array of registered send rights] The array of ports to register. \fIinit_port_array_count\fR [in scalar] The number of ports in the array. Note that while this is a variable, the kernel accepts only a limited number of ports. The maximum number of ports is defined by the global constant \fBMACH_PORTS_SLOTS_USED\fR\&.
+.TP
+\fIinit_port_array_count\fR
+[in scalar] The number of ports in the array. Note that while this is a variable, the kernel accepts only a limited number of ports. The maximum number of ports is defined by the global constant \fBMACH_PORTS_SLOTS_USED\fR\&.
+.SH DESCRIPTION
+.PP
+The \fBmach_ports_register\fR function registers an array
+of well-known system 
+ports for the specified task.  The task holds only send rights
+for the registered 
+ports.  The valid well-known system ports are:
+.IP \(bu 2
+The port for the Name Server
+
+The port for the Environment Manager
+
+The port for the Service server
+.PP
+Each port must be placed in a specific slot in the array.  The slot numbers are
+defined (in \fBmach.h\fR) by the global constants \fBNAME_SERVER_SLOT\fR,
+\fBENVIRONMENT_SLOT\fR, and \fBSERVICE_SLOT\fR\&.
+
+A task can retrieve the currently registered ports by using the
+\fBmach_ports_lookup\fR function.
+NOTES
+
+When a new task is created (with \fBtask_create\fR), 
+the child task can inherit the
+parent's registered ports.  Note that child tasks do not automatically
+acquire rights 
+to these ports.  They must use \fBmach_ports_lookup\fR to
+get them.  It is intended 
+that port registration be used only for task initialization, and then only by
+run-time support modules.
+
+A parent task has three choices when passing registered ports to child tasks:
+
+
+The parent task can do nothing.  In this case, all child tasks
+inherit access to 
+the same ports that the parent has.
+
+The parent task can use \fBmach_ports_register\fR to modify
+its set of registered 
+ports before creating child tasks.  In this case, the child tasks get access 
+to the 
+modified set of ports.  After creating its child tasks. the parent can use 
+\fBmach_ports_register\fR again to reset its registered ports.
+
+The parent task can first create a specific child task and then use
+\fBmach_ports_register\fR to modify the child's inherited
+set of ports, before starting 
+the child's thread(s).  The parent must specify the child's task port, rather 
+than its own, on the call to \fBmach_ports_register\fR\&. 
+
+
+Tasks other than the Name Server and the Environment Manager 
+should not need access to the Service port.  The Name Server port is 
+the same for all tasks on a given machine.  The Environment port
+is the only port 
+likely to have different values for different tasks.
+
+Registered ports are restricted to those ports that are used by the run-time
+system to initialize a task.  A parent task can pass other ports
+to its child tasks 
+through:
+
+
+An initial message (see \fBmach_msg\fR).
+
+The Name Server, for public ports.
+
+The Environment Manager, for private ports.
+
+The task bootstrap port (see \fBtask_get_special_port\fR).
+
+RETURN VALUES
+
+Only generic errors apply.
+RELATED INFORMATION
+
+Functions:
+\fBmach_msg\fR,
+\fBmach_ports_lookup\fR\&.

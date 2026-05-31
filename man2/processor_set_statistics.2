@@ -1,0 +1,38 @@
+.TH PROCESSOR_SET_STATISTICS 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBprocessor_set_statistics\fR \- Return scheduling statistics for a processor set.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t	processor_set_statistics\fR
+		\fB(processor_set_t\fR	\fIprocessor_set_control\fR,
+		\fBprocessor_set_flavor_t\fR	\fIflavor\fR,
+		\fBprocessor_set_info_t\fR	\fIprocessor_set_info\fR,
+		\fBmach_msg_type_number_t\fR	\fIprocessor_set_info_count\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIprocessor_set_control\fR
+[in processor-set-control send right] A processor set control port for which information is desired. \fIflavor\fR [in scalar] The type of information requested. \fBPROCESSOR_SET_LOAD_INFO\fR Load statistics for the processor set. The returned structure is \fBprocessor_set_load_info\fR\&. \fIprocessor_set_info\fR [out structure] Information about the processor set. \fIprocessor_set_info_count\fR [in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units).
+.TP
+\fIflavor\fR
+[in scalar] The type of information requested. \fBPROCESSOR_SET_LOAD_INFO\fR Load statistics for the processor set. The returned structure is \fBprocessor_set_load_info\fR\&. \fIprocessor_set_info\fR [out structure] Information about the processor set. \fIprocessor_set_info_count\fR [in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units).
+.TP
+\fBPROCESSOR_SET_LOAD_INFO\fR
+Load statistics for the processor set. The returned structure is \fBprocessor_set_load_info\fR\&.
+.TP
+\fIprocessor_set_info\fR
+[out structure] Information about the processor set. \fIprocessor_set_info_count\fR [in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units).
+.TP
+\fIprocessor_set_info_count\fR
+[in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units).
+.SH DESCRIPTION
+.PP
+The \fBprocessor_set_statistics\fR function returns statistics
+for a processor set as specified by \fIflavor\fR\&.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR processor_set_info (2)

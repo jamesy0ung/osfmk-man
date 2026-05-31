@@ -1,0 +1,41 @@
+.TH KERNEL_RESOURCE_SIZES 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBkernel_resource_sizes\fR
+.SH SYNOPSIS
+.nf
+
+\fBstruct kernel_resource_sizes\fR
+\fB{\fR
+       \fBvm_size_t\fR               \fItask\fR\fB;\fR
+       \fBvm_size_t\fR             \fIthread\fR\fB;\fR
+       \fBvm_size_t\fR               \fIport\fR\fB;\fR
+       \fBvm_size_t\fR      \fImemory_region\fR\fB;\fR
+       \fBvm_size_t\fR      \fImemory_object\fR\fB;\fR
+\fB};\fR
+
+\fBtypedef struct kernel_resource_sizes* kernel_resource_sizes_t;\fR
+.fi
+.SH FIELDS
+.TP
+\fItask\fR
+Space consumed by an empty task. \fIthread\fR Space consumed by a thread. \fIport\fR Space consumed by a port with an empty message queue. \fImemory_region\fR Space consumed by each distinct memory region (as reported by \fBvm_region\fR) in a task's address space. \fImemory_object\fR Space consumed to manage a memory object with no resident pages or copy objects.
+.TP
+\fIthread\fR
+Space consumed by a thread. \fIport\fR Space consumed by a port with an empty message queue. \fImemory_region\fR Space consumed by each distinct memory region (as reported by \fBvm_region\fR) in a task's address space. \fImemory_object\fR Space consumed to manage a memory object with no resident pages or copy objects.
+.TP
+\fIport\fR
+Space consumed by a port with an empty message queue. \fImemory_region\fR Space consumed by each distinct memory region (as reported by \fBvm_region\fR) in a task's address space. \fImemory_object\fR Space consumed to manage a memory object with no resident pages or copy objects.
+.TP
+\fImemory_region\fR
+Space consumed by each distinct memory region (as reported by \fBvm_region\fR) in a task's address space. \fImemory_object\fR Space consumed to manage a memory object with no resident pages or copy objects.
+.TP
+\fImemory_object\fR
+Space consumed to manage a memory object with no resident pages or copy objects.
+.SH DESCRIPTION
+.PP
+The \fBkernel_resource_sizes\fR structure defines the sizes
+of significant kernel
+structures.
+.SH SEE ALSO
+Functions:
+.BR host_info (2)

@@ -1,0 +1,44 @@
+.TH MACH_PORT_SET_MSCOUNT 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBmach_port_set_mscount\fR \- Change the target port's make-send count.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   mach_port_set_mscount\fR
+                \fB(ipc_space_t\fR                               \fItask\fR,
+                 \fBmach_port_name_t\fR                          \fIname\fR,
+                 \fBmach_port_mscount_t\fR                    \fImscount\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItask\fR
+[in task send right] The task owning the receive right. \fIname\fR [in scalar] \fItask\fR\&'s name for the receive right. \fImscount\fR [in scalar] New value for the make-send count for the receive right.
+.TP
+\fIname\fR
+[in scalar] \fItask\fR\&'s name for the receive right. \fImscount\fR [in scalar] New value for the make-send count for the receive right.
+.TP
+\fImscount\fR
+[in scalar] New value for the make-send count for the receive right.
+.SH DESCRIPTION
+.PP
+The \fBmach_port_set_mscount\fR function changes the make-send
+count of \fItask\fR\&'s 
+receive right named \fIname\fR\&.
+A port's make-send count specifies the number of send rights that have
+been generated via the port's receive right.  A port's make-send count
+is set to zero when the port is first allocated; the count is reset to
+zero each time the port's receive right is transferred via a Mach message.
+.SH NOTES
+.PP
+This interface is machine word length specific because of the port name
+parameter.
+.SH RETURN VALUES
+.TP
+\fBKERN_INVALID_NAME\fR
+\fIname\fR did not denote a right. \fBKERN_INVALID_RIGHT\fR \fIname\fR denoted a right, but not a receive right.
+.TP
+\fBKERN_INVALID_RIGHT\fR
+\fIname\fR denoted a right, but not a receive right.
+.SH SEE ALSO
+Functions:
+.BR mach_port_get_attributes (2)

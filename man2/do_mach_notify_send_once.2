@@ -1,0 +1,40 @@
+.TH DO_MACH_NOTIFY_SEND_ONCE 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBdo_mach_notify_send_once\fR
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   do_mach_notify_send_once\fR
+                \fB(notify_port_t\fR                          \fInotify\fR\fB)\fR
+
+
+\fBkern_return_t   do_seqnos_mach_notify_send_once\fR
+                \fB(notify_port_t\fR                           \fInotify\fR,
+                 \fBmach_port_seqno_t\fR                        \fIseqno\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fInotify\fR
+[in notify (receive) right] The port to which the notification was sent. \fIseqno\fR [in scalar] The sequence number of this message relative to the notification port.
+.TP
+\fIseqno\fR
+[in scalar] The sequence number of this message relative to the notification port.
+.SH DESCRIPTION
+.PP
+A \fBdo_mach_notify_send_once\fR function is called by \fBnotify_server\fR
+as the result 
+of a kernel message indicating that a send-once right was in
+any way destroyed. 
+\fInotify\fR is the port for which a send-once right was destroyed.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR notify_server (2),
+.BR seqnos_notify_server (2),
+.BR mach_msg (2),
+.BR MP_request_notification (2),
+.BR do_mach_notify_no_senders (2),
+.BR DMN_port_deleted (2),
+.BR do_mach_notify_dead_name (2)

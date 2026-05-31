@@ -1,0 +1,123 @@
+.TH THREAD_ABORT 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBthread_abort\fR \- Abort a thread.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   thread_abort\fR
+                \fB(thread_act_t\fR                     \fItarget_thread\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItarget_thread\fR
+[in thread send right] The thread to be aborted.
+.SH DESCRIPTION
+.PP
+The \fBthread_abort\fR function aborts page faults and any
+message primitive calls 
+in use by \fItarget_thread\fR\&.  Scheduling depressions and clock sleeps are also
+aborted.  The call returns a code indicating that it was interrupted.
+The call is
+interrupted even if the thread (or the task containing it) is
+suspended.  If it is 
+suspended, the thread receives the interrupt when it resumes.
+
+If its state is not modified before it resumes, the thread will
+retry an aborted 
+page fault.  The Mach message trap returns either
+\fBMACH_SEND_INTERRUPTED\fR or \fBMACH_RCV_INTERRUPTED\fR, depending
+on whether the send or the
+receive side was interrupted.  Note, though, that the Mach message trap is 
+contained within the \fBmach_msg\fR library routine, which,
+by default, retries
+interrupted message calls.
+
+The basic purpose of \fBthread_abort\fR is to let one thread
+cleanly stop another thread (\fItarget_thread\fR).  
+The target thread is stopped in such a manner that its
+future execution can be controlled in a predictable way.  When
+\fBthread_abort\fR
+returns, the target thread will appear to have just returned
+from the kernel (if it 
+had been in kernel mode).
+NOTES
+
+By way of comparison, the \fBthread_suspend\fR function keeps
+the target thread 
+from executing any further instructions at the user level, including
+the return 
+from a system call.  The \fBthread_get_state\fR function
+returns the thread's user 
+state, while \fBthread_set_state\fR allows modification of the user state.
+
+A problem occurs if a suspended thread had been executing within a system 
+call.  In this case, the thread has, not only a user state, but
+an associated kernel 
+state. (The kernel state cannot be changed with \fBthread_set_state\fR\&.)
+As a result, 
+when the thread resumes, the system call can return, producing a change in the 
+user state and, possibly, user memory.
+
+For a thread executing within a system call, \fBthread_abort\fR
+aborts the kernel call 
+from the thread's point of view.  Specifically, it resets the
+kernel state so that the 
+thread will resume execution at the system call return, with the return code
+value set to one of the interrupted codes.  The system call itself
+may be completed 
+entirely, aborted entirely or be partially completed, depending on when the 
+abort is received.  As a result, if the thread's user state has
+been modified by 
+\fBthread_set_state\fR, it will not be altered un-predictably
+by any unexpected
+system call side effects.
+
+For example, to simulate a POSIX signal, use the following sequence of calls:
+
+
+\fBthread_suspend\fR\\(emTo stop the thread.
+
+\fBthread_abort\fR\\(emTo interrupt any system call in progress
+and set the return 
+value to "interrupted".  Because the thread is already stopped, it will not
+return to user code.
+
+\fBthread_set_state\fR\\(emTo modify the thread's user state to simulate a
+procedure call to the signal handler.
+
+\fBthread_resume\fR\\(emTo resume execution at the signal handler.  
+If the thread's 
+stack is set up correctly, the thread can return to the interrupted system call. 
+Note that the code to push an extra stack frame and change the registers is 
+highly machine dependent.
+
+CAUTIONS
+
+As a rule, do not use \fBthread_abort\fR on a non-suspended
+thread.  This operation 
+is very risky because it is difficult to know which system trap, if any, is
+executing and whether an interrupt return will result in some
+useful action by the 
+thread.
+
+\fBthread_abort\fR will abort any non-atomic operation (such as a multi-page
+\fBmemory_object_data_supply\fR) at an arbitrary point in a non-restartable
+way.  Such problems can be avoided by using \fBthread_abort_safely\fR\&.
+RETURN VALUES
+
+
+ \fBKERN_EXCEPTION_PROTECTED\fR
+
+The thread is processing a protected exception.
+
+RELATED INFORMATION
+
+Functions:
+\fBmach_msg\fR,
+\fBthread_get_state\fR,
+\fBthread_info\fR,
+\fBthread_set_state\fR,
+\fBthread_suspend\fR,
+\fBthread_terminate\fR,
+\fBthread_abort_safely\fR,
+\fBthread_set_exception_ports\fR\&.

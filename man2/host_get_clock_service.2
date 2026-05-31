@@ -1,0 +1,48 @@
+.TH HOST_GET_CLOCK_SERVICE 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBhost_get_clock_service\fR \- Return a send right to a kernel clock's service port.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   host_get_clock_service\fR
+                \fB(host_t\fR                                    \fIhost\fR,
+                 \fBclock_id_t\fR                                  \fIid\fR,
+                 \fBclock_t\fR                             \fIclock_name\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIhost\fR
+[in host-name send right] The name (or control) port for the host owning the clock. \fIid\fR [in scalar] The identification of the desired kernel clock. These values are defined in \\*L\\*O. Although an implementation may define additional values, the following values are always defined (although only the REALTIME clock is required to be implemented): \fBREALTIME_CLOCK\fR A moderate resolution clock service that (typically) tracks time since the system last boot. \fBBATTERY_CLOCK\fR A (typically) low resolution clock (to the second) that survives power failures or service outages. \fBHIGHRES_CLOCK\fR A high resolution clock. \fIclock_name\fR [out clock-name send right] Name port for the clock.
+.TP
+\fIid\fR
+[in scalar] The identification of the desired kernel clock. These values are defined in \\*L\\*O. Although an implementation may define additional values, the following values are always defined (although only the REALTIME clock is required to be implemented):
+.TP
+\fBREALTIME_CLOCK\fR
+A moderate resolution clock service that (typically) tracks time since the system last boot. \fBBATTERY_CLOCK\fR A (typically) low resolution clock (to the second) that survives power failures or service outages. \fBHIGHRES_CLOCK\fR A high resolution clock.
+.TP
+\fBBATTERY_CLOCK\fR
+A (typically) low resolution clock (to the second) that survives power failures or service outages. \fBHIGHRES_CLOCK\fR A high resolution clock.
+.TP
+\fBHIGHRES_CLOCK\fR
+A high resolution clock.
+.TP
+\fIclock_name\fR
+[out clock-name send right] Name port for the clock.
+.SH DESCRIPTION
+.PP
+The \fBhost_get_clock_service\fR function returns a send
+right to the name port for a 
+kernel clock object.  This right is used to get the time and
+resolutions of the 
+clock and to set clock alarms.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR clock_get_time (2),
+.BR clock_get_attributes (2),
+.BR clock_map_time (2),
+.BR clock_sleep (2),
+.BR clock_alarm (2),
+.BR host_get_clock_control (2)

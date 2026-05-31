@@ -1,0 +1,34 @@
+.TH MACH_PORT_MOVE_MEMBER 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBmach_port_move_member\fR
+.SH SYNOPSIS
+.nf
+\fBkern_return_t   mach_port_move_member
+\fR                \fB(ipc_space_t\fR                               \fItask\fR,
+                 \fBmach_port_name_t\fR                        \fImember\fR,
+                 \fBmach_port_name_t\fR                         \fIafter\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItask\fR
+[in task send right] The task holding the port set and receive right.
+.TP
+\fImember\fR
+[in scalar] The task's name for the receive right.
+.TP
+\fIafter\fR
+[in scalar] The task's name for the port set.
+.SH DESCRIPTION
+.SH NOTES
+.SH RETURN VALUES
+.TP
+\fBKERN_INVALID_NAME\fR
+\fImember\fR or \fIafter\fR did not denote a right.
+.TP
+\fBKERN_INVALID_RIGHT\fR
+\fImember\fR denoted a right, but not a receive right, or \fIafter\fR denoted a right, but not a port set.
+.TP
+\fBKERN_NOT_IN_SET\fR
+\fIafter\fR was \fBMACH_PORT_NULL\fR, but \fImember\fR wasn't currently in a port set.
+.SH SEE ALSO
+Functions:

@@ -1,0 +1,36 @@
+.TH HOST_PROCESSORS 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBhost_processors\fR \- Return a list of send rights representing all processor ports.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   host_processors\fR
+                \fB(host_t\fR                               \fIhost_priv\fR,
+                 \fBprocessor_port_array_t\fR          \fIprocessor_list\fR,
+                 \fBhost_priv\fR                      \fIprocessor_count\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIhost_priv\fR
+[in host-control send right] The control port for the desired host. \fIprocessor_list\fR [out pointer to dynamic array of processor send rights] The set of processors existing on \fIhost_priv\fR; no particular order is guaranteed. \fIprocessor_count\fR [out scalar] The number of ports returned in \fIprocessor_list\fR\&.
+.TP
+\fIprocessor_list\fR
+[out pointer to dynamic array of processor send rights] The set of processors existing on \fIhost_priv\fR; no particular order is guaranteed. \fIprocessor_count\fR [out scalar] The number of ports returned in \fIprocessor_list\fR\&.
+.TP
+\fIprocessor_count\fR
+[out scalar] The number of ports returned in \fIprocessor_list\fR\&.
+.SH DESCRIPTION
+.PP
+The \fBhost_processors\fR function returns an array of send
+right ports for each
+processor existing on \fIhost_priv\fR\&.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR processor_start (2),
+.BR processor_exit (2),
+.BR processor_info (2),
+.BR processor_control (2),
+.BR host_processor_slots (2)

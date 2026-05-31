@@ -1,0 +1,24 @@
+.TH THREAD_DEPRESS_ABORT 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBthread_depress_abort\fR \- Cancel thread scheduling depression.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   thread_depress_abort\fR
+                \fB(thread_act_t\fR                            \fIthread\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIthread\fR
+[in thread send right] Thread whose scheduling depression is canceled.
+.SH DESCRIPTION
+.PP
+The \fBthread_depress_abort\fR function cancels any scheduling depression
+effective for \fIthread\fR caused by a \fBthread_switch\fR call.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR thread_abort (2),
+.BR thread_switch (2)

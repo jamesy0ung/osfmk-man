@@ -1,0 +1,51 @@
+.TH MEMORY_OBJECT_CHANGE_ATTRIBUTES 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBmemory_object_change_attributes\fR \- Modify caller-specified subset of attributes representing target memory object.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   memory_object_change_attributes\fR
+                \fB(memory_object_control_t\fR         \fImemory_control\fR,
+                 \fBmemory_object_flavor_t\fR                  \fIflavor\fR,
+                 \fBmemory_object_info_t\fR                \fIattributes\fR,
+                 \fBattributes\fR                    \fIattributes_count\fR,
+                 \fBmach_port_t\fR                           \fIreply_to\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fImemory_control\fR
+[in memory-cache-control send right] The memory cache control port to be used by the memory manager for cache management requests. This port is provided by the kernel in a \fBmemory_object_init\fR or \fBmemory_object_create\fR call. \fIflavor\fR [in scalar] The type of information to be changed. Valid values are: \fBMEMORY_OBJECT_PERFORMANCE_INFO\fR Performance related attributes such as the cache indicator and the cluster size. \fIattributes\fR should specify a structure of type \fBmemory_object_perf_info\fR\&. \fBMEMORY_OBJECT_BEHAVIOR_INFO\fR Behavior related attributes such as the copy strategy and sync invalidate flag. \fIattributes\fR should specify a structure of type \fBmemory_object_behavior_info\fR\&. \fBMEMORY_OBJECT_ATTRIBUTES_INFO\fR Behavior and performance related attributes such as the copy strategy, cache indicator, and cluster size. \fIattributes\fR should specify a structure of type \fBmemory_object_attr_info\fR\&. \fIattributes\fR [pointer to in structure] New attributes. \fIattributes_count\fR [in scalar] The size of the buffer (in natural-sized units). \fIreply_port\fR [in reply receive (to be converted to send) right] A port to which a reply (\fBmemory_object_change_completed\fR) is to be sent indicating the completion of the attribute change. Such a reply would be useful if the cache attribute is turned off, since such a change, if the memory object is no longer mapped, may result in the object being terminated.
+.TP
+\fIflavor\fR
+[in scalar] The type of information to be changed. Valid values are:
+.TP
+\fBMEMORY_OBJECT_PERFORMANCE_INFO\fR
+Performance related attributes such as the cache indicator and the cluster size. \fIattributes\fR should specify a structure of type \fBmemory_object_perf_info\fR\&. \fBMEMORY_OBJECT_BEHAVIOR_INFO\fR Behavior related attributes such as the copy strategy and sync invalidate flag. \fIattributes\fR should specify a structure of type \fBmemory_object_behavior_info\fR\&. \fBMEMORY_OBJECT_ATTRIBUTES_INFO\fR Behavior and performance related attributes such as the copy strategy, cache indicator, and cluster size. \fIattributes\fR should specify a structure of type \fBmemory_object_attr_info\fR\&.
+.TP
+\fBMEMORY_OBJECT_BEHAVIOR_INFO\fR
+Behavior related attributes such as the copy strategy and sync invalidate flag. \fIattributes\fR should specify a structure of type \fBmemory_object_behavior_info\fR\&. \fBMEMORY_OBJECT_ATTRIBUTES_INFO\fR Behavior and performance related attributes such as the copy strategy, cache indicator, and cluster size. \fIattributes\fR should specify a structure of type \fBmemory_object_attr_info\fR\&.
+.TP
+\fBMEMORY_OBJECT_ATTRIBUTES_INFO\fR
+Behavior and performance related attributes such as the copy strategy, cache indicator, and cluster size. \fIattributes\fR should specify a structure of type \fBmemory_object_attr_info\fR\&.
+.TP
+\fIattributes\fR
+[pointer to in structure] New attributes. \fIattributes_count\fR [in scalar] The size of the buffer (in natural-sized units). \fIreply_port\fR [in reply receive (to be converted to send) right] A port to which a reply (\fBmemory_object_change_completed\fR) is to be sent indicating the completion of the attribute change. Such a reply would be useful if the cache attribute is turned off, since such a change, if the memory object is no longer mapped, may result in the object being terminated.
+.TP
+\fIattributes_count\fR
+[in scalar] The size of the buffer (in natural-sized units). \fIreply_port\fR [in reply receive (to be converted to send) right] A port to which a reply (\fBmemory_object_change_completed\fR) is to be sent indicating the completion of the attribute change. Such a reply would be useful if the cache attribute is turned off, since such a change, if the memory object is no longer mapped, may result in the object being terminated.
+.TP
+\fIreply_port\fR
+[in reply receive (to be converted to send) right] A port to which a reply (\fBmemory_object_change_completed\fR) is to be sent indicating the completion of the attribute change. Such a reply would be useful if the cache attribute is turned off, since such a change, if the memory object is no longer mapped, may result in the object being terminated.
+.SH DESCRIPTION
+.PP
+The \fBmemory_object_change_attributes\fR function sets various
+attributes of the 
+specified memory object.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR MO_change_completed (2),
+.BR MO_get_attributes (2),
+.BR memory_object_create (2)

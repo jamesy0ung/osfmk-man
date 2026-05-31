@@ -1,0 +1,39 @@
+.TH MACH_PORTS_LOOKUP 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBmach_ports_lookup\fR \- Provide caller with an array of the target task's well-known ports.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   mach_ports_lookup\fR
+                \fB(task_t\fR                             \fItarget_task\fR,
+                 \fBmach_port_array_t\fR                \fIinit_port_set\fR,
+                 \fBmach_msg_type_number_t\fR         \fIinit_port_count\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItarget_task\fR
+[in task send right] The task whose currently registered ports are to be returned. \fIinit_port_set\fR [out pointer to dynamic array of registered send rights] The returned array of ports. \fIinit_port_count\fR [out scalar] The number of returned port rights.
+.TP
+\fIinit_port_set\fR
+[out pointer to dynamic array of registered send rights] The returned array of ports. \fIinit_port_count\fR [out scalar] The number of returned port rights.
+.TP
+\fIinit_port_count\fR
+[out scalar] The number of returned port rights.
+.SH DESCRIPTION
+.PP
+The \fBmach_ports_lookup\fR function returns an array of
+the well-known system 
+ports that are currently registered for the specified task. 
+Note that the task holds 
+only send rights for the ports.
+
+Registered ports are those ports that are used by the run-time
+system to initialize a task.  To register system ports for a task, 
+use the \fBmach_ports_register\fR function.
+RETURN VALUES
+
+Only generic errors apply.
+RELATED INFORMATION
+
+Functions:
+\fBmach_ports_register\fR\&.

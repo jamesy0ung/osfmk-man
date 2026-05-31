@@ -1,0 +1,102 @@
+.TH TASK_CREATE 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBtask_create\fR \- Create a new task.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   task_create\fR
+                \fB(task_t\fR                             \fIparent_task\fR,
+                 \fBledger_port_array_t\fR                    \fIledgers\fR,
+                 \fBint\fR                               \fIledger_count\fR,
+                 \fBboolean_t\fR                       \fIinherit_memory\fR,
+                 \fBtask_t\fR                              \fIchild_task\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIparent_task\fR
+[in task send right] The port for the task from which to draw the child task's port rights and address space. \fIledgers\fR [pointer to in array of ledger send rights] Resource ledgers (on the destination host) from which the task will draw its resources. The first element of this array is the wired kernel ledger, the second the paged space ledger. If the number of ledgers supplied does not match the required number or one or more is null, the parent task's ledger is used. \fIledger_count\fR [in scalar] The number of ledger ports in the \fIledgers\fR array. \fIinherit_memory\fR [in scalar] Address space inheritance indicator. If true, the child task inherits the (inheritable) address space of the parent task. If false, the kernel assigns the child task an empty address space. \fIchild_task\fR [out task send right] The kernel-assigned port for the new task.
+.TP
+\fIledgers\fR
+[pointer to in array of ledger send rights] Resource ledgers (on the destination host) from which the task will draw its resources. The first element of this array is the wired kernel ledger, the second the paged space ledger. If the number of ledgers supplied does not match the required number or one or more is null, the parent task's ledger is used. \fIledger_count\fR [in scalar] The number of ledger ports in the \fIledgers\fR array. \fIinherit_memory\fR [in scalar] Address space inheritance indicator. If true, the child task inherits the (inheritable) address space of the parent task. If false, the kernel assigns the child task an empty address space. \fIchild_task\fR [out task send right] The kernel-assigned port for the new task.
+.TP
+\fIledger_count\fR
+[in scalar] The number of ledger ports in the \fIledgers\fR array. \fIinherit_memory\fR [in scalar] Address space inheritance indicator. If true, the child task inherits the (inheritable) address space of the parent task. If false, the kernel assigns the child task an empty address space. \fIchild_task\fR [out task send right] The kernel-assigned port for the new task.
+.TP
+\fIinherit_memory\fR
+[in scalar] Address space inheritance indicator. If true, the child task inherits the (inheritable) address space of the parent task. If false, the kernel assigns the child task an empty address space. \fIchild_task\fR [out task send right] The kernel-assigned port for the new task.
+.TP
+\fIchild_task\fR
+[out task send right] The kernel-assigned port for the new task.
+.SH DESCRIPTION
+.PP
+The \fBtask_create\fR function creates a new task from \fIparent_task\fR
+and returns the name of the new task in \fIchild_task\fR\&.  
+The child task acquires shared or copied parts of the parent's address space 
+(see \fBvm_inherit\fR).  The child task initially
+contains no threads.  The child task inherits the parent's security ID.
+
+The child task receives the following "special" ports, which are created or
+copied for it at task creation:
+
+ [task-self send right]
+
+The port by which the kernel knows the new child task 
+and allows it to be manipulated.  The child task holds a send right for this 
+port.  The port name is also returned to the calling task.
+
+ [bootstrap send right]
+
+The port to which the child task can send a message
+requesting return of any system service ports that it needs (for
+example, a port 
+to the Network Name Server or the Environment Manager).  The child task 
+inherits a send right for this port from the parent task.  The task can use 
+\fBtask_set_special_port\fR to change this port.
+
+ [host-self send right]
+
+The port by which the child task requests information 
+about its host.  The child task inherits a send right for this port from the
+parent task.
+
+ [ledger send rights]
+
+The ports naming the ledgers from which the task draws 
+its resources.
+
+
+The child task also inherits the following ports:
+
+ [sample send right]
+
+The port to which PC sampling messages are to be sent.
+
+ [exception send rights]
+
+Ports to which exception messages are sent.
+
+ [registered send rights]
+
+Ports to system services.
+.SH NOTES
+.PP
+The \fBledgers\fR functionality mentioned above is not
+currently implemented.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR task_create_security_token (2),
+.BR task_resume (2),
+.BR task_set_special_port (2),
+.BR task_suspend (2),
+.BR task_terminate (2),
+.BR task_threads (2),
+.BR thread_create (2),
+.BR thread_resume (2),
+.BR vm_inherit (2),
+.BR task_sample (2),
+.BR task_set_exception_ports (2),
+.BR mach_ports_register (2),
+.BR host_security_set_task_token (2)

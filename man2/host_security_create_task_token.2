@@ -1,0 +1,57 @@
+.TH HOST_SECURITY_CREATE_TASK_TOKEN 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBhost_security_create_task_token\fR \- Create a new task with an explicit security token.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   host_security_create_task_token\fR
+                \fB(host_security_t\fR                  \fIhost_security\fR,
+                 \fBtask_t\fR                             \fIparent_task\fR,
+                 \fBsecurity_token_t\fR                \fIsecurity_token\fR,
+                 \fBaudit_token_t\fR                      \fIaudit_token\fR,
+                 \fBledger_port_array_t\fR                    \fIledgers\fR,
+                 \fBboolean_t\fR                       \fIinherit_memory\fR,
+                 \fBtask_t\fR                             \fIchild_task\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIhost_security\fR
+[in security send right] The host's security port. \fIparent_task\fR [in task send right] The port for the task from which to draw the child task's port rights and address space. \fIsecurity_token\fR [in scalar] The task's security token. \fIaudit_token\fR [in scalar] The task's audit token. \fIledgers\fR [pointer to in array of ledger send rights] The set of ledgers from which the task will draw its resources. \fIinherit_memory\fR [in scalar] Address space inheritance indicator. If true, the child task in- herits the address space of the parent task. If false, the kernel assigns the child task an empty address space. \fIchild_task\fR [out task send right] The kernel-assigned port name for the new task.
+.TP
+\fIparent_task\fR
+[in task send right] The port for the task from which to draw the child task's port rights and address space. \fIsecurity_token\fR [in scalar] The task's security token. \fIaudit_token\fR [in scalar] The task's audit token. \fIledgers\fR [pointer to in array of ledger send rights] The set of ledgers from which the task will draw its resources. \fIinherit_memory\fR [in scalar] Address space inheritance indicator. If true, the child task in- herits the address space of the parent task. If false, the kernel assigns the child task an empty address space. \fIchild_task\fR [out task send right] The kernel-assigned port name for the new task.
+.TP
+\fIsecurity_token\fR
+[in scalar] The task's security token. \fIaudit_token\fR [in scalar] The task's audit token. \fIledgers\fR [pointer to in array of ledger send rights] The set of ledgers from which the task will draw its resources. \fIinherit_memory\fR [in scalar] Address space inheritance indicator. If true, the child task in- herits the address space of the parent task. If false, the kernel assigns the child task an empty address space. \fIchild_task\fR [out task send right] The kernel-assigned port name for the new task.
+.TP
+\fIaudit_token\fR
+[in scalar] The task's audit token. \fIledgers\fR [pointer to in array of ledger send rights] The set of ledgers from which the task will draw its resources. \fIinherit_memory\fR [in scalar] Address space inheritance indicator. If true, the child task in- herits the address space of the parent task. If false, the kernel assigns the child task an empty address space. \fIchild_task\fR [out task send right] The kernel-assigned port name for the new task.
+.TP
+\fIledgers\fR
+[pointer to in array of ledger send rights] The set of ledgers from which the task will draw its resources. \fIinherit_memory\fR [in scalar] Address space inheritance indicator. If true, the child task in- herits the address space of the parent task. If false, the kernel assigns the child task an empty address space. \fIchild_task\fR [out task send right] The kernel-assigned port name for the new task.
+.TP
+\fIinherit_memory\fR
+[in scalar] Address space inheritance indicator. If true, the child task in- herits the address space of the parent task. If false, the kernel assigns the child task an empty address space. \fIchild_task\fR [out task send right] The kernel-assigned port name for the new task.
+.TP
+\fIchild_task\fR
+[out task send right] The kernel-assigned port name for the new task.
+.SH DESCRIPTION
+.PP
+The \fBhost_security_create_task_token function creates a new task from
+parent_task with explicit security and audit token values, returning the name of the
+new task in the parameter specified by child_task. Other than the security and audit token values, the child task
+is as if created by task_create.
+\fR
+.SH NOTES
+.PP
+The host security port is a privileged port given to the system
+bootstrap task for the use of this call.
+.SH RETURN VALUES
+.TP
+\fBKERN_INVALID_SECURITY\fR
+The value of \fIhost_security\fR does not specify the security port for the host on which task lies.
+.SH SEE ALSO
+Functions:
+.BR task_create (2),
+.BR host_security_set_task_token (2),
+.BR mach_msg (2)

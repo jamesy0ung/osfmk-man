@@ -1,0 +1,48 @@
+.TH IO_DONE_QUEUE_WAIT 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBio_done_queue_wait\fR
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t	io_done_queue_wait\fR
+		\fB(mach_port_t\fR             \fIqueue\fR,
+		\fBio_done_result_t\fR       \fI*result\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIqueue\fR
+[in io-done-queue send right] The port referencing the io_done_queue to be destroyed. \fIresult\fR [out structure] The data structure to be filled in with the completion status of the I/O operation.
+.TP
+\fIresult\fR
+[out structure] The data structure to be filled in with the completion status of the I/O operation.
+.SH DESCRIPTION
+.PP
+The \fBio_done_queue_wait\fR interface is called to obtain the results of a
+previously requested asynchronous I/O operation. For each
+\fBio_done_queue_wait\fR invocation, the status of one I/O request is
+returned. If there are no pending I/O completions, io_done_queue_wait
+blocks in the kernel on the address of the completion queue. The
+mKernel, from interrupt context, enqueues (in FIFO order) completions
+(struct \fBio_done_result\fR\&'s) on the completion queue and posts a wakeup
+on the queue for each I/O completion. Completion processing previously
+done by the mKernel \fBio_done thread\fR is now done by the task thread when
+it awakens.
+.SH RETURN VALUES
+.TP
+\fBKERN_TERMINATED\fR
+Stale \fBio_done_queue\fR handle. \fBKERN_INVALID_ARGUMENT\fR Invalid \fIqueue\fR parameter. \fBKERN_INVALID_ARGUMENT\fR The \fIresult\fR parameter is a bad address.
+.TP
+\fBKERN_INVALID_ARGUMENT\fR
+Invalid \fIqueue\fR parameter. \fBKERN_INVALID_ARGUMENT\fR The \fIresult\fR parameter is a bad address.
+.TP
+\fBKERN_INVALID_ARGUMENT\fR
+The \fIresult\fR parameter is a bad address.
+.SH SEE ALSO
+Functions:
+.BR io_done_queue_create (2),
+.BR io_done_queue_wait (2),
+.BR device_read_async (2),
+.BR device_read_async_inband (2),
+.BR DR_overwrite_async (2),
+.BR device_write_async (2),
+.BR device_write_async_inband (2)

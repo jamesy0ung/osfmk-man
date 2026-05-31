@@ -1,0 +1,40 @@
+.TH PROCESSOR_BASIC_INFO 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBprocessor_basic_info\fR
+.SH SYNOPSIS
+.nf
+
+\fBstruct processor_basic_info\fR
+\fB{\fR
+       \fBcpu_type_t\fR        \fIcpu_type\fR\fB;\fR
+       \fBcpu_subtype_t\fR  \fIcpu_subtype\fR\fB;\fR
+       \fBboolean_t\fR          \fIrunning\fR\fB;\fR
+       \fBint\fR               \fIslot_num\fR\fB;\fR
+       \fBboolean_t\fR        \fIis_master\fR\fB;\fR
+\fB};\fR
+
+\fBtypedef struct processor_basic_info* processor_basic_info_t;\fR
+.fi
+.SH FIELDS
+.TP
+\fIcpu_type\fR
+Type of CPU \fIcpu_subtype\fR Sub-type of CPU \fIrunning\fR True if the CPU is running \fIslot_num\fR Slot number of the CPU \fIis_master\fR True if this is the master processor
+.TP
+\fIcpu_subtype\fR
+Sub-type of CPU \fIrunning\fR True if the CPU is running \fIslot_num\fR Slot number of the CPU \fIis_master\fR True if this is the master processor
+.TP
+\fIrunning\fR
+True if the CPU is running \fIslot_num\fR Slot number of the CPU \fIis_master\fR True if this is the master processor
+.TP
+\fIslot_num\fR
+Slot number of the CPU \fIis_master\fR True if this is the master processor
+.TP
+\fIis_master\fR
+True if this is the master processor
+.SH DESCRIPTION
+.PP
+The \fBprocessor_basic_info\fR structure defines the information
+available about a processor slot.
+.SH SEE ALSO
+Functions:
+.BR processor_info (2)

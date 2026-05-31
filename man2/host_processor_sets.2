@@ -1,0 +1,39 @@
+.TH HOST_PROCESSOR_SETS 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBhost_processor_sets\fR \- Return a list of send rights representing all processor set name ports.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   host_processor_sets\fR
+                \fB(host_priv_t\fR                          \fIhost_priv\fR,
+                 \fBprocessor_set_name_port_array_t\fR\fIprocessor_set_name_list\fR,
+                 \fBhost_priv\fR             \fIprocessor_set_name_count\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIhost_priv\fR
+[in host-control send right] The control port for the host for which the processor sets are desired. \fIprocessor_set_name_list\fR [out pointer to dynamic array of processor-set-name send rights] The set of processor set name ports for those currently existing on \fIhost_priv\fR; no particular order is guaranteed. \fIprocessor_set_name_count\fR [out scalar] The number of processor set names returned.
+.TP
+\fIprocessor_set_name_list\fR
+[out pointer to dynamic array of processor-set-name send rights] The set of processor set name ports for those currently existing on \fIhost_priv\fR; no particular order is guaranteed. \fIprocessor_set_name_count\fR [out scalar] The number of processor set names returned.
+.TP
+\fIprocessor_set_name_count\fR
+[out scalar] The number of processor set names returned.
+.SH DESCRIPTION
+.PP
+The \fBhost_processor_sets\fR function returns send rights
+for the name ports for 
+each processor set currently existing on host.
+.SH NOTES
+.PP
+If control ports to the processor sets are needed, use 
+\fBhost_processor_set_priv\fR\&.
+.SH RETURN VALUES
+.PP
+Only generic errors apply.
+.SH SEE ALSO
+Functions:
+.BR host_processor_set_priv (2),
+.BR processor_set_create (2),
+.BR processor_set_tasks (2),
+.BR processor_set_threads (2)

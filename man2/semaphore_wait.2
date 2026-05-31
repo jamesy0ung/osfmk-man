@@ -1,0 +1,40 @@
+.TH SEMAPHORE_WAIT 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBsemaphore_wait\fR \- Wait on the specified semaphore.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   semaphore_wait\fR
+                \fB(semaphore_t\fR                          \fIsemaphore\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fIsemaphore\fR
+[in send right] The port naming the semaphore that the wait operation is being performed upon.
+.SH DESCRIPTION
+.PP
+The \fBsemaphore_wait\fR function decrements the semaphore count. If the
+semaphore count is negative after decrementing, the calling thread
+blocks.  Device driver interrupt service routines (ISR) should never
+execute \fBsemaphore_wait\fR, since waiting on a semaphore at the ISR level
+may, and often will, lead to a deadlock.
+.SH RETURN VALUES
+.TP
+\fBKERN_INVALID_ARGUMENT\fR
+The specified semaphore is invalid. \fBKERN_TERMINATED\fR The specified semaphore has been destroyed. \fBKERN_ABORTED\fR The caller was blocked due to a negative count on the semaphore, and was awoken for a reason not related to the semaphore subsystem (e.g. \fBthread_terminate\fR). \fBKERN_SUCCESS\fR The semaphore wait operation was successful.
+.TP
+\fBKERN_TERMINATED\fR
+The specified semaphore has been destroyed. \fBKERN_ABORTED\fR The caller was blocked due to a negative count on the semaphore, and was awoken for a reason not related to the semaphore subsystem (e.g. \fBthread_terminate\fR). \fBKERN_SUCCESS\fR The semaphore wait operation was successful.
+.TP
+\fBKERN_ABORTED\fR
+The caller was blocked due to a negative count on the semaphore, and was awoken for a reason not related to the semaphore subsystem (e.g. \fBthread_terminate\fR). \fBKERN_SUCCESS\fR The semaphore wait operation was successful.
+.TP
+\fBKERN_SUCCESS\fR
+The semaphore wait operation was successful.
+.SH SEE ALSO
+Functions:
+.BR semaphore_create (2),
+.BR semaphore_destroy (2),
+.BR semaphore_signal (2),
+.BR semaphore_signal_all (2),
+.BR device_get_status (2)

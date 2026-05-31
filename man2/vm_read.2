@@ -1,0 +1,67 @@
+.TH VM_READ 2 "" "Mach Kernel Interface" "Mach API"
+.SH NAME
+\fBvm_read\fR \- Read the specified range of target task's address space.
+.SH SYNOPSIS
+.nf
+
+\fBkern_return_t   vm_read\fR
+                \fB(vm_task_t\fR                          \fItarget_task\fR,
+                 \fBvm_address_t\fR                           \fIaddress\fR,
+                 \fBvm_size_t\fR                                 \fIsize\fR,
+                 \fBsize\fR                                  \fIdata_out\fR,
+                 \fBtarget_task\fR                         \fIdata_count\fR\fB);\fR
+.fi
+.SS "Overwrite form"
+.nf
+
+\fBkern_return_t   vm_read_overwrite\fR
+                \fB(vm_task_t\fR                          \fItarget_task\fR,
+                 \fBvm_address_t\fR                           \fIaddress\fR,
+                 \fBvm_size_t\fR                                 \fIsize\fR,
+                 \fBpointer_t\fR                              \fIdata_in\fR,
+                 \fBtarget_task\fR                         \fIdata_count\fR\fB);\fR
+.fi
+.SH PARAMETERS
+.TP
+\fItarget_task\fR
+[in task send right] The port for the task whose memory is to be read. \fIaddress\fR [in scalar] The address at which to start the read. \fIsize\fR [in scalar] The number of bytes to read. \fIdata_out\fR Out-pointer to dynamic array of bytes returned by the read. \fIdata_in\fR In-pointer to array of bytes that will be overwritten with the data returned by the read. \fIdata_count\fR [in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units).
+.TP
+\fIaddress\fR
+[in scalar] The address at which to start the read. \fIsize\fR [in scalar] The number of bytes to read. \fIdata_out\fR Out-pointer to dynamic array of bytes returned by the read. \fIdata_in\fR In-pointer to array of bytes that will be overwritten with the data returned by the read. \fIdata_count\fR [in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units).
+.TP
+\fIsize\fR
+[in scalar] The number of bytes to read. \fIdata_out\fR Out-pointer to dynamic array of bytes returned by the read. \fIdata_in\fR In-pointer to array of bytes that will be overwritten with the data returned by the read. \fIdata_count\fR [in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units).
+.TP
+\fIdata_out\fR
+Out-pointer to dynamic array of bytes returned by the read. \fIdata_in\fR In-pointer to array of bytes that will be overwritten with the data returned by the read. \fIdata_count\fR [in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units).
+.TP
+\fIdata_in\fR
+In-pointer to array of bytes that will be overwritten with the data returned by the read. \fIdata_count\fR [in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units).
+.TP
+\fIdata_count\fR
+[in/out scalar] On input, the maximum size of the buffer; on output, the size returned (in natural-sized units).
+.SH DESCRIPTION
+.PP
+The \fBvm_read\fR and \fBvm_read_overwrite\fR
+functions read a portion of a task's virtual
+memory (they enable tasks to read other tasks' memory).
+The \fBvm_read\fR function returns the data in a dynamically
+allocated array of bytes; the \fBvm_read_overwrite\fR function
+places the data into a caller-specified buffer (the \fIdata_in\fR
+parameter).
+.SH NOTES
+.PP
+This interface is machine word length specific because of the virtual address
+parameter.
+.SH RETURN VALUES
+.TP
+\fBKERN_PROTECTION_FAILURE\fR
+Specified memory is valid, but does not permit reading. \fBKERN_INVALID_ADDRESS\fR The address is illegal or specifies a non-allocated region, or there are less than \fIsize\fR bytes of data following the address, or the region specified by the \fIdata_in\fR parameter cannot be written to.
+.TP
+\fBKERN_INVALID_ADDRESS\fR
+The address is illegal or specifies a non-allocated region, or there are less than \fIsize\fR bytes of data following the address, or the region specified by the \fIdata_in\fR parameter cannot be written to.
+.SH SEE ALSO
+Functions:
+.BR vm_copy (2),
+.BR vm_deallocate (2),
+.BR vm_write (2)
